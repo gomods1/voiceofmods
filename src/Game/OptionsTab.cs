@@ -74,6 +74,7 @@ internal static class OptionsTab
     {
         var row = __instance.topButtonList; var n = row?.Count ?? 0; if (n < 3 || !Ours(row![n - 1].menuName)) return;
         var first = row[0].transform.localPosition; if (_gap == 0) _gap = n > 5 ? Closer(row[1].transform.localPosition.x - first.x, n) : row[1].transform.localPosition.x - first.x;
+        foreach (var t in new[] { row[n - 1].frontText, row[n - 1].backText }) if (t != null && row[0].frontText is { } like) t.fontSizeMax = like.fontSize; // the game sets its size later than its text
         for (var i = 1; i < n; i++) { var p = row[Math.Min(i, n - 2)].transform.localPosition; p.x = first.x + _gap * i; row[i].transform.localPosition = p; }
     });
     private static float _gap;
@@ -90,7 +91,12 @@ internal static class OptionsTab
     private static void AfterCardText(TopMenuCard __instance) => Patcher.Guard("options card", () =>
     {
         if (!Ours(__instance.menuName)) return; var text = Label(__instance.menuName);
-        if (__instance.frontText != null) __instance.frontText.text = text; if (__instance.backText != null) __instance.backText.text = text;
+        foreach (var t in new[] { __instance.frontText, __instance.backText })
+        {
+            if (t == null) continue;
+            if (!t.enableAutoSizing) { t.fontSizeMax = t.fontSize; t.fontSizeMin = t.fontSize / 2; t.enableAutoSizing = true; } // a long word gets smaller letters
+            t.enableWordWrapping = false; t.text = text;
+        }
     });
 
     private static void AfterCreate(ShadowMenu __instance) => Patcher.Guard("options values", () =>

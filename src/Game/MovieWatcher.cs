@@ -8,7 +8,7 @@ using VoiceOfCards.Core;
 namespace VoiceOfCards.Game;
 
 /// <summary>Describes the story videos while they play: what the picture shows, then the text printed in it. The lines come from
-/// movies.txt and follow the player's own clock, so a pause or a skip never leaves them behind.</summary>
+/// movies/LANGUAGE.txt and follow the player's own clock, so a pause or a skip never leaves them behind.</summary>
 internal static class MovieWatcher
 {
     private static readonly Dictionary<string, List<(double At, string Picture, string Printed)>> Lines = new();
@@ -16,10 +16,13 @@ internal static class MovieWatcher
     private static int _next;
     public static bool IsPlaying => _playing.Length > 0;
 
-    static MovieWatcher()
+    private static string _language = "";
+    /// <summary>One file per language, all with the same lines. A picture nobody has translated yet stays in English.</summary>
+    private static void Load(string language)
     {
-        using var s = typeof(MovieWatcher).Assembly.GetManifestResourceStream("VoiceOfCards.movies.txt");
-        if (s == null) { Log.Error("movies.txt is missing from the build"); return; }
+        _language = language; Lines.Clear();
+        using var s = typeof(MovieWatcher).Assembly.GetManifestResourceStream($"VoiceOfCards.movies.{language}.txt") ?? typeof(MovieWatcher).Assembly.GetManifestResourceStream("VoiceOfCards.movies.en.txt");
+        if (s == null) { Log.Error("The descriptions of the videos are missing from the build"); return; }
         using var r = new StreamReader(s);
         while (r.ReadLine() is { } line)
         {
@@ -38,13 +41,13 @@ internal static class MovieWatcher
             var name = m!.GetMovieName() ?? "";
             if (name != _playing)
             {
-                _playing = name; _next = 0; Log.Info($"Video: {name}, language {GameSystemInfo.Instance()?.Language}");
+                _playing = name; _next = 0; if (_language != ModEntry.Text.Language) Load(ModEntry.Text.Language); Log.Info($"Video: {name}, language {GameSystemInfo.Instance()?.Language}");
                 if (Find(name) == null) Log.Warn($"No description for the video {name}");
             }
             var lines = Find(name); if (lines == null || _next >= lines.Count || Time(view) is not { } now || now < lines[_next].At) return;
             var (_, picture, printed) = lines[_next++];
             if (ModEntry.Settings.Movies.On) Tell(picture); else ModEntry.Buffers.Story.Add(picture);
-            if (InSpanish) Tell(printed); // words of the video itself, not a description
+            Tell(printed); // words of the video itself, not a description; no voice speaks them in any language
         }
         catch (Exception e) { if (e.Message != _lastError) Log.Error("Video: " + e); _lastError = e.Message; }
     }
@@ -52,9 +55,6 @@ internal static class MovieWatcher
     // the name may carry a language at its end: ca-01_mov_scenario_01-es
     private static List<(double At, string Picture, string Printed)>? Find(string name)
     { foreach (var (key, l) in Lines) if (name.Contains(key, StringComparison.OrdinalIgnoreCase)) return l; return null; }
-
-    /// <summary>The printed text exists only inside the picture; so far it has been copied from the Spanish videos alone.</summary>
-    private static bool InSpanish => GameSystemInfo.Instance()?.Language is { } l && (l.StartsWith("es", StringComparison.OrdinalIgnoreCase) || l.Equals("Spanish", StringComparison.OrdinalIgnoreCase));
 
     /// <summary>Seconds played. Only Beasts offers this itself, computed from the same numbers.</summary>
     private static double? Time(MovieView view)

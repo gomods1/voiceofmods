@@ -20,12 +20,18 @@ Debug build of this date is in the three game folders. "Seen" means heard in the
 | Scenes: portraits, answers that are pictures, movements, effects | portraits, tower question | all of it, also the queen's questions | all of it, also the two puzzles (slabs, map pieces) |
 | Monsters described in battle, new places "in sight" | seen | monsters | not met since |
 | Options section "Accessibility", F1 help, first-time hints | seen | seen | seen |
+| Languages: map, help, menus, options section | French, English | German, Italian, English | Japanese, Spanish, English |
+| Gamepad (review, help, map places), through the test harness only | seen | seen | seen |
+| Voiced lines left to the voice (opening, English) | seen | seen | seen |
 | Card game ("Sala de juegos"), alone against the game (`cards.py`) | seen: a whole match "Con técnicas" | seen: a whole match "Con técnicas" | seen: whole matches "Sencillo" and "Con técnicas", most of the tutorial, giving up |
 
 How far the automatic player got: Isle chapter 1, third town, on the way to "Cueva del oeste"; Maiden past the introduction, at sea ("Interludio");
 Beasts chapter 1, "Ciudad de acero". All of it by what the mod says, choosing places with the map cursor.
 
 General rules: no arrow is silent. Where it changes nothing, the selected thing is said again. Confirming on something that cannot be used says so again.
+
+Languages: the mod follows the game's text language (`ModEntry.FollowLanguage`); texts in `src/Game/lang`, videos in `src/Game/movies`, both
+checked by `tools/check_lang.py`. Written by Claude, not yet read by native speakers; doubtful words: the names of sets in the card game.
 
 Labels: 0 pictures without one in any game (`tools/check_terrain.py`).
 
@@ -58,7 +64,7 @@ Saves on this machine are test material. Slot 1 of each game is the newest: Isle
 1. Card game: what is left is in the known gaps; it comes along when a journey reaches a game room (`until=Sala de juegos`).
 2. Play on in all three (`journey.py`). The objectives as the games give them: Isle "Dirigíos a la Cueva del oeste y recuperad el tesoro del
    monstruólogo", Maiden "Id al sur de la isla del fin para buscar la entrada de la isla", Beasts "¡Sigue la pista del chaval!".
-3. (done: help and settings) Then inside the game, the other five languages, gamepad, then full playthroughs.
+3. (done: help, settings, languages, gamepad by harness) Then the real keys and a real gamepad, full playthroughs, release.
 
 ## Must be undone before release
 

@@ -12,6 +12,9 @@ Commit after every verified step. The author address of this repository is the n
 - `src/Games/<Game>`: `GameProfile.cs` and whatever is true of that game only.
 - `tools/scenes.py`: what the scenes show, counted from every event (needs `re/<game>/events.tsv`: test command `events <folder>` at the title);
   `tools/extract_maps.py`, `extract_land.py`, `extract_monsters.py`: game data and pictures to look at, into `re/`.
+- Languages: `src/Game/lang/<code>.json` and `src/Game/movies/<code>.txt` (codes of the game: en es fr de it jp). English is the source; new texts go into
+  all six. `tools/check_lang.py` checks them (exit 1 on errors), `tools/make_movies.py` writes `en.txt` from NARRATION.md,
+  `tools/extract_texts.py` lists the games' own texts in six languages (`re/<game>/words.tsv`), `tools/printed_text.py` cuts text cards out of videos.
 - `tools/show.py`, `tools/compare_games.py`: read and compare the dumps in `re/` (never shipped or committed).
 - `tools/build.sh [Debug|Release] [game...]` builds in parallel and deploys. Debug carries the test harness (`src/Game/Dev`), Release must not.
 - `tools/playtest`: `cli.py` (start, stop, live session), `walk.py` (opening, arrows, map cursor), `journey.py` (automatic player;
@@ -24,6 +27,8 @@ Commit after every verified step. The author address of this repository is the n
   `steps.py game press:A wait:2 get:Path shot:name ...` is a few steps by hand, with everything that was heard.
   `scene.py game map card event page` goes to any event of the story and hears it out (commands `goto`, `force`). Never save after it.
   `effects.py game` photographs the effects on a portrait of the open scene.
+  Harness commands: `help open|next|close`, `pad <Key>` (stand-in gamepad), `guide` (key pictures), `review`, `cursor`, `get <Path>[index]`. Lines the
+  game's voice says are heard as "(voice) ...".
   `journey.py ... speed=4 cheat` only to get somewhere: faster clock, fights that cannot be lost.
 - Unit tests: `dotnet run --project tests/Core.Tests` (a plain program: `dotnet test` runs nothing and still exits 0).
 - `tools/steam.txt`: this machine's Steam library, read by the build and every tool. Never write the path anywhere else.
@@ -57,6 +62,9 @@ with no frame cap and no reduced drawing, and build while they run.
 - The title's "Sala de juegos" entry is grey until a match was offered in a town; it then sits at index 3. The test command `opentable` opens it anyway.
 - Something newly unlocked shows one `NoticeScene` page at the next start, to be confirmed once.
 - A card's effect works only in the kind of set its `MultiSkillTerm` names (equal cards or a run).
+
+- The game says its language is `jp` for the first moments after the start, until its settings are read: never act on it before the title.
+- `GameSoundManager.VoicePlay` starts the narrator's voice just before the card with the line is laid.
 
 ## Pitfalls
 - `CardObject3D.IsBack()` lies for story cards; go by where the card points (`Pictures.FaceDown`).

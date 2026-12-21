@@ -73,6 +73,10 @@ Eq("focus|event", string.Join("|", fake.Said), "order and cleanup"); Eq(1, m.Eve
 fake.Error = "gone"; sp.Say("a"); sp.Say("b"); Eq(1, fake.Reconnects, "reconnects are rate limited");
 clock = clock.AddSeconds(5); sp.Say("c"); Eq(2, fake.Reconnects, "retries later");
 new SpeechOutput(null, m).Say("no voice"); count++;
+{
+    var quiet = new Fake(); var bm = new BufferManager(); var so = new SpeechOutput(quiet, bm); var left = ""; so.Voiced += t => left = t; so.LeaveToVoice("The narrator says this");
+    Eq((0, "The narrator says this", "The narrator says this", 1), (quiet.Said.Count, so.LastSpoken, left, bm.Events.Count), "a line left to the voice is kept, not said");
+}
 
 // Strings
 var warned = new List<string>(); Log.WarnSink = warned.Add;
@@ -86,7 +90,7 @@ Eq("nope", s.Get("nope"), "unknown key"); Eq(false, s.Use("xx"), "unknown langua
 var dir = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "voc-tests-" + Guid.NewGuid()); var file = System.IO.Path.Combine(dir, "settings.txt"); warned.Clear();
 var set = new ModSettings(file); Eq("first", set.Pictures.Value, "default"); Eq(false, System.IO.File.Exists(file), "nothing written by looking");
 set.Set(set.Pictures, 2); set.Set(set.Movies, 1); set.Set(set.Movies, 7);
-var again = new ModSettings(file); Eq("never", again.Pictures.Value, "kept"); Eq(false, again.Movies.On, "kept too, impossible value ignored"); Eq(true, again.Sight.On, "untouched");
+var again = new ModSettings(file); Eq("never", again.Pictures.Value, "kept"); Eq(false, again.Movies.On, "kept too, impossible value ignored"); Eq(true, again.Sight.On, "untouched"); Eq("voice", again.Voiced.Value, "untouched too");
 System.IO.File.WriteAllLines(file, new[] { "pictures=always", "movies=maybe", "nonsense", "" }); again = new ModSettings(file);
 Eq("always", again.Pictures.Value, "good line read"); Eq(true, again.Movies.On, "bad value: default"); Eq(2, warned.Count, "bad lines reported"); again.Reset(); Eq("first", new ModSettings(file).Pictures.Value, "reset is kept");
 var seen = new SeenList(System.IO.Path.Combine(dir, "seen.txt")); Eq(true, seen.FirstTime("a"), "first"); Eq(false, seen.FirstTime("a"), "second");

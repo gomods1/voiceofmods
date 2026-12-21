@@ -25,7 +25,7 @@ internal static class DevHarness
     public static void Start()
     {
         Application.runInBackground = true;
-        ModEntry.Speech.Spoken += Spoken.Enqueue;
+        ModEntry.Speech.Spoken += Spoken.Enqueue; ModEntry.Speech.Voiced += t => Spoken.Enqueue("(voice) " + t);
         new Thread(Serve) { IsBackground = true, Name = "voc-dev" }.Start();
     }
 
@@ -85,6 +85,7 @@ internal static class DevHarness
             case "vkey": // any key by its Unity name, as the card table's own bindings see it
                 var v = arg.Split(' '); Hooks.InputHooks.FakeArrow = Enum.Parse<KeyCode>(v[0], true);
                 Hooks.InputHooks.FakeUntilFrame = Time.frameCount + (v.Length > 1 ? int.Parse(v[1]) : 3); return "ok";
+            case "pad": var pk = arg.Split(' '); Pad.Fake = Enum.Parse<Pad.Key>(pk[0], true); Pad.FakeUntilFrame = Time.frameCount + (pk.Length > 1 ? int.Parse(pk[1]) : 4); return "ok"; // the gamepad as the mod sees it
             case "speed": Speed = float.Parse(arg, System.Globalization.CultureInfo.InvariantCulture); Time.timeScale = Speed; return "speed " + arg; // to get somewhere quickly; never while judging speech
             case "opentable": // from the title menu; the entry is grey until the story has shown a game room, so that flag is set first
                 var flags = Il2CppCardAnalogica.MultiSystemInfo.Instance(); flags.CardMultiFlagDictionary[(int)Il2CppCardAnalogica.MultiSystemInfo.CardMultiFlagKey.CARD_MULTI_FLAG_KEY_NOTIFY_OPEN_MULTI] = true;

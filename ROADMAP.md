@@ -36,7 +36,11 @@ Coverage is counted against the game's own lists, not by memory; every line is w
 ## M4 Whole game
 - [x] Settings inside the game's own options, at the title and during play; F1 help with the keys the game shows (isle, maiden, beasts)
 - [ ] F1, F2 and the arrows of the help with the real keys (so far through the test harness)
-- [ ] Six languages
-- [ ] Gamepad
+- [x] Six languages: map, help, menus and the options section heard in each (fr en isle, de it en maiden, jp es en beasts); a video in fr, de, jp, es
+- [ ] Each language read through by somebody who speaks it
+- [x] Lines of the game master left to the voice when it speaks the language of the texts (openings in English: isle, maiden, beasts)
+- [ ] The same with the Japanese voice
+- [x] Gamepad through the test harness (isle, maiden, beasts)
+- [ ] A real gamepad
 - [ ] Full playthrough of each game using only the mod's speech
 - [ ] Release build without test tools, README, licences

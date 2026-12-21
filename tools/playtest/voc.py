@@ -37,6 +37,10 @@ class Game:
             if x: r += x; last = time.monotonic()
             time.sleep(.03)
         return r
+    WORDS = dict(es='Guardar|Ranura|Sí|No', en='Save|Save|Yes|No', fr='Sauvegarder|Sauvegarde|Oui|Non', de='Speichern|Speicherplatz|Ja|Nein', it='Salva|Salvataggio|Sì|No', jp='セーブ|セーブ|はい|いいえ')
+    def word(self, n):
+        """The game's own word in the language it is set to: 0 save, 1 a place to save, 2 yes, 3 no."""
+        return self.WORDS[self.cmd('get GameSystemInfo.Instance.Language')].split('|')[n]
     def title(self, index):
         """Waits for the title menu and moves to an entry by the game's own index: 0 continue, 1 new game, 2 options."""
         V = 'get BaseSceneManager.Instance.GetActive.view.'
@@ -98,7 +102,7 @@ class Game:
         if slot and goal == 0:
             self.until('the list of saves', lambda: self.state()['screen'] == 'save', 20, .1); heard = self.hear(3)
             for k in ('Right', 'Down', 'Left', 'Down', 'Right', 'Up', 'Left', 'Up', ''):  # the slots lie in rows in one game, in a column in another
-                if any(x.startswith(f'Ranura {slot}') for x in heard[-1:]): break
+                if any(x.startswith(f'{self.word(1)} {slot}') or x.startswith(f'{self.word(1)}{slot}') for x in heard[-1:]): break
                 self.press(k or 'Right'); heard = self.hear(1.5)
             else: raise RuntimeError(f'slot {slot} was not heard, last {heard}')
         return self.play_on(limit, stall)
@@ -123,7 +127,7 @@ class Game:
                 for _ in range(asked[about]): self.press('Left')
             if s['scene'] not in ('', 'TitleScene'): self.confirm()
             elif s['screen'] == 'save':  # the slot with data is selected; then the question, where No may be
-                self.press('Left' if said and said[-1].rstrip('.').endswith('No') else 'A')
+                self.press('Left' if said and said[-1].rstrip('.').endswith(self.word(3)) else 'A')
             time.sleep(.15)
         raise TimeoutError(f'map not reached in {limit} s')
     def save(self, slot=1):
@@ -133,16 +137,16 @@ class Game:
         self.spoken(); t = do('Plus', 4)
         if self.state()['screen'] != 'menu': return False
         for _ in range(6):
-            if 'Guardar' in t: break
+            if self.word(0) in t: break
             t = do('Right')
-        else: raise RuntimeError('Guardar was not heard')
+        else: raise RuntimeError(f'{self.word(0)} was not heard')
         t = do('A')
         for _ in range(5):
-            if f'Ranura {slot}' in t: break
+            if f'{self.word(1)} {slot}' in t or f'{self.word(1)}{slot}' in t: break
             t = do('Right')
         else: raise RuntimeError(f'slot {slot} was not heard')
         q = do('A')
-        if not q.endswith('Sí'): raise RuntimeError(f'not on yes: {q!r}')
+        if not q.endswith(self.word(2)): raise RuntimeError(f'not on yes: {q!r}')
         self.press('A'); got = []; self.until('the saved slot', lambda: got.extend(self.spoken()) or any(re.search(r'\d\d:\d\d:\d\d', x) for x in got), 20, .05)
         for _ in range(8):
             if self.state()['screen'] == 'field': break

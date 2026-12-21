@@ -22,13 +22,14 @@ public sealed class ModSettings
     public Setting Motions { get; } = new("motions", "on", "off");
     public Setting Movies { get; } = new("movies", "on", "off");
     public Setting Sight { get; } = new("sight", "on", "off");
+    public Setting Voiced { get; } = new("voiced", "voice", "read");
     public Setting Hints { get; } = new("hints", "on", "off");
     public IReadOnlyList<Setting> All { get; }
     private readonly string? _file;
 
     public ModSettings(string? file)
     {
-        _file = file; All = new[] { Pictures, Motions, Movies, Sight, Hints };
+        _file = file; All = new[] { Pictures, Motions, Movies, Sight, Voiced, Hints };
         if (file == null || !File.Exists(file)) return;
         try { foreach (var line in File.ReadAllLines(file)) Read(line); } catch (Exception e) { Log.Warn($"Settings not read: {e.Message}"); }
     }

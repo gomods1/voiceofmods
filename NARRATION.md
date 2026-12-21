@@ -10,7 +10,7 @@ having looked at the picture.
 
 | Kind | State | Where the words are | Trigger |
 |---|---|---|---|
-| Scenario videos, 7 per game | written, heard in all three | tables below, `src/Game/movies.txt` | `MovieManager` name, plus playback time |
+| Scenario videos, 7 per game | written, heard in all three | tables below, `src/Game/movies/*.txt` | `MovieManager` name, plus playback time |
 | Ground, places and things on the map | every shipped picture has words | `terrain.txt`, `terrain.*` | picture name of the card |
 | People and other pictures on story cards | every one has words; heard in all three | same | `EventCmd3DImage`, the command that lays a card |
 | Answers that are only a picture (isle 17, maiden 52, beasts 156) | words or the person's name; heard in all three | same | `ChoiceReader` |
@@ -32,12 +32,14 @@ Not described yet: weather and light over the whole map (`MapEffect`), the piece
 - 1280 x 720, MPEG-1 inside `.usm`. ffmpeg reads them directly.
 - The story is told by text printed on cards inside the picture. It is in no game table, so it has to be copied from the
   video of each language: Japanese, English, French, German, Italian, Spanish.
-- Sound: for Isle video 2 the sound track is identical in es, en and jp. That suggests there is no narration in it, but
-  nobody has listened yet, and no other video was compared.
+- Sound: the sound track of each of the 21 videos is identical in all six languages (compared 2026-12-21), so no voice reads the printed
+  text. The mod reads it in every language, whatever the setting for voiced lines says.
 - Playback time, the same in all three games: `video.criVideo.player.frameInfo`, `time / tunit` in seconds.
-- `tools/make_movies.py` turns the tables below into `src/Game/movies.txt`; `MovieWatcher` speaks it. Checked on 2026-12-20 with the three
+- `tools/make_movies.py` turns the tables below into `src/Game/movies/en.txt` (and the printed Spanish into `es.txt`); `MovieWatcher` speaks
+  the file of the game's text language. Checked on 2026-12-20 with the three
   games at once: 21 videos, 214 moments, every line 0.03 to 0.10 s after its written time.
-- The picture is described in English for now. The printed text is spoken only when the game is in Spanish, the one language copied so far.
+- Pictures described and printed text copied in all six languages (2026-12-21): 197 of the 214 moments have printed text. `tools/printed_text.py`
+  cuts the cards out of the videos of a language, to copy from. All languages have the same pictures at the same second.
 
 ## Isle Dragon Roars
 
@@ -287,7 +289,7 @@ Videos: source `re/beasts/movie/*-es.png`, one frame every 2.5 s; same caution a
 | 22.5 | A town of brick paths, with chimneys. | El acero y los ancianos dominaban la ciudad. |
 | 27.5 | A hall with red carpet, figures in black robes along its sides. The girl's card spins. | Los ancianos le proporcionaron un arma a la chica. |
 | 30 | By candlelight, the card of a wolflike beast. Other cards gather around it: the same beasts, now as pictures on battle cards. | Podía usar su poder a discreción contra esos despreciables monstruos. |
-| 37.5 | In a cave the girl, now in a white coat, cuts the card of a dark figure in two. |  |
+| 37.5 | In a cave the girl, now in a white coat, cuts the card of a dark figure in two. | Con este poder, la chica consiguió derrotar a los monstruos, |
 | 42.5 | The red hall. An arc of light sweeps from the young man to a robed elder, whose card burns away. | y el chico cumplió su venganza contra los ancianos. |
 | 47.5 | At the edge of the town waits a small ship with a black sail. The two come to it. | Y así, los dos jóvenes sin rumbo... |
 | 52.5 | Desert and rocks rush past. | prometieron encontrar un cielo en donde brillaran las estrellas. |
@@ -332,7 +334,7 @@ Videos: source `re/beasts/movie/*-es.png`, one frame every 2.5 s; same caution a
 | 35 | It turns over: a young woman in white robes, her hands at her chest. | la joven fundadora de una secta religiosa. |
 | 40 | In a white hall with statues the four face a ragged black figure. It is gone, and a card shows a stone slab with writing. | Guiados por las palabras de la gurú, consiguieron la litografía. |
 | 47.5 | The four between carved stone walls. | Al regresar los viajeros a la aldea, allí les esperaban... |
-| 55 | A card with a dark figure whirls through the village. The streets lie empty. |  |
+| 55 | A card with a dark figure whirls through the village. The streets lie empty. | ...los aldeanos, que, paradójicamente, yacían sin vida. |
 | 60 | A white church, alone among dark walls. |  |
 | 62.5 | A black card with gold ornaments. | Próximo episodio: "El lejano barranco" |
 
@@ -342,7 +344,7 @@ Videos: source `re/beasts/movie/*-es.png`, one frame every 2.5 s; same caution a
 | 2.5 | Snow on every side. The girl in the white coat, and then the other three. |  |
 | 7.5 | A lone house below dark mountains. An old woman in a dark fur hood. | La anciana se sentía muy sola. |
 | 15 | A snow-covered path that leads away between walls. | Ansiaba el regreso de su hijo. |
-| 20 | The four in the snow, mountains ahead of them. | (not legible on the sheet: read it from the video) |
+| 20 | The four in the snow, mountains ahead of them. | Los habitantes de la aldea soñaban con un lejano paraíso. |
 | 25 | Cliffs of ice. | Su hijo se enfrentó al barranco con ese mismo objetivo. |
 | 32.5 | A wall of ice and a face-down card. It turns over: a creature made of ice shards. | No obstante, el muro era alto y frío. |
 | 37.5 | Rows of graves in the snow, each a mound with a wooden marker. | Los humanos no eran capaces de superarlo. |

@@ -1,0 +1,215 @@
+# video|second|what is seen|text printed in the video (empty: not copied yet)
+ca-01_mov_scenario_01|2.5|Cards lie in rows on a dark wooden table: a brick path, with townspeople among the bricks.|Long, long ago, the people lived in peace.
+ca-01_mov_scenario_01|10|A card shows the black silhouette of a dragon with raised wings.|But then the Dragon appeared, sowing terror throughout the land.
+ca-01_mov_scenario_01|15|Two cards of armored knights leaning on their swords face the dragon. The top of the dragon's card flares with light.|Valiantly the kingdom fought, claiming narrow victory.
+ca-01_mov_scenario_01|20|The dragon's card pulls away from the knights.|Grievously wounded, the Dragon fled.
+ca-01_mov_scenario_01|27.5|One text card lies alone on the table. Its surface wrinkles and cracks.|Thenceafter, the years passed.
+ca-01_mov_scenario_01|32.5|A town laid out in cards: brick paths beside the sea, a young villager, shops.|People again knew peace.
+ca-01_mov_scenario_01|37.5|A white castle with orange roofs. Knights' cards land beside it.|Until the Dragon returned.
+ca-01_mov_scenario_01|42.5|A tiled hall with red carpet. Three cards framed in gold light up: a dark-skinned warrior with white hair, a woman in white with long violet hair, a bearded man in a white cloak.|Now the queen gathers adventurers to slay the Dragon...
+ca-01_mov_scenario_01|52.5|A black card with gold ornaments.|Chapter 1. Journey in Pursuit
+ca-01_mov_scenario_02|2.5|An old man with a long beard and a tall hat sits on a high-backed throne.|And so the oddball trio sets out on the queen's quest to slay the Dragon.
+ca-01_mov_scenario_02|10|A young man with tousled hair, dressed in blue, holds a sword.|A reckless young man who fancies himself a hero, yet cares only for the reward...
+ca-01_mov_scenario_02|15|Beside him, a round grey monster with a cap and a scaly tail.|...his traveling companion, a quiet monster...
+ca-01_mov_scenario_02|20|A woman with long black hair, dressed in black, with a spot of turquoise at her raised hand.|...and a proud witch, her hatred for the Dragon all-consuming.
+ca-01_mov_scenario_02|25|Meadow cards on one side, cave cards on the other.|Each hunt the Dragon for a different reason, but unite to travel the realm...
+ca-01_mov_scenario_02|32.5|In a cave, a slash of light cuts across two monster cards lying above a red treasure chest.|
+ca-01_mov_scenario_02|35|The warrior, the woman with violet hair and the man in the white cloak appear together.|...hampered every step of the way by those horrid Ivory Order disciples.
+ca-01_mov_scenario_02|40|Forest cards pile up until they cover the table.|Their search for information about the Dragon brings them to the sea of trees known as...
+ca-01_mov_scenario_02|45|A face-down card turns over on the trees: a girl with pale hair.|The Bewildering Wood. There, the would-be heroes meet a strange girl...
+ca-01_mov_scenario_02|52.5|A black card with gold ornaments.|Chapter 2. Bewildering Wood
+ca-01_mov_scenario_03|5|Tall grass on every side.|The mystery of the forest solved, our heroes journey into its heart.
+ca-01_mov_scenario_03|10|The girl with pale hair appears in front of a standing stone.|There, they meet a girl calling herself a Woodlander.
+ca-01_mov_scenario_03|15|Forest gives way to a brick path and a house.|She leads them to her home nestled deep in the Bewildering Wood.
+ca-01_mov_scenario_03|20|A cottage under a blue sky. Flames swallow its card.|A home that soon burns in an unimaginable tragedy.
+ca-01_mov_scenario_03|25|The girl's card, alone on the table.|A home she did not own, leaving her mired in debt.
+ca-01_mov_scenario_03|30|The young man, the monster and the witch gather around her.|Determined to pay her way to freedom, she joins our heroes on their quest to fell the Dragon.
+ca-01_mov_scenario_03|35|Sandy ground and meadows slide past.|She embraces her new compatriots and leaves the wood behind.
+ca-01_mov_scenario_03|42.5|A smiling green slime. More cards land around it: villagers and small monsters side by side.|Their next stop: a curious village where monsters and humankind coexist.
+ca-01_mov_scenario_03|52.5|A black card with gold ornaments.|Chapter 3. Unionville
+ca-01_mov_scenario_04|5|A village street of brick cards, with a woman and the green slime.|A monster vanishes in a village where such creatures live together in peace with humankind...
+ca-01_mov_scenario_04|10|The witch, and opposite her a black silhouette. It lights up: a person in black with short dark hair and one eye covered.|While on its trail, the proud witch encounters a one-eyed man from her past.
+ca-01_mov_scenario_04|15|A blade of light flashes between that card and the three of the White Order.|As the Ivory Order and mysterious man cross blades...
+ca-01_mov_scenario_04|22.5|The four companions surround the card of the green slime.|The self-proclaimed heroes slink away to see the missing monster home.
+ca-01_mov_scenario_04|27.5|A platter of roast meat, and a broad man with curly grey hair and a fur collar, smiling.|The hidden village's secret comes to light. It is united in name alone...
+ca-01_mov_scenario_04|32.5|The round monster's card. Dark violet blotches spread until they cover it.|A monster falls protecting the would-be hero from the headman's blade.
+ca-01_mov_scenario_04|37.5|The young man, the girl and the witch remain.|Knowing they must save their precious companion, the party sets out to the next town.
+ca-01_mov_scenario_04|45|Two black silhouettes of large men. They light up: one with a fox around his shoulders, one with long dark hair and a great sword.|There they meet two stalwart men who devote their lives to nutrition...
+ca-01_mov_scenario_04|52.5|A black card with gold ornaments.|Chapter 4. Shoreland
+ca-01_mov_scenario_05|5|The same two silhouettes, one on each side.|In Shoreland, a strapping father and son dedicate themselves to nutrition.
+ca-01_mov_scenario_05|10|The first lights up: a muscular man with a beard, a fox around his shoulders and a red flask in his hand.|The father suppresses his son, claiming knowledge is power.
+ca-01_mov_scenario_05|15|The second lights up: a muscular young man with long dark hair and a great sword.|The son resists, claiming power is power.
+ca-01_mov_scenario_05|20|A band of white light sweeps the violet blotches off the round monster's card.|With the aid of both, their exhausted comrade springs back to life.
+ca-01_mov_scenario_05|25|The father's card again.|After learning prominent information from the father...
+ca-01_mov_scenario_05|30|The view travels over beach, sea, a town and meadows to a white tower.|The party heads to the imposing tower near the shore where monsters nest...
+ca-01_mov_scenario_05|42.5|Five companions gather, the young swordsman among them.|To find the source of the roar that shakes the land.
+ca-01_mov_scenario_05|47.5|The black silhouette of the dragon.|And what should they find there at...
+ca-01_mov_scenario_05|52.5|A black card with gold ornaments.|Chapter 5. The Dragon's Tower
+ca-01_mov_scenario_06|5|A ring of white light bursts around the companions and a black dragon, now seen in full.|The heroes finally face the Dragon at the top of the tower.
+ca-01_mov_scenario_06|10|The person in black stands beside the dragon. Both cards leave the table.|Mid-battle, the one-eyed man arrives to fly away with the Dragon...
+ca-01_mov_scenario_06|20|The witch's card, changed: a broad, powerfully muscled figure in the same black clothes.|Leaving only a muscled mage in their wake.
+ca-01_mov_scenario_06|22.5|A wooden sailing boat surrounded by sea cards.|The heroes board a ship to trail the Dragon, conquering the ocean.
+ca-01_mov_scenario_06|30|The sea cards lie crooked around the boat.|Their voyage is aimless until a roar pierces the dawn, their vessel rocking in the sea breeze.
+ca-01_mov_scenario_06|35|The companions crowd together beside the text.|The would-be heroes hang out over the deck, their eyes fixated upwind.
+ca-01_mov_scenario_06|42.5|An island of meadow, forest and wood cards in a violet haze.|The ominous silhouette of an island looms ahead.
+ca-01_mov_scenario_06|50|A village of brick paths. Its people are only black silhouettes.|There, they find a strange village that exudes an odd air...
+ca-01_mov_scenario_06|57.5|A black card with gold ornaments.|Chapter 6. Isle of Blight
+ca-01_mov_scenario_07|5|Villagers with strained smiles, and a knight with short pale hair in white armor.|On an island drowning in the very medicine meant to save it, a lone knight wages a lonely battle.
+ca-01_mov_scenario_07|10|A text card, alone.|Atop a volcano belching ash and smoke, our heroes have an audience with the Dragon once more.
+ca-01_mov_scenario_07|15|An arc of light sweeps from the dragon toward the companions.|An audience in which the Dragon and the one-eyed man shatter our heroes' illusion of peace.
+ca-01_mov_scenario_07|25|The dragon lies on a heap of item cards: flasks, feathers, jewels.|The very medicine on which these people rely comes from the Dragon himself!
+ca-01_mov_scenario_07|30|The colors drain from the items. The dragon's card disappears.|The ground heaves as the Dragon's life expires, and the volcano prepares to unleash its fury.
+ca-01_mov_scenario_07|35|Everything turns red. Rock and lava cards fill the table and the companions rush across them.|Our heroes narrowly escape with their lives as lava spews from the caldera.
+ca-01_mov_scenario_07|45|The red fades over the three of the White Order.|What does the Ivory Order truly want? What secret does this island harbor?
+ca-01_mov_scenario_07|50|The knight in white beside an open case lined in red, with a small ornate flask inside.|Where has the knight in white gone, and what awesome power lies within...
+ca-01_mov_scenario_07|57.5|A black card with gold ornaments.|Chapter 7. Dragontear
+ca-02_mov_scenario_01|5|Cards of turquoise sea, with dark rocks among them.|Spirits dwell upon an archipelago surrounded by sparkling seas.
+ca-02_mov_scenario_01|12.5|Meadows and forest around a round temple with columns. At its sides, the black silhouettes of a woman with pinned-up hair and a man.|It is on these islands that maidens, guarded by their attendants, perform a vital ritual.
+ca-02_mov_scenario_01|17.5|Between them appears a third silhouette: a small figure with horns and a crown.|The spirits have helped them keep the islands safe since time immemorial.
+ca-02_mov_scenario_01|22.5|The small silhouette is gone, then the woman's; the man's crumbles away. A village remains among the meadows.|Yet one of these isles lacks a maiden, and can do nothing but await its ruination...
+ca-02_mov_scenario_01|30|The color drains from the land until everything is grey.|
+ca-02_mov_scenario_01|32.5|A young man with short black hair and a dark jacket, a sword on his back.|A young seafarer, searching for a way to save his home...
+ca-02_mov_scenario_01|35|Beside him, a girl with turquoise hair and a white coat with puffed sleeves.|...meets a mysterious maiden who has lost both her powers and her voice.
+ca-02_mov_scenario_01|40|A grey plush creature with red horns, a red mouth and a crown. Cards with weapons slide in around it.|A self-proclaimed spirit tasks them with gathering the Maiden's Relics...
+ca-02_mov_scenario_01|45|Meadow gives way to a pale beach and a wooden jetty, then to the sea. A ship rides on the back of a blue sea creature.|...and so they set sail to see the isles and hear their tales.
+ca-02_mov_scenario_01|52.5|A black card with gold ornaments.|The Tale of Departure
+ca-02_mov_scenario_01|55|The card again, with another word.|Fin
+ca-02_mov_scenario_02|5|A girl with long black hair, in a short blue dress with loose white sleeves, lifts a great sword.|The cute and playful Azure Maiden...
+ca-02_mov_scenario_02|10|Beside her, a young man with grey hair, a black vest and white sleeves, a sword at his side.|...and her dependable and composed Azure Attendant.
+ca-02_mov_scenario_02|17.5|The two cards lie close together.|The lovers share a precious moment in time.
+ca-02_mov_scenario_02|22.5|The view travels along a cave.|Their adventures together...
+ca-02_mov_scenario_02|27.5|The cave opens onto a pale beach and a dark sea with clusters of crystal.|...give the maiden resolve to face her cruel fate.
+ca-02_mov_scenario_02|35|In front of the two, a glowing card: a pair of earrings with turquoise drops.|
+ca-02_mov_scenario_02|40|Dark sea. Then a stone altar, surrounded by blue paving and water.|Her smile becomes naught but a memory at the seabed altar...
+ca-02_mov_scenario_02|47.5|White light tears across her card. It dissolves into bubbles, and her place is empty.|
+ca-02_mov_scenario_02|52.5|The young man alone. Black feathers fall from his card.|...where the attendant reveals how he abhorred her.
+ca-02_mov_scenario_02|57.5|The young sailor with black hair, over the sea.|The echoes of their suffering linger still in the hearts of those who bore witness...
+ca-02_mov_scenario_02|62.5|A black card with gold ornaments.|The Tale of the Azure Maiden
+ca-02_mov_scenario_02|67.5|The card again, with another word.|Fin
+ca-02_mov_scenario_03|2.5|A ring of fire and a slash of light burst over the table.|
+ca-02_mov_scenario_03|5|A young man with short fair hair, in black and red, faces the card of a skeleton with a sword.|An ardent and power-hungry youth in crimson.
+ca-02_mov_scenario_03|10|A knight in full red armor, with sword and shield, strikes the skeleton's card away.|And a stalwart, battle-worn crimson knight.
+ca-02_mov_scenario_03|17.5|The young man and the knight, side by side.|The child studies the blade under the warrior's tutelage.
+ca-02_mov_scenario_03|22.5|A town of brick paths, with a red shop and a blue smithy.|The most powerful gather in a dominion ruled by might.
+ca-02_mov_scenario_03|27.5|Among the bricks, the young man beside a man in a long black and red cloak.|The youth, unable to become a maiden, is at the mercy of destiny...
+ca-02_mov_scenario_03|35|Above the town stands a round red arena.|...and enters a tournament to prove her worth.
+ca-02_mov_scenario_03|40|On sandy ground, the young man and the red knight close in on a dark monster from both sides; it vanishes. The sailor and the girl with turquoise hair watch.|
+ca-02_mov_scenario_03|45|The young man is left alone. His card is replaced by another: a figure in a black veil and a red and black dress.|At tourney's end, she is recognized as the Crimson Maiden.
+ca-02_mov_scenario_03|55|The girl with turquoise hair, alone on the table.|Her gallant figure is proof of a maiden's mettle...
+ca-02_mov_scenario_03|62.5|A black card with gold ornaments.|The Tale of the Crimson Maiden
+ca-02_mov_scenario_03|65|The card again, with another word.|Fin
+ca-02_mov_scenario_04|2.5|A black silhouette in a long cape lights up: a girl with long white hair and a black bow, dressed in white.|The virtuous and high-handed Ivory Maiden...
+ca-02_mov_scenario_04|10|Beside her, a dark-skinned figure with short black hair, in the same white uniform.|...and her equally virtuous, but bungling Ivory Attendant.
+ca-02_mov_scenario_04|15|White paving, trees and a water channel. The two stand on either side of it.|The bickering duo dutifully serves their city.
+ca-02_mov_scenario_04|22.5|Dark forest and meadows.|While obeying orders, a startling truth is laid bare.
+ca-02_mov_scenario_04|30|Next to the white-haired girl, a black silhouette in a wide robe.|The pristine city hides a dark secret.
+ca-02_mov_scenario_04|35|The silhouette lights up: a woman in white robes, with the same pale hair.|
+ca-02_mov_scenario_04|40|A dark hall lined with ornate pillars that bear a skull.|Though the ivory pair proves that their bond overcomes all...
+ca-02_mov_scenario_04|45|The two in white, facing the girl with turquoise hair and the sailor.|
+ca-02_mov_scenario_04|47.5|The two white cards lie fallen across each other. Their clothes have turned red and the edges of the cards are burning. Cards of people in white surround them.|...their robes are stained red with each other's blood.
+ca-02_mov_scenario_04|55|The sailor and the girl with turquoise hair.|Is their sacrifice evidence of every maiden's merciless fate?
+ca-02_mov_scenario_04|62.5|A black card with gold ornaments.|The Tale of the Ivory Maiden
+ca-02_mov_scenario_04|65|The card again, with another word.|Fin
+ca-02_mov_scenario_05|2.5|A silhouette with a raised hand lights up: a person with dark, swept-back hair, in a long black coat.|The stoic Onyx Attendant cares deeply for his charge...
+ca-02_mov_scenario_05|7.5|Beside them, a girl with grey hair, also in a black coat.|...the misfortunate, but loving, Onyx Maiden.
+ca-02_mov_scenario_05|12.5|Tall dry grass, and in the middle a blue and violet flower. The girl's card lies next to it.|The two conceal a secret with the power of a mysterious blossom...
+ca-02_mov_scenario_05|22.5|The grass cards scatter; the girl is left alone.|...but worry over their unborn child and the heavy burden of a maiden's duty.
+ca-02_mov_scenario_05|27.5|In the grass, three monsters in a row face the servant, the sailor and the girl with turquoise hair.|
+ca-02_mov_scenario_05|30|The three monsters are gone. A slash of light cuts down a huge dark serpent.|The heroes protect the village as the maiden brings new life into the world.
+ca-02_mov_scenario_05|37.5|Villagers in black around the couple. A golden card falls among them: a baby wrapped in white cloth.|
+ca-02_mov_scenario_05|40|The girl's card turns into a black card with a coffin.|After bestowing her child with a name, the maiden breathes her last...
+ca-02_mov_scenario_05|45|The land falls away card by card and the sea takes its place. The ship on the back of the sea creature sails on.|Leaving the sinking island behind, the party prays for the happiness of the attendant and his child.
+ca-02_mov_scenario_05|55|The sailor and the girl with turquoise hair.|But their hearts are shaken by the impossible balancing act between love and duty.
+ca-02_mov_scenario_05|62.5|A black card with gold ornaments.|The Tale of the Onyx Maiden
+ca-02_mov_scenario_05|65|The card again, with another word.|Fin
+ca-02_mov_scenario_06|5|At sea, a monster with long tentacles rises before the sailor and the girl with turquoise hair.|A calamitous beast threatens their home.
+ca-02_mov_scenario_06|12.5|A sailing ship arrives, and with it several villagers and a man in dark clothes carrying a large sack.|...but unexpected aid leads the two guardians to victory.
+ca-02_mov_scenario_06|20|A text card, alone. The table turns grey around it.|After the battle, the village's long-held secret is brought to light.
+ca-02_mov_scenario_06|27.5|The girl, in color, between four villagers without color who look at her.|The villagers' cruelty and coldness toward the girl...
+ca-02_mov_scenario_06|32.5|Beside her, also without color, the man with the sack.|The father who looked upon his daughter with disdain...
+ca-02_mov_scenario_06|42.5|The same girl as a small child, in a white hood. Color returns to the table.|Everything they did was to protect the young maiden.
+ca-02_mov_scenario_06|50|Among flowers, under falling petals, father and daughter together, both in color.|It was all a horrible lie woven out of their love for her.
+ca-02_mov_scenario_06|55|They stay side by side.|The girl sobs joyously in her father's arm, Her echoing cries heralding a new beginning...
+ca-02_mov_scenario_06|62.5|A black card with gold ornaments.|The Tale of Omega Village
+ca-02_mov_scenario_06|65|The card again, with another word.|Fin
+ca-02_mov_scenario_07|2.5|A world without color: black ground, a grey temple.|The Heart's Domain is a realm cloaked in black.
+ca-02_mov_scenario_07|10|The ground breaks up into blocks. White handwriting flickers on it in many languages: Fear, Asco, Ho paura.|Its myriad scars tell of the girl's woes.
+ca-02_mov_scenario_07|15|The girl as a child, in color, between her father and a woman in a cape, both grey.|Anguish at being born a maiden unable to fulfill her duty...
+ca-02_mov_scenario_07|20|The girl with turquoise hair, alone.|Sadness at being scorned by those she cared for most...
+ca-02_mov_scenario_07|25|The sailor beside her, and their ship behind them in grey.|At journey's end, hope blooms within her scarred heart.
+ca-02_mov_scenario_07|32.5|Around the two the handwriting returns: Be with me.|The love that she has suppressed is realized at long last.
+ca-02_mov_scenario_07|37.5|Light floods the dark tiles. A glowing blue butterfly flies past the two, and towns and forests turn bright.|The clouds part, giving way to a beautiful, bright realm...
+ca-02_mov_scenario_07|47.5|The plush creature with red horns, its eyes now lit red, held by a figure with long white hair.|...only for it to be plunged into darkness once more at the hands of a spirit they once called "friend."
+ca-02_mov_scenario_07|57.5|The black silhouette of a tower of crooked buildings piled on each other, with windmills.|
+ca-03_mov_scenario_01|2.5|White light fades into a desert: dunes, a cactus, quicksand with bones in it.|Presented by SQUARE ENIX. Developed by Alim
+ca-03_mov_scenario_01|10|A stairway leads down into the dark. In a cave village stands a girl with wild pale hair and a great sword, villagers around her.|Our guardian heroine leads a modest life underground...
+ca-03_mov_scenario_01|20|Cards of villagers and monsters fall on top of each other, a green slime among them. A slash of light crosses them.|...until monsters destroy her home.
+ca-03_mov_scenario_01|25|A young man with short white hair, dressed in black.|A young boy appears before her amid the chaos.
+ca-03_mov_scenario_01|30|The girl, surrounded by her villagers. One after another their cards turn into black cards with a coffin.|She is bereft, wracked with grief at her losses.
+ca-03_mov_scenario_01|35|The young man's card comes to her side. Together they leave the cave.|The boy takes her hand and guides her above ground.
+ca-03_mov_scenario_01|47.5|Desert again, card after card of dunes.|What lies beyond the village: the light of hope, or the darkness of despair?
+ca-03_mov_scenario_01|52.5|The girl and the young man, side by side.|At last, they reach the surface. Her journey has begun.
+ca-03_mov_scenario_01|60|A black card with gold ornaments.|Chapter 1: Emergence
+ca-03_mov_scenario_02|2.5|Rows of face-down cards. They turn over: a desert, and in it the mouth of a cave.|
+ca-03_mov_scenario_02|10|The girl comes out, the young man behind her.|She sees the sun's light for the first time.
+ca-03_mov_scenario_02|15|The dunes turn into reddish scrubland.|Thoughts of revenge consume her as they reach a new town.
+ca-03_mov_scenario_02|22.5|A town of brick paths, with chimneys.|One built of steel, and governed by elders.
+ca-03_mov_scenario_02|27.5|A hall with red carpet, figures in black robes along its sides. The girl's card spins.|The elders bestow upon her a weapon.
+ca-03_mov_scenario_02|30|By candlelight, the card of a wolflike beast. Other cards gather around it: the same beasts, now as pictures on battle cards.|Now she has the power to capture and control the very monsters she despises.
+ca-03_mov_scenario_02|37.5|In a cave the girl, now in a white coat, cuts the card of a dark figure in two.|The girl defeats a vile beast.
+ca-03_mov_scenario_02|42.5|The red hall. An arc of light sweeps from the young man to a robed elder, whose card burns away.|The boy exacts his vengeance upon the elders.
+ca-03_mov_scenario_02|47.5|At the edge of the town waits a small ship with a black sail. The two come to it.|Aimless, they wander together...
+ca-03_mov_scenario_02|52.5|Desert and rocks rush past.|...vowing to one day see the stars.
+ca-03_mov_scenario_02|60|A black card with gold ornaments.|Chapter 2: Beginnings
+ca-03_mov_scenario_03|2.5|Dunes. The young man, the girl in the white coat and their ship with the black sail.|Stranded in the desert, our heroes collapse in the heat.
+ca-03_mov_scenario_03|12.5|A young man in a grey hooded cloak and a scholar's cap with leaves on it joins them. His card topples over.|A young scholar of monsters finds them.
+ca-03_mov_scenario_03|17.5|A camp on red scrubland, with tents. A man in a top hat carries a sack; beside him a girl with two horns, dressed in black.|Before long, they come upon a circus in the sands.
+ca-03_mov_scenario_03|25|The horned girl and the girl in the white coat, next to each other.|They agree to search for the troupe's lost members.
+ca-03_mov_scenario_03|32.5|Between dark brick walls a giant serpent faces the young man and the girl. Two slashes of light cross over it.|...which leads to a most unusual alliance.
+ca-03_mov_scenario_03|40|The man in the top hat and the horned girl. Her card leaves his side.|The beast tamer wishes to join them on their journey.
+ca-03_mov_scenario_03|47.5|The scholar beside a black silhouette in a long robe. The silhouette goes up in flames.|As does the scholar, who's out to solve a mystery from his past.
+ca-03_mov_scenario_03|55|Over the dunes the four gather, one after another.|Now a party of four, our heroes set out anew.
+ca-03_mov_scenario_03|65|A black card with gold ornaments.|Chapter 3: A City Ablaze
+ca-03_mov_scenario_04|2.5|The four travelers where the dunes end and the ground glows red.|Their travels take them...
+ca-03_mov_scenario_04|10|A town of brick paths behind wooden fences, fire on one side.|...to a city built around a burning lake.
+ca-03_mov_scenario_04|15|A tall man with white hair in a dark buttoned coat, and a woman with a small child.|Its children are hungry; its aristocrat too anxious over poison to act.
+ca-03_mov_scenario_04|20|The four among boulders.|To save the city, our heroes must defeat a mighty foe.
+ca-03_mov_scenario_04|27.5|A beast with blood-red scales. A white magic circle closes around its card and leaves a crowned crest on it.|The Flame Primal.
+ca-03_mov_scenario_04|32.5|Violet haze covers the town. The cards of the villagers tilt and fall.|The poison, however, remains.
+ca-03_mov_scenario_04|37.5|An old villager's card, and then nothing but the burning lake.|Its source is nothing less than the flaming water on which the city relies.
+ca-03_mov_scenario_04|47.5|Brick paths, with patches of the red water between them.|Still, the people carry on using it...
+ca-03_mov_scenario_04|52.5|The man in the dark coat and the woman with the child. Violet blotches spread over their cards.|...knowing full well it is what ails them.
+ca-03_mov_scenario_04|57.5|Forest under snow.|With heavy hearts, our heroes set out in search of Newterra.
+ca-03_mov_scenario_04|65|A black card with gold ornaments.|Chapter 4: Guiding Light
+ca-03_mov_scenario_05|2.5|The four, the horned girl in front. Violet blotches eat through her card.|The beast tamer collapses, poisoned.
+ca-03_mov_scenario_05|10|A village of brick and sand, with pale statues and someone in white under a hood with long ears.|The party seeks refuge in the Village of Light.
+ca-03_mov_scenario_05|15|More villagers in pious robes.|Alas, the people of this village abhor monsters.
+ca-03_mov_scenario_05|22.5|The horned girl alone in the middle, the villagers all around her.|They torment Tralis, their bigotry birthed by their religious beliefs.
+ca-03_mov_scenario_05|30|A marble hall with one face-down card.|Yet who should step in to save our heroes...
+ca-03_mov_scenario_05|35|It turns over: a young woman in white robes, her hands at her chest.|...but the religion's young guru?
+ca-03_mov_scenario_05|40|In a white hall with statues the four face a ragged black figure. It is gone, and a card shows a stone slab with writing.|The guru tells them where to find a certain stone tablet.
+ca-03_mov_scenario_05|47.5|The four between carved stone walls.|But when our heroes return to the Village of Light...
+ca-03_mov_scenario_05|55|A card with a dark figure whirls through the village. The streets lie empty.|...they find every last inhabitant dead.
+ca-03_mov_scenario_05|60|A white church, alone among dark walls.|
+ca-03_mov_scenario_05|62.5|A black card with gold ornaments.|Chapter 5: The Endwall
+ca-03_mov_scenario_06|2.5|Snow on every side. The girl in the white coat, and then the other three.|
+ca-03_mov_scenario_06|7.5|A lone house below dark mountains. An old woman in a dark fur hood.|Our heroes meet a solitary old woman.
+ca-03_mov_scenario_06|15|A snow-covered path that leads away between walls.|She'd patiently awaited her son's return.
+ca-03_mov_scenario_06|20|The four in the snow, mountains ahead of them.|The villagers pined for a far-off land.
+ca-03_mov_scenario_06|25|Cliffs of ice.|Her son most of all, and so he set off to scale the Endwall.
+ca-03_mov_scenario_06|32.5|A wall of ice and a face-down card. It turns over: a creature made of ice shards.|But the frigid, formidable cliff...
+ca-03_mov_scenario_06|37.5|Rows of graves in the snow, each a mound with a wooden marker.|...spells doom for any who dare climb it.
+ca-03_mov_scenario_06|45|The old woman's card. Blue flames climb up and consume it.|Eventually it breaks even the old woman's spirit.
+ca-03_mov_scenario_06|52.5|Frozen cliffs. The young man, the scholar and the girl in the white coat.|Such a place offers nothing but dashed hopes and bleak prospects.
+ca-03_mov_scenario_06|57.5|Their ship rises past the ice, hanging from a striped balloon.|
+ca-03_mov_scenario_06|60|A black card with gold ornaments.|Chapter 6: Newterra
+ca-03_mov_scenario_07|2.5|The places of the journey rush past: the cave, the burning lake, the ice.|
+ca-03_mov_scenario_07|10|The four arrive at a forest under snow.|At last, our heroes reach Newterra.
+ca-03_mov_scenario_07|15|Mountains and white plains.|A vast tract of land stretches out before them...
+ca-03_mov_scenario_07|22.5|A village. A fat monster sits behind a counter; in front, people in servants' clothes.|...upon which sits a village where monsters keep humans as pets.
+ca-03_mov_scenario_07|27.5|A green slime keeps a shop. A handwritten note lies before it.|Stunned by this strange turn of events...
+ca-03_mov_scenario_07|35|The girl in the white coat among the monsters. A blade sweeps past, and the captives come to her side.|...our heroes fight to free those imprisoned.
+ca-03_mov_scenario_07|42.5|A huge scaled monster faces the four. A slash of light cuts it down.|
+ca-03_mov_scenario_07|47.5|In its place lie black cards with glowing words: Tú y yo somos iguales.|Alas, a monster's final words...
+ca-03_mov_scenario_07|52.5|The glowing words pile up around the girl until all color is gone from her card.|...plunge the young girl's spirit into shadow.
+ca-03_mov_scenario_07|57.5|A black card with gold ornaments.|Chapter 7: Past Is Prologue

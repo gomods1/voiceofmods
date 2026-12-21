@@ -1,0 +1,215 @@
+# video|second|what is seen|text printed in the video (empty: not copied yet)
+ca-01_mov_scenario_01|2.5|Karten liegen in Reihen auf einem dunklen Holztisch: ein Ziegelweg, dazwischen Dorfbewohner.|Vor langer Zeit, als die Menschen in Frieden lebten ...
+ca-01_mov_scenario_01|10|Eine Karte zeigt die schwarze Silhouette eines Drachen mit erhobenen Flügeln.|... tauchte plötzlich ein Drache auf, der die Welt in Angst und Schrecken versetzte.
+ca-01_mov_scenario_01|15|Zwei Karten gepanzerter Ritter, auf ihre Schwerter gestützt, stehen dem Drachen gegenüber. Der obere Rand der Drachenkarte flammt auf.|Nach einem erbitterten Kampf gelang es dem versammelten königlichen Heer, den Drachen zu besiegen.
+ca-01_mov_scenario_01|20|Die Drachenkarte zieht sich von den Rittern zurück.|Schwer verwundet floh der Drache davon und verschwand daraufhin.
+ca-01_mov_scenario_01|27.5|Eine Textkarte liegt allein auf dem Tisch. Ihre Oberfläche knittert und reißt.|Seither sind viele Jahre vergangen ...
+ca-01_mov_scenario_01|32.5|Eine Stadt aus Karten: Ziegelwege am Meer, ein junger Dorfbewohner, Läden.|Die Menschen leben wieder in Frieden und Wohlstand.
+ca-01_mov_scenario_01|37.5|Ein weißes Schloss mit orangen Dächern. Karten von Rittern landen daneben.|Doch eines Tages versetzt die Nachricht, dass der Drache zurückgekehrt sei, den Hof in Aufruhr.
+ca-01_mov_scenario_01|42.5|Eine geflieste Halle mit rotem Teppich. Drei goldumrahmte Karten leuchten auf: ein dunkelhäutiger Krieger mit weißem Haar, eine Frau in Weiß mit langem violettem Haar, ein bärtiger Mann im weißen Umhang.|Auf Geheiß der Königin strömen Abenteurer in die Burg, um die Jagd auf den Drachen zu beginnen ...
+ca-01_mov_scenario_01|52.5|Eine schwarze Karte mit goldenen Verzierungen.|Kapitel 1. Auf der Suche
+ca-01_mov_scenario_02|2.5|Ein alter Mann mit langem Bart und hohem Hut sitzt auf einem Thron mit hoher Lehne.|Eine ungewöhnliche Gruppe aus drei Abenteurern geht auf Befehl der Königin auf Drachenjagd ...
+ca-01_mov_scenario_02|10|Ein junger Mann mit zerzaustem Haar, ganz in Blau, hält ein Schwert.|Ein junger Möchtegern-Held, der es nur auf die Belohnung abgesehen hat.
+ca-01_mov_scenario_02|15|Neben ihm ein rundes graues Wesen mit Mütze und geschupptem Schwanz.|Ein schweigsames Monster, das an der Seite des jungen Mannes reist.
+ca-01_mov_scenario_02|20|Eine Frau mit langem schwarzem Haar, ganz in Schwarz, an der erhobenen Hand ein türkiser Fleck.|Zu guter Letzt eine stolze Magierin unbekannter Herkunft, die einen Groll gegen den Drachen hegt.
+ca-01_mov_scenario_02|25|Auf der einen Seite Wiesenkarten, auf der anderen Höhlenkarten.|Sie mögen verschiedene Ziele verfolgen, doch gemeinsam bereisen sie die Welt auf der Jagd nach dem Drachen.
+ca-01_mov_scenario_02|32.5|In einer Höhle schneidet ein Lichthieb über zwei Monsterkarten, die über einer roten Schatztruhe liegen.|
+ca-01_mov_scenario_02|35|Der Krieger, die Frau mit violettem Haar und der Mann im weißen Umhang erscheinen zusammen.|Einige unverschämte Mitglieder des Weißen Ordens kommen ihnen dabei immer wieder in die Quere ...
+ca-01_mov_scenario_02|40|Waldkarten türmen sich auf, bis sie den Tisch bedecken.|Doch auf der Suche nach Informationen gelangen sie in den Irrwald, ein undurchdringliches Meer aus Bäumen.
+ca-01_mov_scenario_02|45|Eine verdeckte Karte dreht sich zwischen den Bäumen um: ein Mädchen mit hellem Haar.|In den Tiefen des Irrwalds treffen die selbsternannten Helden auf ein sonderbares Mädchen ...
+ca-01_mov_scenario_02|52.5|Eine schwarze Karte mit goldenen Verzierungen.|Kapitel 2. Der Irrwald
+ca-01_mov_scenario_03|5|Hohes Gras ringsum.|Nachdem die Helden die Rätsel des Irrwalds entschlüsselt haben, dringen sie weiter in das Innere vor.
+ca-01_mov_scenario_03|10|Das Mädchen mit hellem Haar erscheint vor einem Standstein.|Dort treffen sie ein Mädchen, das sich als Mitglied des Waldvolks vorstellt.
+ca-01_mov_scenario_03|15|Der Wald weicht einem Ziegelweg und einem Haus.|Sie führt die Helden in das Dorf ihres Volkes.
+ca-01_mov_scenario_03|20|Ein Häuschen unter blauem Himmel. Flammen verschlingen seine Karte.|Doch plötzlich wird das Haus des Mädchens von einem Feuer heimgesucht.
+ca-01_mov_scenario_03|25|Die Karte des Mädchens, allein auf dem Tisch.|Die Renovierungskosten, die durch das Feuer entstanden sind, bedeuten eine Menge Schulden für sie.
+ca-01_mov_scenario_03|30|Der junge Mann, das Wesen und die Hexe versammeln sich um sie.|Deshalb beschließt sie, sich den Helden auf der Jagd nach dem Drachen anzuschließen.
+ca-01_mov_scenario_03|35|Sandboden und Wiesen gleiten vorbei.|Mit einer neuen Gefährtin an ihrer Seite lassen die Helden das Dorf des Waldvolks hinter sich.
+ca-01_mov_scenario_03|42.5|Ein lächelnder grüner Schleimling. Weitere Karten landen um ihn: Dorfbewohner und kleine Monster nebeneinander.|Nun wartet ein wundersames Dorf auf sie, in dem Menschen und Monster friedlich koexistieren.
+ca-01_mov_scenario_03|52.5|Eine schwarze Karte mit goldenen Verzierungen.|Kapitel 3. Das Dorf der Koexistenz
+ca-01_mov_scenario_04|5|Eine Dorfstraße aus Ziegelkarten, mit einer Frau und dem grünen Schleimling.|Durch die Vorfälle im Dorf der Koexistenz zwischen Menschen und Monstern ...
+ca-01_mov_scenario_04|10|Die Hexe, ihr gegenüber eine schwarze Silhouette. Sie leuchtet auf: eine Person in Schwarz mit kurzem dunklem Haar und einem verdeckten Auge.|... sieht sich die stolze Magierin mit einem Mann konfrontiert, der ihre Vergangenheit kennt.
+ca-01_mov_scenario_04|15|Eine Lichtklinge blitzt zwischen dieser Karte und den drei des Weißen Ordens.|Während die Gruppe des Weißen Ordens gegen den Mann mit Augenklappe kämpft ...
+ca-01_mov_scenario_04|22.5|Die vier Gefährten umringen die Karte des grünen Schleimlings.|... gelingt es den Helden, das vermisste Monster zu finden und zurückzubringen.
+ca-01_mov_scenario_04|27.5|Eine Platte mit Braten und ein breiter Mann mit lockigem grauem Haar und Pelzkragen, lächelnd.|Doch dann erkennen sie, welche Wahrheit hinter der Koexistenz im Dorf steckt.
+ca-01_mov_scenario_04|32.5|Die Karte des runden Monsters. Dunkelviolette Flecken breiten sich aus, bis sie es bedecken.|Beim Versuch, den Helden zu schützen, wird das schweigsame Monster vom Dolch des Bürgermeisters getroffen.
+ca-01_mov_scenario_04|37.5|Der junge Mann, das Mädchen und die Hexe bleiben übrig.|Die Helden eilen in die nächste Stadt, um einen Weg zu finden, es zu retten.
+ca-01_mov_scenario_04|45|Zwei schwarze Silhouetten großer Männer. Sie leuchten auf: einer mit einem Fuchs um die Schultern, einer mit langem dunklem Haar und Großschwert.|Dort treffen sie einen muskulösen Mann, der sein Brot als Trophologe verdient ...
+ca-01_mov_scenario_04|52.5|Eine schwarze Karte mit goldenen Verzierungen.|Kapitel 4. Die Küstenstadt
+ca-01_mov_scenario_05|5|Dieselben zwei Silhouetten, eine auf jeder Seite.|In der Küstenstadt treffen die Helden auf den muskelbepackten Sohn des Trophologen.
+ca-01_mov_scenario_05|10|Die erste leuchtet auf: ein muskulöser bärtiger Mann mit einem Fuchs um die Schultern und einer roten Flasche in der Hand.|Während der Vater dem Sohn einhämmern will, dass Wissen Macht sei ...
+ca-01_mov_scenario_05|15|Die zweite leuchtet auf: ein muskulöser junger Mann mit langem dunklem Haar und Großschwert.|... ist der Sohn davon überzeugt, dass Kraft Macht bedeutet und lehnt sich gegen ihn auf.
+ca-01_mov_scenario_05|20|Ein weißes Lichtband fegt die violetten Flecken von der Karte des runden Monsters.|Dank der Hilfe der beiden gelingt es den Helden, ihren Monster-Gefährten zu retten.
+ca-01_mov_scenario_05|25|Wieder die Karte des Vaters.|Nachdem die Helden wertvolle Informationen vom Trophologen erhalten haben ...
+ca-01_mov_scenario_05|30|Die Ansicht wandert über Strand, Meer, eine Stadt und Wiesen zu einem weißen Turm.|... brechen sie auf, um herauszufinden, welches Monster hinter dem lauten Gebrüll steckt.
+ca-01_mov_scenario_05|42.5|Fünf Gefährten versammeln sich, darunter der junge Schwertkämpfer.|Dieses Monster soll sich Gerüchten zufolge in einem Turm in Küstennähe eingenistet haben.
+ca-01_mov_scenario_05|47.5|Die schwarze Silhouette des Drachen.|Und was die Helden dort entdecken ...
+ca-01_mov_scenario_05|52.5|Eine schwarze Karte mit goldenen Verzierungen.|Kapitel 5. Der Drachenturm
+ca-01_mov_scenario_06|5|Ein Ring aus weißem Licht birst um die Gefährten und einen schwarzen Drachen, nun ganz zu sehen.|Auf der Spitze des Turms treffen der selbsternannte Held und seine Gefährten auf den Drachen ...
+ca-01_mov_scenario_06|10|Die Person in Schwarz steht neben dem Drachen. Beide Karten verlassen den Tisch.|Doch inmitten des Kampfes mischt sich der Mann mit Augenklappe ein, woraufhin der Drache entkommt.
+ca-01_mov_scenario_06|20|Die Karte der Hexe, verwandelt: eine breite, kräftig gebaute Gestalt in derselben schwarzen Kleidung.|Was ihnen bleibt, ist die neugefundene Kraft der schwarzen Magierin ...
+ca-01_mov_scenario_06|22.5|Ein hölzernes Segelboot, umgeben von Meereskarten.|Die Gefährten steigen in ein Boot und folgen dem Drachen, der in Richtung des Ozeans davongeflogen ist.
+ca-01_mov_scenario_06|30|Die Meereskarten liegen schief um das Boot.|Auf der langen Reise erklingt in der Morgendämmerung ein Brüllen und die Brise wiegt das Boot ...
+ca-01_mov_scenario_06|35|Die Gefährten drängen sich neben dem Text zusammen.|Die Helden begeben sich an Deck und lassen den Blick in die Ferne schweifen.
+ca-01_mov_scenario_06|42.5|Eine Insel aus Wiesen-, Wald- und Holzkarten in violettem Dunst.|Dort entdecken sie die Umrisse einer Insel, über die sich ein unheilvoller Schleier gelegt hat.
+ca-01_mov_scenario_06|50|Ein Dorf aus Ziegelwegen. Seine Bewohner sind nur schwarze Silhouetten.|Auf ihr befindet sich ein Dorf, dessen Luft von einem mysteriösen Miasma erfüllt ist.
+ca-01_mov_scenario_06|57.5|Eine schwarze Karte mit goldenen Verzierungen.|Kapitel 6. Insel der Traurigkeit
+ca-01_mov_scenario_07|5|Dorfbewohner mit gequältem Lächeln und ein Ritter mit kurzem hellem Haar in weißer Rüstung.|Auf einer Insel, der es an Arzneien mangelt, beklagen die Weißen Ritter die Lage.
+ca-01_mov_scenario_07|10|Eine Textkarte, allein.|Der qualmende Gipfel eines Vulkans ist Schauplatz des erneuten Aufeinandertreffens mit dem Drachen.
+ca-01_mov_scenario_07|15|Ein Lichtbogen fegt vom Drachen zu den Gefährten.|Der Drache und der Mann mit der Augenklappe lüften das Geheimnis um den falschen Frieden auf der Welt ...
+ca-01_mov_scenario_07|25|Der Drache liegt auf einem Haufen aus Gegenstandskarten: Fläschchen, Federn, Juwelen.|Die Arzneien der Menschen wurden allesamt auf Kosten des Drachen gewonnen.
+ca-01_mov_scenario_07|30|Die Farben weichen aus den Gegenständen. Die Karte des Drachen verschwindet.|Als der Drache sein Leben aushaucht, beginnt die Erde zu beben und der Vulkan bricht aus.
+ca-01_mov_scenario_07|35|Alles wird rot. Fels- und Lavakarten füllen den Tisch, und die Gefährten hasten darüber.|Die Helden müssen auf der Flucht der Lava entkommen, die der Vulkan ausspeist.
+ca-01_mov_scenario_07|45|Das Rot verblasst über den dreien des Weißen Ordens.|Worin liegt das wahre Ziel des Ordens und welche Geheimnisse birgt diese Insel?
+ca-01_mov_scenario_07|50|Der Ritter in Weiß neben einem offenen, rot ausgekleideten Koffer, darin ein kleines verziertes Fläschchen.|Der Weiße Ritter, der irgendwohin verschwand, und die mysteriöse Kraft der Drachentränen ...
+ca-01_mov_scenario_07|57.5|Eine schwarze Karte mit goldenen Verzierungen.|Kapitel 7. Die Tränen des Drachen
+ca-02_mov_scenario_01|5|Karten aus türkisem Meer, dazwischen dunkle Felsen.|Inmitten eines strahlend blauen Meeres lagen Inseln, die von Naturgeistern bewohnt wurden.
+ca-02_mov_scenario_01|12.5|Wiesen und Wald um einen runden Tempel mit Säulen. An seinen Seiten die schwarzen Silhouetten einer Frau mit hochgesteckten Haaren und eines Mannes.|Auf diesen Inseln führten die Miko, beschützt von ihren Getreuen, eine wichtige Zeremonie durch.
+ca-02_mov_scenario_01|17.5|Zwischen ihnen erscheint eine dritte Silhouette: eine kleine Gestalt mit Hörnern und Krone.|Seit uralten Zeiten beriefen sie sich auf die Kräfte der Naturgeister, um ihre Inseln zu beschützen.
+ca-02_mov_scenario_01|22.5|Die kleine Silhouette ist fort, dann die der Frau; die des Mannes zerbröckelt. Ein Dorf bleibt zwischen den Wiesen.|Doch auf einer der Inseln war keine Miko mehr anwesend und ihr drohte der Untergang.
+ca-02_mov_scenario_01|30|Die Farbe weicht aus dem Land, bis alles grau ist.|
+ca-02_mov_scenario_01|32.5|Ein junger Mann mit kurzem schwarzem Haar und dunkler Jacke, ein Schwert auf dem Rücken.|Ein junger Seefahrer brach auf, um einen Weg zu finden, seine Heimat zu retten.
+ca-02_mov_scenario_01|35|Neben ihm ein Mädchen mit türkisem Haar und weißem Mantel mit Puffärmeln.|Dabei traf er ein rätselhaftes Mädchen – eine Miko, die ihre Kräfte und ihre Stimme verloren hatte.
+ca-02_mov_scenario_01|40|Ein graues Plüschwesen mit roten Hörnern, rotem Mund und Krone. Karten mit Waffen gleiten um es herum.|Von einem Naturgeist wurden sie auf die Suche nach den Reliquien der Miko geschickt ...
+ca-02_mov_scenario_01|45|Die Wiese weicht einem hellen Strand und einem Holzsteg, dann dem Meer. Ein Schiff reitet auf dem Rücken eines blauen Meerwesens.|Und so segelten sie los, um den Inseln und ihren Legenden auf die Spur zu gehen.
+ca-02_mov_scenario_01|52.5|Eine schwarze Karte mit goldenen Verzierungen.|Der Beginn der Reise
+ca-02_mov_scenario_01|55|Dieselbe Karte, mit einem anderen Wort.|Fin
+ca-02_mov_scenario_02|5|Ein Mädchen mit langem schwarzem Haar, im kurzen blauen Kleid mit weiten weißen Ärmeln, hebt ein Großschwert.|Die blaue Miko war wunderschön und neckisch zugleich.
+ca-02_mov_scenario_02|10|Neben ihr ein junger Mann mit grauem Haar, schwarzer Weste und weißen Ärmeln, ein Schwert an der Seite.|Ihr Getreuer hingegen war besonnen und stets verlässlich.
+ca-02_mov_scenario_02|17.5|Die beiden Karten liegen dicht beieinander.|Verliebt verbrachten sie ihre Tage in Harmonie.
+ca-02_mov_scenario_02|22.5|Die Ansicht wandert durch eine Höhle.|Ihr gemeinsames Abenteuer ...
+ca-02_mov_scenario_02|27.5|Die Höhle öffnet sich zu einem hellen Strand und einem dunklen Meer mit Kristallgruppen.|... gab der Miko die Kraft, ihr grausames Schicksal zu akzeptieren.
+ca-02_mov_scenario_02|35|Vor den beiden eine leuchtende Karte: ein Paar Ohrringe mit türkisen Tropfen.|
+ca-02_mov_scenario_02|40|Dunkles Meer. Dann ein Steinaltar, umgeben von blauem Pflaster und Wasser.|Am Altar auf dem Meeresgrund erlosch ihr Lächeln in der tobenden Gischt ...
+ca-02_mov_scenario_02|47.5|Weißes Licht reißt über ihre Karte. Sie löst sich in Blasen auf, ihr Platz ist leer.|
+ca-02_mov_scenario_02|52.5|Der junge Mann allein. Schwarze Federn fallen von seiner Karte.|... woraufhin ihr Getreuer die Abscheu offenbarte, die er für sie empfand.
+ca-02_mov_scenario_02|57.5|Der junge Matrose mit schwarzem Haar, über dem Meer.|Die Schreie ihres Leidens hinterließen tiefe Spuren in den Herzen derer, die Zeugen ihres Schicksals wurden.
+ca-02_mov_scenario_02|62.5|Eine schwarze Karte mit goldenen Verzierungen.|Die Geschichte der blauen Miko
+ca-02_mov_scenario_02|67.5|Dieselbe Karte, mit einem anderen Wort.|Fin
+ca-02_mov_scenario_03|2.5|Ein Feuerring und ein Lichthieb bersten über dem Tisch.|
+ca-02_mov_scenario_03|5|Ein junger Mann mit kurzem hellem Haar, in Schwarz und Rot, steht der Karte eines Skeletts mit Schwert gegenüber.|Ein in Rot gekleideter Junge, getrieben von seinem Wunsch nach Stärke.
+ca-02_mov_scenario_03|10|Ein Ritter in voller roter Rüstung, mit Schwert und Schild, schlägt die Karte des Skeletts weg.|Ein Ritter in roter Rüstung, gestählt durch tausend Schlachten.
+ca-02_mov_scenario_03|17.5|Der junge Mann und der Ritter, Seite an Seite.|Unter der Anleitung des Ritters erlernte der Junge den Umgang mit der Klinge.
+ca-02_mov_scenario_03|22.5|Eine Stadt aus Ziegelwegen, mit einem roten Laden und einer blauen Schmiede.|In einem Land, wo sich die stärksten Kämpfer versammeln ...
+ca-02_mov_scenario_03|27.5|Zwischen den Ziegeln der junge Mann neben einem Mann im langen schwarzroten Umhang.|... war er dazu verdammt, nicht zur Miko werden zu können.
+ca-02_mov_scenario_03|35|Über der Stadt steht eine runde rote Arena.|Um seine Fähigkeiten unter Beweis zu stellen, nahm er an einem Turnier teil.
+ca-02_mov_scenario_03|40|Auf Sandboden nehmen der junge Mann und der rote Ritter ein dunkles Monster von beiden Seiten in die Zange; es verschwindet. Der Matrose und das Mädchen mit türkisem Haar sehen zu.|
+ca-02_mov_scenario_03|45|Der junge Mann bleibt allein. Seine Karte wird durch eine andere ersetzt: eine Gestalt im schwarzen Schleier und rotschwarzem Kleid.|Mit seinen Siegen erstritt der Junge sich das Recht, als rote Miko anerkannt zu werden.
+ca-02_mov_scenario_03|55|Das Mädchen mit türkisem Haar, allein auf dem Tisch.|Seine Kühnheit diente der angehenden Miko zum Vorbild ...
+ca-02_mov_scenario_03|62.5|Eine schwarze Karte mit goldenen Verzierungen.|Die Geschichte der roten Miko
+ca-02_mov_scenario_03|65|Dieselbe Karte, mit einem anderen Wort.|Fin
+ca-02_mov_scenario_04|2.5|Eine schwarze Silhouette im langen Umhang leuchtet auf: ein Mädchen mit langem weißem Haar und schwarzer Schleife, ganz in Weiß.|Die weiße Miko – hochmütig und vornehm.
+ca-02_mov_scenario_04|10|Neben ihr eine dunkelhäutige Gestalt mit kurzem schwarzem Haar, in derselben weißen Uniform.|Die weiße Getreue – rechtschaffen, aber tollpatschig.
+ca-02_mov_scenario_04|15|Weißes Pflaster, Bäume und ein Wasserkanal. Die zwei stehen sich gegenüber.|Stolz dienten die beiden Streithähne ihrer Stadt.
+ca-02_mov_scenario_04|22.5|Dunkler Wald und Wiesen.|Während sie treu ihre Befehle ausführten, erfuhren sie ...
+ca-02_mov_scenario_04|30|Neben dem Mädchen mit weißem Haar eine schwarze Silhouette in weitem Gewand.|... von der Dunkelheit, die sich hinter dem reinen Weiß der Stadt verbarg.
+ca-02_mov_scenario_04|35|Die Silhouette leuchtet auf: eine Frau in weißen Gewändern, mit demselben hellen Haar.|
+ca-02_mov_scenario_04|40|Eine dunkle Halle mit verzierten Säulen, die einen Totenkopf tragen.|Obwohl sie sich gemeinsam der düsteren Wahrheit stellen konnten ...
+ca-02_mov_scenario_04|45|Die zwei in Weiß, dem Mädchen mit türkisem Haar und dem Matrosen gegenüber.|
+ca-02_mov_scenario_04|47.5|Die zwei weißen Karten liegen übereinander gestürzt. Ihre Kleider sind rot geworden, die Ränder der Karten brennen. Karten von Menschen in Weiß umgeben sie.|... fand ihre Reise ein blutiges Ende.
+ca-02_mov_scenario_04|55|Der Matrose und das Mädchen mit türkisem Haar.|Ist ihr Ende ein Beweis für das tragische Schicksal jeder Miko?
+ca-02_mov_scenario_04|62.5|Eine schwarze Karte mit goldenen Verzierungen.|Die Geschichte der weißen Miko
+ca-02_mov_scenario_04|65|Dieselbe Karte, mit einem anderen Wort.|Fin
+ca-02_mov_scenario_05|2.5|Eine Silhouette mit erhobener Hand leuchtet auf: eine Person mit dunklem, zurückgekämmtem Haar im langen schwarzen Mantel.|Der schwarze Getreue – grob gestrickt und doch fürsorglich.
+ca-02_mov_scenario_05|7.5|Neben ihr ein Mädchen mit grauem Haar, ebenfalls im schwarzen Mantel.|Die schwarze Miko – glücklos, dafür jedoch erfüllt von Liebe.
+ca-02_mov_scenario_05|12.5|Hohes trockenes Gras, in der Mitte eine blauviolette Blume. Die Karte des Mädchens liegt daneben.|Das Geheimnis, welches die Miko in ihrem Leib trug, wurde von der Kraft einer seltenen Blume gehütet.
+ca-02_mov_scenario_05|22.5|Die Graskarten zerstreuen sich; das Mädchen bleibt allein.|Doch sie litt unter einer ungleich schwereren Last: Der Pflicht, die Insel vor Unglück zu bewahren.
+ca-02_mov_scenario_05|27.5|Im Gras stehen drei Monster in einer Reihe dem Diener, dem Matrosen und dem Mädchen mit türkisem Haar gegenüber.|
+ca-02_mov_scenario_05|30|Die drei Monster sind fort. Ein Lichthieb fällt eine riesige dunkle Schlange.|Ihre Begleiter beschützten das Dorf, während die Miko ihr Kind zur Welt brachte.
+ca-02_mov_scenario_05|37.5|Dorfbewohner in Schwarz um das Paar. Eine goldene Karte fällt zwischen sie: ein in weißes Tuch gewickeltes Baby.|
+ca-02_mov_scenario_05|40|Die Karte des Mädchens wird zu einer schwarzen Karte mit Sarg.|Sie schenkte dem Kind einen Namen und tat ihren letzten Atemzug.
+ca-02_mov_scenario_05|45|Das Land fällt Karte für Karte weg, das Meer tritt an seine Stelle. Das Schiff auf dem Rücken des Meerwesens segelt weiter.|Während die Insel hinter ihnen versank, betete die Gruppe für die Zukunft des Getreuen und seines Kindes.
+ca-02_mov_scenario_05|55|Der Matrose und das Mädchen mit türkisem Haar.|Liebe und Pflicht – die zwei unsäglichen Waagschalen, zwischen denen das Herz wählen muss.
+ca-02_mov_scenario_05|62.5|Eine schwarze Karte mit goldenen Verzierungen.|Die Geschichte der schwarzen Miko
+ca-02_mov_scenario_05|65|Dieselbe Karte, mit einem anderen Wort.|Fin
+ca-02_mov_scenario_06|5|Auf See taucht ein Monster mit langen Tentakeln vor dem Matrosen und dem Mädchen mit türkisem Haar auf.|Ein unheilvolles Monster griff ihre Heimat an.
+ca-02_mov_scenario_06|12.5|Ein Segelschiff kommt an, mit mehreren Dorfbewohnern und einem Mann in dunkler Kleidung, der einen großen Sack trägt.|Doch unerwarteter Beistand verhalf den zwei Beschützern zum Sieg.
+ca-02_mov_scenario_06|20|Eine Textkarte, allein. Der Tisch um sie wird grau.|Nach dem Kampf kam das lange gehütete Geheimnis des Dorfes ans Licht.
+ca-02_mov_scenario_06|27.5|Das Mädchen, farbig, zwischen vier farblosen Dorfbewohnern, die sie ansehen.|Die Kaltherzigkeit der Dorfbewohner ...
+ca-02_mov_scenario_06|32.5|Neben ihr, ebenfalls farblos, der Mann mit dem Sack.|Die Geringschätzung ihres eigenen Vaters ...
+ca-02_mov_scenario_06|42.5|Dasselbe Mädchen als kleines Kind in weißer Kapuze. Die Farbe kehrt auf den Tisch zurück.|All das sollte zum Schutz der Miko dienen.
+ca-02_mov_scenario_06|50|Zwischen Blumen, unter fallenden Blütenblättern, Vater und Tochter zusammen, beide farbig.|Ein furchtbares Netz aus Lügen, das das Dorf zu ihrem Wohl gesponnen hatten.
+ca-02_mov_scenario_06|55|Sie bleiben Seite an Seite.|Sie warf sich ihrem Vater in die Arme. Ihr Schluchzen kündete von einem Neubeginn ...
+ca-02_mov_scenario_06|62.5|Eine schwarze Karte mit goldenen Verzierungen.|Die Geschichte von Termina
+ca-02_mov_scenario_06|65|Dieselbe Karte, mit einem anderen Wort.|Fin
+ca-02_mov_scenario_07|2.5|Eine Welt ohne Farbe: schwarzer Boden, ein grauer Tempel.|Die Welt des Herzens – schwarz und düster war sie.
+ca-02_mov_scenario_07|10|Der Boden bricht in Blöcke auseinander. Weiße Handschrift flackert darauf in vielen Sprachen: Angst, Asco, Ho paura.|Ihre zahlreichen Wunden erzählten von den Leiden des Mädchens.
+ca-02_mov_scenario_07|15|Das Mädchen als Kind, farbig, zwischen ihrem Vater und einer Frau im Umhang, beide grau.|Vom Kummer, als Miko geboren worden zu sein, die ihre Pflicht nicht erfüllen konnte ...
+ca-02_mov_scenario_07|20|Das Mädchen mit türkisem Haar, allein.|Vom Schmerz, von geliebten Menschen verachtet worden zu sein ...
+ca-02_mov_scenario_07|25|Der Matrose neben ihr, und ihr Schiff hinter ihnen in Grau.|Am Ende ihrer Reise blühte neue Hoffnung in ihrem verwundeten Herzen auf.
+ca-02_mov_scenario_07|32.5|Um die beiden kehrt die Handschrift zurück: Be with me.|Die Liebe, die sie lange unterdrückte, trat nun zum Vorschein.
+ca-02_mov_scenario_07|37.5|Licht flutet die dunklen Fliesen. Ein leuchtender blauer Schmetterling fliegt an den beiden vorbei, und Städte und Wälder werden hell.|Die dunklen Wolken lichteten sich und alles erstrahlte in alter Schönheit.
+ca-02_mov_scenario_07|47.5|Das Plüschwesen mit roten Hörnern, die Augen nun rot erleuchtet, gehalten von einer Gestalt mit langem weißem Haar.|Doch ein Naturgeist, den sie einst einen Freund wähnten, stürzte die Welt des Herzens erneut in die Finsternis ...
+ca-02_mov_scenario_07|57.5|Die schwarze Silhouette eines Turms aus schiefen, aufeinandergetürmten Gebäuden, mit Windmühlen.|
+ca-03_mov_scenario_01|2.5|Weißes Licht verblasst zu einer Wüste: Dünen, ein Kaktus, Treibsand mit Knochen darin.|Presented by SQUARE ENIX. Developed by Alim
+ca-03_mov_scenario_01|10|Eine Treppe führt hinab ins Dunkel. In einem Höhlendorf steht ein Mädchen mit wildem hellem Haar und Großschwert, Dorfbewohner um sie.|Ein Mädchen führte ein bescheidenes Leben als Beschützerin ihrer Heimat unter der Erde.
+ca-03_mov_scenario_01|20|Karten von Dorfbewohnern und Monstern fallen übereinander, darunter ein grüner Schleimling. Ein Lichthieb kreuzt sie.|Monster kamen und zerstörten die Idylle.
+ca-03_mov_scenario_01|25|Ein junger Mann mit kurzem weißem Haar, ganz in Schwarz.|Dann erschien ein mysteriöser Junge.
+ca-03_mov_scenario_01|30|Das Mädchen, umgeben von ihren Dorfbewohnern. Nacheinander werden ihre Karten zu schwarzen Karten mit Sarg.|Das Mädchen war verzweifelt, denn sie hatte nichts mehr, das sie beschützen konnte.
+ca-03_mov_scenario_01|35|Die Karte des jungen Mannes kommt an ihre Seite. Gemeinsam verlassen sie die Höhle.|Der Junge nahm ihre Hand und führte sie an die Oberfläche.
+ca-03_mov_scenario_01|47.5|Wieder Wüste, Karte um Karte Dünen.|Was erwartet sie dort? Eine strahlende Zukunft? Oder wieder nur düstere Enttäuschung?
+ca-03_mov_scenario_01|52.5|Das Mädchen und der junge Mann, Seite an Seite.|Ihr Abenteuer hat gerade erst begonnen.
+ca-03_mov_scenario_01|60|Eine schwarze Karte mit goldenen Verzierungen.|Es folgt: „Die Außenwelt“
+ca-03_mov_scenario_02|2.5|Reihen verdeckter Karten. Sie drehen sich um: eine Wüste, darin der Eingang einer Höhle.|
+ca-03_mov_scenario_02|10|Das Mädchen kommt heraus, der junge Mann hinter ihr.|Zum ersten Mal sah das Mädchen das Licht der Außenwelt.
+ca-03_mov_scenario_02|15|Die Dünen gehen in rötliches Buschland über.|Getrieben von ihrem Durst nach Rache erreichte sie eine Stadt ...
+ca-03_mov_scenario_02|22.5|Eine Stadt aus Ziegelwegen, mit Schornsteinen.|Erbaut aus Stahl und regiert von den Senatoren.
+ca-03_mov_scenario_02|27.5|Eine Halle mit rotem Teppich, an den Seiten Gestalten in schwarzen Roben. Die Karte des Mädchens dreht sich.|Die Senatoren gaben dem Mädchen eine Waffe.
+ca-03_mov_scenario_02|30|Im Kerzenlicht die Karte einer wolfsähnlichen Bestie. Andere Karten versammeln sich um sie: dieselben Bestien, nun als Bilder auf Kampfkarten.|Die Macht, die verhassten Monster in ihre Dienste zu stellen.
+ca-03_mov_scenario_02|37.5|In einer Höhle zerschneidet das Mädchen, nun im weißen Mantel, die Karte einer dunklen Gestalt in zwei Teile.|Sie nutzte diese Macht, um Rache an den Monstern zu nehmen.
+ca-03_mov_scenario_02|42.5|Die rote Halle. Ein Lichtbogen fegt vom jungen Mann zu einem Ältesten im Gewand, dessen Karte verbrennt.|Auch der Junge rächte sich – an den Senatoren der Stadt.
+ca-03_mov_scenario_02|47.5|Am Stadtrand wartet ein kleines Schiff mit schwarzem Segel. Die zwei gehen darauf zu.|Der Junge und das Mädchen hatten kein Zuhause mehr ...
+ca-03_mov_scenario_02|52.5|Wüste und Felsen rauschen vorbei.|Also versprachen sie einander, gemeinsam nach dem Sternenhimmel zu suchen.
+ca-03_mov_scenario_02|60|Eine schwarze Karte mit goldenen Verzierungen.|Es folgt: „Der Beginn der Reise“
+ca-03_mov_scenario_03|2.5|Dünen. Der junge Mann, das Mädchen im weißen Mantel und ihr Schiff mit dem schwarzen Segel.|In der Sandwüste verließen den Jungen und das Mädchen die Kräfte.
+ca-03_mov_scenario_03|12.5|Ein junger Mann im grauen Kapuzenumhang und einer Gelehrtenmütze mit Blättern darauf gesellt sich zu ihnen. Seine Karte kippt um.|Doch ein junger Monsterforscher eilte ihnen zu Hilfe.
+ca-03_mov_scenario_03|17.5|Ein Lager auf rotem Buschland, mit Zelten. Ein Mann mit Zylinder trägt einen Sack; neben ihm ein Mädchen mit zwei Hörnern, ganz in Schwarz.|Wenig später trafen sie auf einen Zirkustrupp.
+ca-03_mov_scenario_03|25|Das gehörnte Mädchen und das Mädchen im weißen Mantel, nebeneinander.|Sie halfen dem Direktor, ein Problem zu lösen ...
+ca-03_mov_scenario_03|32.5|Zwischen dunklen Ziegelmauern steht eine Riesenschlange dem jungen Mann und dem Mädchen gegenüber. Zwei Lichthiebe kreuzen sie.|... und schlossen dabei eine ungewöhnliche Freundschaft.
+ca-03_mov_scenario_03|40|Der Mann mit Zylinder und das gehörnte Mädchen. Ihre Karte verlässt seine Seite.|Die Dompteurin schloss sich der Gruppe an.
+ca-03_mov_scenario_03|47.5|Der Gelehrte neben einer schwarzen Silhouette im langen Gewand. Die Silhouette geht in Flammen auf.|Ebenso der Monsterforscher, der auf der Suche nach der Vergangenheit war.
+ca-03_mov_scenario_03|55|Über den Dünen versammeln sich die vier, einer nach dem anderen.|Zusammen machten sich die neuen Freunde auf die Reise.
+ca-03_mov_scenario_03|65|Eine schwarze Karte mit goldenen Verzierungen.|Es folgt: „Eine Stadt in Flammen“
+ca-03_mov_scenario_04|2.5|Die vier Reisenden dort, wo die Dünen enden und der Boden rot glüht.|Als Nächstes erwartete die Gruppe ...
+ca-03_mov_scenario_04|10|Eine Stadt aus Ziegelwegen hinter Holzzäunen, auf einer Seite Feuer.|... eine Stadt, deren Wasser in Flammen stand.
+ca-03_mov_scenario_04|15|Ein großer Mann mit weißem Haar im dunklen geknöpften Mantel, und eine Frau mit einem kleinen Kind.|Hungernde Waisen. Die Vergiftung eines Adligen.
+ca-03_mov_scenario_04|20|Die vier zwischen Felsbrocken.|Um sie zu retten, bedurfte es einer Heldentat.
+ca-03_mov_scenario_04|27.5|Eine Bestie mit blutroten Schuppen. Ein weißer Zauberkreis schließt sich um ihre Karte und hinterlässt ein gekröntes Wappen darauf.|Die Bestie, welche über die Flammen herrschte, musste den Tod finden.
+ca-03_mov_scenario_04|32.5|Violetter Dunst bedeckt die Stadt. Die Karten der Dorfbewohner kippen und fallen.|Doch das Gift sollte nicht aus der Stadt verschwinden.
+ca-03_mov_scenario_04|37.5|Die Karte eines alten Dorfbewohners, und dann nichts als der brennende See.|Die wahre Ursache war das brennende Wasser, von dem die Stadt abhängig war.
+ca-03_mov_scenario_04|47.5|Ziegelwege, dazwischen Flecken roten Wassers.|Ihre Bewohner konnten nicht davon ablassen ...
+ca-03_mov_scenario_04|52.5|Der Mann im dunklen Mantel und die Frau mit dem Kind. Violette Flecken breiten sich über ihre Karten.|... wohlwissend, dass es ihr Untergang war.
+ca-03_mov_scenario_04|57.5|Wald unter Schnee.|Schweren Herzens machte sich die Gruppe auf die Suche nach Neutopia.
+ca-03_mov_scenario_04|65|Eine schwarze Karte mit goldenen Verzierungen.|Es folgt: „Folge dem Licht“
+ca-03_mov_scenario_05|2.5|Die vier, das gehörnte Mädchen vorn. Violette Flecken fressen sich durch ihre Karte.|Die junge Dompteurin hatte mit einer Vergiftung zu kämpfen.
+ca-03_mov_scenario_05|10|Ein Dorf aus Ziegeln und Sand, mit hellen Statuen und jemandem in Weiß unter einer Kapuze mit langen Ohren.|Also suchte die Gruppe Zuflucht im Dorf Glimmlingen.
+ca-03_mov_scenario_05|15|Weitere Dorfbewohner in frommen Roben.|Doch seine Bewohner hassten nichts mehr als Monster.
+ca-03_mov_scenario_05|22.5|Das gehörnte Mädchen allein in der Mitte, die Dorfbewohner ringsum.|Die Lehren ihres sonderlichen Glaubens veranlassten sie dazu, das Mädchen zu peinigen.
+ca-03_mov_scenario_05|30|Eine Marmorhalle mit einer verdeckten Karte.|Erstaunlicherweise sollte ausgerechnet ...
+ca-03_mov_scenario_05|35|Sie dreht sich um: eine junge Frau in weißen Gewändern, die Hände an der Brust.|... die Hohepriesterin des Dorfes der Gruppe zu Hilfe eilen.
+ca-03_mov_scenario_05|40|In einer weißen Statuenhalle steht eine zerlumpte schwarze Gestalt den vieren gegenüber. Sie verschwindet; eine Karte zeigt eine beschriftete Steinplatte.|Auf ihre Anweisung hin suchten sie nach einer Steintafel.
+ca-03_mov_scenario_05|47.5|Die vier zwischen behauenen Steinwänden.|Bei ihrer Rückkehr jedoch stellten sie fest ...
+ca-03_mov_scenario_05|55|Eine Karte mit einer dunklen Gestalt wirbelt durch das Dorf. Die Straßen liegen leer.|... dass alle Bewohner sich kurz zuvor das Leben genommen hatten.
+ca-03_mov_scenario_05|60|Eine weiße Kirche, allein zwischen dunklen Mauern.|
+ca-03_mov_scenario_05|62.5|Eine schwarze Karte mit goldenen Verzierungen.|Es folgt: „Das Endkliff“
+ca-03_mov_scenario_06|2.5|Überall Schnee. Das Mädchen im weißen Mantel, dann die drei anderen.|
+ca-03_mov_scenario_06|7.5|Ein einsames Haus unter dunklen Bergen. Eine alte Frau in dunkler Pelzkapuze.|Die alte Frau war einsam.
+ca-03_mov_scenario_06|15|Ein verschneiter Weg, der zwischen Mauern hindurchführt.|Sehnsüchtig wartete sie auf die Heimkehr ihres Sohnes.
+ca-03_mov_scenario_06|20|Die vier im Schnee, vor ihnen Berge.|Ein fernes Land, von dem die Dorfbewohner träumten.
+ca-03_mov_scenario_06|25|Eisklippen.|Diesen Ort hatte sich ihr Sohn zum Ziel gesetzt und stellte sich dem Kliff.
+ca-03_mov_scenario_06|32.5|Eine Eiswand und eine verdeckte Karte. Sie dreht sich um: ein Wesen aus Eissplittern.|Doch die Felswand war hoch und bitterkalt.
+ca-03_mov_scenario_06|37.5|Reihen von Gräbern im Schnee, jedes ein Hügel mit Holzzeichen.|Als wäre es ihr Zweck, alle Menschen fernzuhalten.
+ca-03_mov_scenario_06|45|Die Karte der alten Frau. Blaue Flammen steigen auf und verzehren sie.|Auch der alten Frau stahl sie die Seele.
+ca-03_mov_scenario_06|52.5|Gefrorene Klippen. Der junge Mann, der Gelehrte und das Mädchen im weißen Mantel.|Hoffnung war gestern, der Morgen bringt nichts als Verzweiflung. So war es in diesem Land.
+ca-03_mov_scenario_06|57.5|Ihr Schiff steigt am Eis vorbei auf, an einem gestreiften Ballon hängend.|
+ca-03_mov_scenario_06|60|Eine schwarze Karte mit goldenen Verzierungen.|Es folgt: „Neutopia“
+ca-03_mov_scenario_07|2.5|Die Orte der Reise rauschen vorbei: die Höhle, der brennende See, das Eis.|
+ca-03_mov_scenario_07|10|Die vier erreichen einen Wald unter Schnee.|Endlich erreichte die Gruppe Neutopia.
+ca-03_mov_scenario_07|15|Berge und weiße Ebenen.|Dort erwartete sie ein schier grenzenloses Land ...
+ca-03_mov_scenario_07|22.5|Ein Dorf. Ein fettes Monster sitzt hinter einem Tresen; davor Menschen in Dienerkleidung.|... und ein Dorf, in dem Monster sich Menschen wie Haustiere hielten.
+ca-03_mov_scenario_07|27.5|Ein grüner Schleimling führt einen Laden. Vor ihm liegt ein handgeschriebener Zettel.|Trotz dieser verwirrenden Situation ...
+ca-03_mov_scenario_07|35|Das Mädchen im weißen Mantel unter den Monstern. Eine Klinge fegt vorbei, und die Gefangenen kommen an ihre Seite.|... befreiten die Helden die Menschen aus ihrer Not.
+ca-03_mov_scenario_07|42.5|Ein riesiges geschupptes Monster steht den vieren gegenüber. Ein Lichthieb fällt es.|
+ca-03_mov_scenario_07|47.5|An seiner Stelle liegen schwarze Karten mit leuchtenden Worten: Tú y yo somos iguales.|Aber die letzten Worte eines Monsters ...
+ca-03_mov_scenario_07|52.5|Die leuchtenden Worte türmen sich um das Mädchen, bis jede Farbe aus ihrer Karte weicht.|... sollten einen dunklen Schatten über das Herz des Mädchens legen.
+ca-03_mov_scenario_07|57.5|Eine schwarze Karte mit goldenen Verzierungen.|Es folgt: „Das Ende der Reise ...?“

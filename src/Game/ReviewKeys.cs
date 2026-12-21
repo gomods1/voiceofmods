@@ -10,7 +10,10 @@ internal static class ReviewKeys
 
     public static void Update()
     {
-        if (Input.GetKeyDown(KeyCode.F2)) { Do("repeat"); return; }
+        if (CardTable.TableReader.Online) return;
+        Pad.Update();
+        if (Input.GetKeyDown(KeyCode.F2) || Pad.Down(Pad.Key.RStick)) { Do("repeat"); return; }
+        if (Pad.Down(Pad.Key.RUp)) Do("deeper"); else if (Pad.Down(Pad.Key.RDown)) Do("top"); else if (Pad.Down(Pad.Key.RRight)) Do("next"); else if (Pad.Down(Pad.Key.RLeft)) Do("previous");
         var reading = Help.IsOpen; Help.Update(); if (!reading && !Help.IsOpen) MapCursor.Update(Ctrl); // the keys of the list mean nothing else
         if (!Ctrl) return;
         if (Input.GetKeyDown(KeyCode.UpArrow)) Do("deeper"); else if (Input.GetKeyDown(KeyCode.DownArrow)) Do("top");

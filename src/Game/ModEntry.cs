@@ -31,7 +31,7 @@ public sealed class ModEntry : MelonMod
         Settings = new ModSettings(Path.Combine(DataDir, "settings.txt")); Seen = new SeenList(Path.Combine(DataDir, "seen.txt"));
         _backend = PrismBackend.TryCreate(Path.Combine(DataDir, "prism.dll"));
         Speech = new SpeechOutput(_backend, Buffers);
-        Speech.Spoken += t => Log.Info("Spoke: " + t);
+        Speech.Spoken += t => Log.Info("Spoke: " + t); Speech.Voiced += t => Log.Info("Voiced: " + t);
         Log.Info($"{GameProfile.Title} {Application.version}, voice: {_backend?.Name ?? "none"}");
         if (Array.IndexOf(GameProfile.TestedVersions, Application.version) < 0)
         {
@@ -41,7 +41,7 @@ public sealed class ModEntry : MelonMod
         _active = true;
         Hooks.InputHooks.Install(HarmonyInstance);
         Screens.ChoiceReader.Install(HarmonyInstance);
-        StoryWatcher.Install(HarmonyInstance); Pictures.Install(HarmonyInstance); Motions.Install(HarmonyInstance);
+        StoryWatcher.Install(HarmonyInstance); Voice.Install(HarmonyInstance); Pictures.Install(HarmonyInstance); Motions.Install(HarmonyInstance);
         Screens.MenuReader.Install(HarmonyInstance); OptionsTab.Install(HarmonyInstance);
         Screens.FieldReader.Install(HarmonyInstance);
         BattleWatcher.Install(HarmonyInstance);
@@ -52,7 +52,6 @@ public sealed class ModEntry : MelonMod
         Dev.DevHarness.Start();
         Dev.Cheat.Install(HarmonyInstance);
 #endif
-        Speech.Say(Text.Get("mod.loaded"));
     }
 
     public override void OnUpdate()
@@ -61,6 +60,7 @@ public sealed class ModEntry : MelonMod
 #if DEV
         Dev.DevHarness.Pump(); Dev.Cheat.Update();
 #endif
+        FollowLanguage();
         ReviewKeys.Update();
         StoryWatcher.Update();
         MovieWatcher.Update();
@@ -71,6 +71,17 @@ public sealed class ModEntry : MelonMod
         PartyStatus.Update();
         Router.Update();
     }
+
+    /// <summary>The mod speaks the language of the game's texts, and changes with it.</summary>
+    private void FollowLanguage()
+    {
+        if (!_greeted && (_language.Length > 0 || Time.unscaledTime > 15)) { _greeted = true; Speech.Say(Text.Get("mod.loaded")); } // in the right language, which is known a moment after the start
+        if (Time.frameCount % 10 != 0 || Il2CppCardAnalogica.GameSystemInfo.Instance()?.Language is not { Length: > 0 } now) return;
+        if (now != _heard) { _heard = now; _heardAt = Time.unscaledTime; return; } // before its settings are read, the game says Japanese for a moment
+        if (now == _language || Time.unscaledTime - _heardAt < 1) return;
+        _language = now; Text.Use(now); Log.Info($"Language: {now}, mod speaks {Text.Language}");
+    }
+    private string _language = "", _heard = ""; private float _heardAt; private bool _greeted;
 
     public override void OnDeinitializeMelon() => _backend?.Shutdown();
 }

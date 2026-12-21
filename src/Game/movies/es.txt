@@ -1,0 +1,215 @@
+# video|second|what is seen|text printed in the video (empty: not copied yet)
+ca-01_mov_scenario_01|2.5|Cartas en filas sobre una mesa de madera oscura: un camino de ladrillo, con aldeanos entre los ladrillos.|En una época remota, cuando la gente vivía en paz y armonía...
+ca-01_mov_scenario_01|10|Una carta muestra la silueta negra de un dragón con las alas levantadas.|Apareció de repente un dragón que sumió en el terror a los habitantes del mundo entero.
+ca-01_mov_scenario_01|15|Dos cartas de caballeros con armadura, apoyados en sus espadas, se enfrentan al dragón. La parte alta de su carta destella.|El reino puso todo su empeño en luchar contra el dragón y consiguió contener su ataque.
+ca-01_mov_scenario_01|20|La carta del dragón se aleja de los caballeros.|Gravemente herido, el dragón huyó volando a alguna parte y, luego, desapareció.
+ca-01_mov_scenario_01|27.5|Una carta de texto yace sola en la mesa. Su superficie se arruga y se agrieta.|Pasaron muchos años desde entonces.
+ca-01_mov_scenario_01|32.5|Una ciudad hecha de cartas: caminos de ladrillo junto al mar, un joven aldeano, tiendas.|Y el pueblo recuperó la paz y una vida alegre.
+ca-01_mov_scenario_01|37.5|Un castillo blanco de tejados naranjas. Cartas de caballeros caen a su lado.|Pero, cierto día, noticias del dragón llegaron a palacio...
+ca-01_mov_scenario_01|42.5|Una sala embaldosada con alfombra roja. Tres cartas con marco dorado se iluminan: un guerrero de piel oscura y pelo blanco, una mujer de blanco con pelo largo violeta, un hombre barbudo con capa blanca.|Por ello, la reina convocó a valientes aventureros a fin de exterminarlo.
+ca-01_mov_scenario_01|52.5|Una carta negra con adornos dorados.|Capítulo 1. La búsqueda
+ca-01_mov_scenario_02|2.5|Un anciano de larga barba y sombrero alto se sienta en un trono de respaldo alto.|Este extraño trío ha salido en una cruzada para exterminar al dragón...
+ca-01_mov_scenario_02|10|Un joven de pelo revuelto, vestido de azul, sostiene una espada.|Un joven temerario con pretensiones de aventurero que solo busca la recompensa.
+ca-01_mov_scenario_02|15|A su lado, un monstruo gris y redondo con gorro y cola de escamas.|Un monstruo tranquilón que acompaña a este joven en su viaje.
+ca-01_mov_scenario_02|20|Una mujer de pelo largo y negro, vestida de negro, con una mancha turquesa en la mano levantada.|Una bruja orgullosa de orígenes desconocidos, pero que alberga un profundo odio hacia el dragón.
+ca-01_mov_scenario_02|25|Cartas de pradera a un lado, cartas de cueva al otro.|Si bien motivados por razones diversas, viajan por el mundo juntos en busca de ese dragón.
+ca-01_mov_scenario_02|32.5|En una cueva, un tajo de luz cruza dos cartas de monstruos sobre un cofre rojo del tesoro.|
+ca-01_mov_scenario_02|35|El guerrero, la mujer de pelo violeta y el hombre de la capa blanca aparecen juntos.|Aun con el constante incordio de esa tropa de impresentables de la Orden Blanca...
+ca-01_mov_scenario_02|40|Cartas de bosque se amontonan hasta cubrir la mesa.|Se dirigen al enorme mar de árboles llamado Bosque Extraviado, a fin de recabar alguna información del dragón.
+ca-01_mov_scenario_02|45|Una carta boca abajo se da la vuelta sobre los árboles: una chica de pelo claro.|En las profundidades de ese bosque, el héroe creído y sus colegas topan con una chica muy extravagante...
+ca-01_mov_scenario_02|52.5|Una carta negra con adornos dorados.|Capítulo 2. Bosque extraviado
+ca-01_mov_scenario_03|5|Hierba alta por todas partes.|El héroe creído y sus compañeros resuelven el misterio de Bosque extraviado y llegan a sus entrañas.
+ca-01_mov_scenario_03|10|La chica de pelo claro aparece ante una piedra erguida.|Allí conocen a una jovencita que dice ser una lugareña de Bosque extraviado.
+ca-01_mov_scenario_03|15|El bosque da paso a un camino de ladrillo y una casa.|Ella les guía a su hogar en lo más profundo del bosque.
+ca-01_mov_scenario_03|20|Una cabaña bajo un cielo azul. Las llamas devoran su carta.|Pero una adversidad inesperada convierte la casa de la chica en pasto de las llamas...
+ca-01_mov_scenario_03|25|La carta de la chica, sola en la mesa.|De modo que ahora debe hacerse cargo de una cuantiosa deuda.
+ca-01_mov_scenario_03|30|El joven, el monstruo y la bruja se reúnen a su alrededor.|Así, ella también emprende un viaje a la caza de ese dragón de la mano del héroe creído y sus colegas.
+ca-01_mov_scenario_03|35|Suelo arenoso y praderas se deslizan.|Tras acoger a la nueva compañera, la pandilla deja atrás el bosque y llega a...
+ca-01_mov_scenario_03|42.5|Una babosa verde sonriente. Caen más cartas a su alrededor: aldeanos y monstruos pequeños, juntos.|una extraña aldea donde monstruos y humanos conviven en armonía.
+ca-01_mov_scenario_03|52.5|Una carta negra con adornos dorados.|Capítulo 3. Aldea de la simbiosis
+ca-01_mov_scenario_04|5|Una calle de aldea de cartas de ladrillo, con una mujer y la babosa verde.|Los héroes se ven envueltos en cierto caso sucedido en la aldea donde viven monstruos y humanos.
+ca-01_mov_scenario_04|10|La bruja y, frente a ella, una silueta negra. Se ilumina: una persona de negro con pelo corto y oscuro y un ojo tapado.|La orgullosa bruja de negro encuentra a un tipo tuerto a quien conoció en el pasado.
+ca-01_mov_scenario_04|15|Una hoja de luz centellea entre esa carta y las tres de la Orden Blanca.|Mientras el trío de la Orden Blanca y ese tipo tuerto cruzan sus espadas...
+ca-01_mov_scenario_04|22.5|Los cuatro compañeros rodean la carta de la babosa verde.|El héroe creído y sus colegas aprovechan para recuperar a un monstruo que había desaparecido.
+ca-01_mov_scenario_04|27.5|Una bandeja de carne asada, y un hombre corpulento de pelo gris y rizado y cuello de piel, sonriendo.|Y descubren la verdad oculta tras la armoniosa Aldea simbiosis.
+ca-01_mov_scenario_04|32.5|La carta del monstruo redondo. Manchas violeta oscuro se extienden hasta cubrirla.|El monstruo tranquilón cae herido por la daga del alcalde al intentar cubrir al héroe creído.
+ca-01_mov_scenario_04|37.5|Quedan el joven, la chica y la bruja.|Este, con el propósito de salvar a su amigo del alma, pone rumbo a la siguiente urbe.
+ca-01_mov_scenario_04|45|Dos siluetas negras de hombres grandes. Se iluminan: uno con un zorro sobre los hombros, otro con pelo largo y oscuro y una gran espada.|Allí encuentran un puñado de hombres musculosos que se ganan la vida como nutricionistas.
+ca-01_mov_scenario_04|52.5|Una carta negra con adornos dorados.|Capítulo 4. Urbe costera
+ca-01_mov_scenario_05|5|Las mismas dos siluetas, una a cada lado.|En Urbe costera viven padre e hijo, ambos robustos nutricionistas.
+ca-01_mov_scenario_05|10|La primera se ilumina: un hombre musculoso con barba, un zorro sobre los hombros y un frasco rojo en la mano.|El padre no deja de insistirle al hijo que el conocimiento es poder.
+ca-01_mov_scenario_05|15|La segunda se ilumina: un joven musculoso de pelo largo y oscuro con una gran espada.|Pero el hijo se resiste e insiste en que el verdadero poder es la fuerza bruta.
+ca-01_mov_scenario_05|20|Una franja de luz blanca barre las manchas violeta de la carta del monstruo redondo.|Gracias a la ayuda de padre e hijo, el postrado compañero de viaje recupera el aliento.
+ca-01_mov_scenario_05|25|La carta del padre otra vez.|El padre ofrece una información de crucial importancia a la pandilla.
+ca-01_mov_scenario_05|30|La vista recorre playa, mar, una ciudad y praderas hasta una torre blanca.|Para hallar la identidad del monstruo cuyos rugidos hacen temblar la tierra...
+ca-01_mov_scenario_05|42.5|Cinco compañeros se reúnen, entre ellos el joven espadachín.|los héroes se aventuran a subir la alta torre que, según los rumores, hay en la costa.
+ca-01_mov_scenario_05|47.5|La silueta negra del dragón.|Pero qué encontraran en...
+ca-01_mov_scenario_05|52.5|Una carta negra con adornos dorados.|Capítulo 5. La torre del dragón
+ca-01_mov_scenario_06|5|Un anillo de luz blanca estalla alrededor de los compañeros y de un dragón negro, ya visto entero.|En lo alto de la torre, el héroe creído y sus amigos por fin se enfrentan al dragón.
+ca-01_mov_scenario_06|10|La persona de negro está junto al dragón. Ambas cartas abandonan la mesa.|Pero el hombre tuerto se inmiscuye en el combate y huye junto al dragón.
+ca-01_mov_scenario_06|20|La carta de la bruja, cambiada: una figura ancha y muy musculosa con la misma ropa negra.|Se queda sola la bruja de negro con unos músculos espectaculares.
+ca-01_mov_scenario_06|22.5|Un barco de vela de madera rodeado de cartas de mar.|Los héroes surcan el océano a bordo de un barco en busca del dragón.
+ca-01_mov_scenario_06|30|Las cartas de mar yacen torcidas alrededor del barco.|Un rugido reverbera en el cielo al alba y la brisa marina sacude el casco.
+ca-01_mov_scenario_06|35|Los compañeros se apiñan junto al texto.|El héroe creído y sus compañeros salen a la cubierta y clavan su mirada en el barlovento.
+ca-01_mov_scenario_06|42.5|Una isla de cartas de pradera, bosque y madera en una bruma violeta.|A lo lejos, divisan la silueta de una isla siniestra de la que emana una sensación maléfica.
+ca-01_mov_scenario_06|50|Una aldea de caminos de ladrillo. Sus habitantes son solo siluetas negras.|En ella encuentran un poblado que exhala un aire extraño.
+ca-01_mov_scenario_06|57.5|Una carta negra con adornos dorados.|Capítulo 6. La isla infausta
+ca-01_mov_scenario_07|5|Aldeanos con sonrisas forzadas, y un caballero de pelo corto y claro con armadura blanca.|En esa aldea, donde todos son adictos a las medicinas, un caballero blanco se lamenta del estado de la isla.
+ca-01_mov_scenario_07|10|Una carta de texto, sola.|La tropa del héroe creído vuelve a verse las caras con el dragón en la cima de un humeante volcán.
+ca-01_mov_scenario_07|15|Un arco de luz va del dragón hacia los compañeros.|Allí el dragón y el hombre tuerto revelan la verdad sobre el mundo, maquillado de una falsa paz.
+ca-01_mov_scenario_07|25|El dragón yace sobre un montón de cartas de objetos: frascos, plumas, joyas.|Las medicinas a las que todo el mundo está enganchado provienen sin excepción del dragón.
+ca-01_mov_scenario_07|30|Los objetos pierden el color. La carta del dragón desaparece.|Cuando la vida del dragón se agota, la tierra tiembla y el volcán escupe fuego despiadadamente.
+ca-01_mov_scenario_07|35|Todo se vuelve rojo. Cartas de roca y lava llenan la mesa y los compañeros corren sobre ellas.|El equipo del héroe creído logra escapar del volcán, del que manan ríos de lava.
+ca-01_mov_scenario_07|45|El rojo se desvanece sobre los tres de la Orden Blanca.|¿Cuál es el objetivo de la Orden Blanca? ¿Y qué secreto esconde esta isla?
+ca-01_mov_scenario_07|50|El caballero de blanco junto a un estuche abierto forrado de rojo, con un pequeño frasco ornamentado dentro.|¿Quién es ese caballero blanco que ha desaparecido? ¿Qué poder ocultan las lágrimas del dragón?
+ca-01_mov_scenario_07|57.5|Una carta negra con adornos dorados.|Capítulo 7. Lágrima de dragón
+ca-02_mov_scenario_01|5|Cartas de mar turquesa, con rocas oscuras entre ellas.|Un archipiélago rodeado de un bello mar donde habitan los espíritus.
+ca-02_mov_scenario_01|12.5|Praderas y bosque alrededor de un templo redondo con columnas. A los lados, las siluetas negras de una mujer de pelo recogido y de un hombre.|Unas sacerdotisas que, protegidas por sus sirvientes, realizan un ritual.
+ca-02_mov_scenario_01|17.5|Entre ellos aparece una tercera silueta: una figura pequeña con cuernos y corona.|Durante muchísimo tiempo, las islas han estado a salvo gracias al poder de los espíritus.
+ca-02_mov_scenario_01|22.5|La silueta pequeña desaparece, luego la de la mujer; la del hombre se desmorona. Queda una aldea entre las praderas.|Pero cierta isla del archipiélago, en ausencia de una sacerdotisa, espera su destrucción.
+ca-02_mov_scenario_01|30|El color abandona la tierra hasta que todo es gris.|
+ca-02_mov_scenario_01|32.5|Un joven de pelo corto y negro y chaqueta oscura, con una espada a la espalda.|Un joven navegante que zarpa en busca de una sacerdotisa para salvar su isla.
+ca-02_mov_scenario_01|35|A su lado, una chica de pelo turquesa y abrigo blanco de mangas abullonadas.|Una chica rodeada de misterios que perdió su voz y su poder a pesar de su dignidad sacerdotal.
+ca-02_mov_scenario_01|40|Una criatura gris de peluche con cuernos rojos, boca roja y corona. Cartas con armas se deslizan a su alrededor.|Un supuesto espíritu de peluche que les encarga salir de viaje en busca de unas reliquias sacerdotales.
+ca-02_mov_scenario_01|45|La pradera da paso a una playa pálida y un embarcadero de madera, y luego al mar. Un barco navega sobre el lomo de una criatura marina azul.|Así comienza un viaje alrededor de las islas legendarias.
+ca-02_mov_scenario_01|52.5|Una carta negra con adornos dorados.|Historia del viaje
+ca-02_mov_scenario_01|55|La carta otra vez, con otra palabra.|Fin
+ca-02_mov_scenario_02|5|Una chica de pelo largo y negro, con vestido azul corto y mangas blancas sueltas, alza una gran espada.|Una bella y juguetona sacerdotisa azul.
+ca-02_mov_scenario_02|10|A su lado, un joven de pelo gris, chaleco negro y mangas blancas, con una espada al costado.|Su firme y serio sirviente azul.
+ca-02_mov_scenario_02|17.5|Las dos cartas yacen muy juntas.|La pareja de enamorados atraviesa su momento más importante.
+ca-02_mov_scenario_02|22.5|La vista recorre una cueva.|Los días cruciales de su aventura
+ca-02_mov_scenario_02|27.5|La cueva se abre a una playa pálida y un mar oscuro con grupos de cristales.|cambiarán la determinación de la sacerdotisa, que desafiará su cruel destino.
+ca-02_mov_scenario_02|35|Ante los dos, una carta brillante: un par de pendientes con gotas turquesa.|
+ca-02_mov_scenario_02|40|Mar oscuro. Luego un altar de piedra, rodeado de adoquines azules y agua.|La sonrisa de la sacerdotisa que desaparece entre la espuma en un altar en alta mar.
+ca-02_mov_scenario_02|47.5|La luz blanca desgarra su carta. Se disuelve en burbujas y su lugar queda vacío.|
+ca-02_mov_scenario_02|52.5|El joven, solo. Plumas negras caen de su carta.|El odio oculto que revela el sirviente por su señora.
+ca-02_mov_scenario_02|57.5|El joven marinero de pelo negro, sobre el mar.|Un grito desesperado nacido de lo hondo del alma de ambos y que aún resuena cargado de emoción hasta hoy.
+ca-02_mov_scenario_02|62.5|Una carta negra con adornos dorados.|La leyenda de la sacerdotisa azul
+ca-02_mov_scenario_02|67.5|La carta otra vez, con otra palabra.|Fin
+ca-02_mov_scenario_03|2.5|Un anillo de fuego y un tajo de luz estallan sobre la mesa.|
+ca-02_mov_scenario_03|5|Un joven de pelo corto y rubio, de negro y rojo, se enfrenta a la carta de un esqueleto con espada.|Un joven de rojo que busca el poder ardorosamente.
+ca-02_mov_scenario_03|10|Un caballero con armadura roja completa, con espada y escudo, aparta de un golpe la carta del esqueleto.|Un veterano y robusto caballero rojo.
+ca-02_mov_scenario_03|17.5|El joven y el caballero, uno junto al otro.|El joven pule su técnica bajo las instrucciones del caballero.
+ca-02_mov_scenario_03|22.5|Una ciudad de caminos de ladrillo, con una tienda roja y una herrería azul.|En un país dominado por la fuerza, donde se reúnen los más diversos luchadores,
+ca-02_mov_scenario_03|27.5|Entre los ladrillos, el joven junto a un hombre con una larga capa negra y roja.|el joven está a merced de un destino que le impide convertirse en la sacerdotisa roja.
+ca-02_mov_scenario_03|35|Sobre la ciudad se alza una arena redonda y roja.|Un torneo donde los participantes deben mostrar su poder.
+ca-02_mov_scenario_03|40|En suelo arenoso, el joven y el caballero rojo acorralan por ambos lados a un monstruo oscuro; desaparece. El marinero y la chica de pelo turquesa miran.|
+ca-02_mov_scenario_03|45|El joven se queda solo. Su carta es sustituida por otra: una figura con velo negro y vestido rojo y negro.|Gracias a su habilidad en el combate, el joven es reconocido como la sacerdotisa roja.
+ca-02_mov_scenario_03|55|La chica de pelo turquesa, sola en la mesa.|En su pecho tiene grabada la determinación de ser sacerdotisa.
+ca-02_mov_scenario_03|62.5|Una carta negra con adornos dorados.|La leyenda de la sacerdotisa roja
+ca-02_mov_scenario_03|65|La carta otra vez, con otra palabra.|Fin
+ca-02_mov_scenario_04|2.5|Una silueta negra con larga capa se ilumina: una chica de pelo largo y blanco y lazo negro, vestida de blanco.|Una noble y altiva sacerdotisa blanca.
+ca-02_mov_scenario_04|10|A su lado, una figura de piel oscura y pelo corto y negro, con el mismo uniforme blanco.|Una noble, pero chapucera, sirvienta blanca.
+ca-02_mov_scenario_04|15|Adoquines blancos, árboles y un canal de agua. Los dos están a cada lado.|Entre continuas peleas, sirven con orgullo a su ciudad.
+ca-02_mov_scenario_04|22.5|Bosque oscuro y praderas.|Cumplen a rajatabla el mandato recibido de su pueblo.
+ca-02_mov_scenario_04|30|Junto a la chica de pelo blanco, una silueta negra con una túnica ancha.|Sin embargo, bajo la blancura de esa ciudad se esconde una oscura trama.
+ca-02_mov_scenario_04|35|La silueta se ilumina: una mujer con túnica blanca, con el mismo pelo claro.|
+ca-02_mov_scenario_04|40|Una sala oscura flanqueada de pilares ornamentados con una calavera.|Con todo, su amistad logró sobreponerse a esa verdad maldita.
+ca-02_mov_scenario_04|45|Los dos de blanco, frente a la chica de pelo turquesa y el marinero.|
+ca-02_mov_scenario_04|47.5|Las dos cartas blancas yacen caídas una sobre otra. Su ropa se ha vuelto roja y los bordes de las cartas arden. Cartas de personas de blanco las rodean.|Pero sus atuendos blancos se tiñen del rojo de sus sangres.
+ca-02_mov_scenario_04|55|El marinero y la chica de pelo turquesa.|¿Muestra este sacrificio el cruel destino que carga una sacerdotisa?
+ca-02_mov_scenario_04|62.5|Una carta negra con adornos dorados.|La leyenda de la sacerdotisa blanca
+ca-02_mov_scenario_04|65|La carta otra vez, con otra palabra.|Fin
+ca-02_mov_scenario_05|2.5|Una silueta con una mano levantada se ilumina: una persona de pelo oscuro peinado hacia atrás, con un largo abrigo negro.|Un sirviente negro que, por más brusco que parezca, siempre piensa en la sacerdotisa.
+ca-02_mov_scenario_05|7.5|A su lado, una chica de pelo gris, también con abrigo negro.|Una sacerdotisa negra desafortunada, pero llena de amor.
+ca-02_mov_scenario_05|12.5|Hierba alta y seca, y en medio una flor azul y violeta. La carta de la chica está a su lado.|La pareja oculta un secreto con el poder de una flor misteriosa.
+ca-02_mov_scenario_05|22.5|Las cartas de hierba se dispersan; la chica se queda sola.|A su vez, acarrean angustiados la misión de proteger tanto la isla como la vida que crece en el interior de ella.
+ca-02_mov_scenario_05|27.5|En la hierba, tres monstruos en fila se enfrentan al sirviente, al marinero y a la chica de pelo turquesa.|
+ca-02_mov_scenario_05|30|Los tres monstruos han desaparecido. Un tajo de luz abate una enorme serpiente oscura.|La sacerdotisa, a punto de dar a luz, se juega la vida para proteger a su pueblo expectante.
+ca-02_mov_scenario_05|37.5|Aldeanos de negro alrededor de la pareja. Una carta dorada cae entre ellos: un bebé envuelto en tela blanca.|
+ca-02_mov_scenario_05|40|La carta de la chica se convierte en una carta negra con un ataúd.|Pero justo al poner nombre a su bebé recién nacida, la sacerdotisa da su último aliento...
+ca-02_mov_scenario_05|45|La tierra se desvanece carta a carta y el mar ocupa su lugar. El barco sobre el lomo de la criatura marina sigue navegando.|Y reza por la felicidad del sirviente y todos los demás tras el hundimiento de la isla.
+ca-02_mov_scenario_05|55|El marinero y la chica de pelo turquesa.|El amor y el deber. El corazón se ve sacudido por ese absurdo equilibrio.
+ca-02_mov_scenario_05|62.5|Una carta negra con adornos dorados.|La leyenda de la sacerdotisa negra
+ca-02_mov_scenario_05|65|La carta otra vez, con otra palabra.|Fin
+ca-02_mov_scenario_06|5|En el mar, un monstruo de largos tentáculos emerge ante el marinero y la chica de pelo turquesa.|Un monstruo aciago que ataca la aldea natal.
+ca-02_mov_scenario_06|12.5|Llega un barco de vela, y con él varios aldeanos y un hombre de ropa oscura con un gran saco.|Unos refuerzos inesperados llevan a los dos guardianes hacia la victoria.
+ca-02_mov_scenario_06|20|Una carta de texto, sola. La mesa se vuelve gris a su alrededor.|Se desvela por fin la verdad que los aldeanos escondieron todo este tiempo.
+ca-02_mov_scenario_06|27.5|La chica, a color, entre cuatro aldeanos sin color que la miran.|Las afrentas de los aldeanos que tiranizaron a la joven.
+ca-02_mov_scenario_06|32.5|A su lado, también sin color, el hombre del saco.|Las miradas de desprecio de su padre.
+ca-02_mov_scenario_06|42.5|La misma chica de pequeña, con capucha blanca. El color vuelve a la mesa.|Todas estas actitudes iban dirigidas a proteger a la joven sacerdotisa...
+ca-02_mov_scenario_06|50|Entre flores, bajo pétalos que caen, padre e hija juntos, ambos a color.|No fueron más que mentiras piadosas de unos torpes aldeanos.
+ca-02_mov_scenario_06|55|Se quedan uno al lado del otro.|La joven llora en el pecho de su padre. Una voz cristalina que resuena por toda la aldea despeja el final...
+ca-02_mov_scenario_06|62.5|Una carta negra con adornos dorados.|La historia de la Aldea del fin
+ca-02_mov_scenario_06|65|La carta otra vez, con otra palabra.|Fin
+ca-02_mov_scenario_07|2.5|Un mundo sin color: suelo negro, un templo gris.|Un extenso mundo del alma teñido de negro.
+ca-02_mov_scenario_07|10|El suelo se rompe en bloques. Una letra manuscrita blanca parpadea en muchos idiomas: Fear, Asco, Ho paura.|Un mundo que soporta graves heridas debido a las muchas preocupaciones que alberga el corazón de una joven.
+ca-02_mov_scenario_07|15|La chica de pequeña, a color, entre su padre y una mujer con capa, ambos grises.|La angustia de no poder cumplir su misión de sacerdotisa para la que nació.
+ca-02_mov_scenario_07|20|La chica de pelo turquesa, sola.|La pérdida sufrida por la opresión de sus queridos.
+ca-02_mov_scenario_07|25|El marinero a su lado, y su barco gris detrás.|El deseo nacido en su corazón herido al culminar su viaje con un joven.
+ca-02_mov_scenario_07|32.5|Alrededor de los dos vuelve la letra manuscrita: Be with me.|Cuanto cumplió fue un amor continuamente reprimido.
+ca-02_mov_scenario_07|37.5|La luz inunda las baldosas oscuras. Una mariposa azul brillante pasa volando junto a los dos, y las ciudades y los bosques se iluminan.|El mundo del corazón, despejadas sus oscuras nubes, recupera su bella apariencia.
+ca-02_mov_scenario_07|47.5|La criatura de peluche con cuernos rojos, con los ojos ahora encendidos en rojo, en brazos de una figura de pelo largo y blanco.|Pero su mundo del alma vuelve a caer de nuevo en la oscuridad debido a los propósitos de su espíritu amigo.
+ca-02_mov_scenario_07|57.5|La silueta negra de una torre de edificios torcidos apilados, con molinos de viento.|
+ca-03_mov_scenario_01|2.5|La luz blanca se apaga y aparece un desierto: dunas, un cactus, arenas movedizas con huesos.|Presented by SQUARE ENIX. Developed by Alim
+ca-03_mov_scenario_01|10|Una escalera baja a la oscuridad. En una aldea en una cueva hay una chica de pelo claro y salvaje con una gran espada, rodeada de aldeanos.|La guardiana habitaba en una aldea en los confines de las tierras.
+ca-03_mov_scenario_01|20|Cartas de aldeanos y monstruos caen unas sobre otras, entre ellas una babosa verde. Un tajo de luz las cruza.|Los monstruos acabaron con la tranquilidad de sus días.
+ca-03_mov_scenario_01|25|Un joven de pelo corto y blanco, vestido de negro.|En medio del caos, aparece un misterioso joven.
+ca-03_mov_scenario_01|30|La chica, rodeada de sus aldeanos. Una tras otra, sus cartas se convierten en cartas negras con un ataúd.|La chica se hallaba sumida en la desesperación tras quedarse sin aquello que debía proteger.
+ca-03_mov_scenario_01|35|La carta del joven se coloca a su lado. Juntos salen de la cueva.|El chico toma su mano y la conduce hacia la superficie.
+ca-03_mov_scenario_01|47.5|De nuevo desierto, carta tras carta de dunas.|¿Qué encontrará al avanzar, la luz de la esperanza o la oscuridad de la desesperación?
+ca-03_mov_scenario_01|52.5|La chica y el joven, uno junto al otro.|Aquí comienza su aventura tras escapar de las tinieblas.
+ca-03_mov_scenario_01|60|Una carta negra con adornos dorados.|Próximo episodio: "El mundo exterior"
+ca-03_mov_scenario_02|2.5|Filas de cartas boca abajo. Se dan la vuelta: un desierto, y en él la boca de una cueva.|
+ca-03_mov_scenario_02|10|La chica sale, con el joven detrás.|La primera vez que vio la luz de la superficie
+ca-03_mov_scenario_02|15|Las dunas se convierten en matorral rojizo.|llegó hasta una ciudad corroída por la venganza.
+ca-03_mov_scenario_02|22.5|Una ciudad de caminos de ladrillo, con chimeneas.|El acero y los ancianos dominaban la ciudad.
+ca-03_mov_scenario_02|27.5|Una sala con alfombra roja, con figuras de túnicas negras a los lados. La carta de la chica gira.|Los ancianos le proporcionaron un arma a la chica.
+ca-03_mov_scenario_02|30|A la luz de las velas, la carta de una bestia lobuna. Otras cartas se reúnen a su alrededor: las mismas bestias, ahora como imágenes en cartas de combate.|Podía usar su poder a discreción contra esos despreciables monstruos.
+ca-03_mov_scenario_02|37.5|En una cueva, la chica, ahora con abrigo blanco, parte en dos la carta de una figura oscura.|Con este poder, la chica consiguió derrotar a los monstruos,
+ca-03_mov_scenario_02|42.5|La sala roja. Un arco de luz va del joven a un anciano con túnica, cuya carta se consume en llamas.|y el chico cumplió su venganza contra los ancianos.
+ca-03_mov_scenario_02|47.5|En las afueras de la ciudad espera un pequeño barco de vela negra. Los dos se acercan.|Y así, los dos jóvenes sin rumbo...
+ca-03_mov_scenario_02|52.5|Desierto y rocas pasan veloces.|prometieron encontrar un cielo en donde brillaran las estrellas.
+ca-03_mov_scenario_02|60|Una carta negra con adornos dorados.|Próximo episodio: "Comienza el viaje"
+ca-03_mov_scenario_03|2.5|Dunas. El joven, la chica del abrigo blanco y su barco de vela negra.|Un chico y una chica desamparados en el desierto.
+ca-03_mov_scenario_03|12.5|Un joven con capa gris con capucha y birrete con hojas se une a ellos. Su carta se vuelca.|Este joven resulta ser todo un estudioso de los monstruos.
+ca-03_mov_scenario_03|17.5|Un campamento de tiendas en un matorral rojo. Un hombre con sombrero de copa lleva un saco; a su lado, una chica con dos cuernos, vestida de negro.|En el desierto se encuentran a una compañía circense.
+ca-03_mov_scenario_03|25|La chica con cuernos y la chica del abrigo blanco, una junto a la otra.|Al intentar ayudar a esta compañía,
+ca-03_mov_scenario_03|32.5|Entre muros oscuros de ladrillo, una serpiente gigante se enfrenta al joven y a la chica. Dos tajos de luz la cruzan.|nace una curiosa deuda de solidaridad entre ambos.
+ca-03_mov_scenario_03|40|El hombre del sombrero de copa y la chica con cuernos. Su carta se aparta de su lado.|La domadora pide unirse a ellos en su viaje,
+ca-03_mov_scenario_03|47.5|El erudito junto a una silueta negra con una larga túnica. La silueta arde en llamas.|y el joven le responde que buscará su pasado.
+ca-03_mov_scenario_03|55|Sobre las dunas se reúnen los cuatro, uno tras otro.|Así, todos ellos terminan viajando juntos.
+ca-03_mov_scenario_03|65|Una carta negra con adornos dorados.|Próximo episodio: "La ciudad en llamas"
+ca-03_mov_scenario_04|2.5|Los cuatro viajeros donde acaban las dunas y el suelo brilla en rojo.|Al grupo de viajeros les esperaba...
+ca-03_mov_scenario_04|10|Una ciudad de caminos de ladrillo tras vallas de madera, con fuego a un lado.|una ciudad construida en torno a un lago en llamas.
+ca-03_mov_scenario_04|15|Un hombre alto de pelo blanco con un abrigo oscuro abotonado, y una mujer con un niño pequeño.|El niño hambriento y el noble enfermado a causa del veneno.
+ca-03_mov_scenario_04|20|Los cuatro entre rocas grandes.|Había que liberarlos de su opresor,
+ca-03_mov_scenario_04|27.5|Una bestia de escamas rojo sangre. Un círculo mágico blanco se cierra alrededor de su carta y deja en ella un escudo con corona.|una bestia que controlaba el fuego.
+ca-03_mov_scenario_04|32.5|Una bruma violeta cubre la ciudad. Las cartas de los aldeanos se inclinan y caen.|Sin embargo, resulta imposible eliminar el veneno de la aldea.
+ca-03_mov_scenario_04|37.5|La carta de un viejo aldeano, y luego solo el lago ardiente.|La verdadera causa yacía en el agua en llamas que se utilizaba en la ciudad.
+ca-03_mov_scenario_04|47.5|Caminos de ladrillo, con manchas de agua roja entre ellos.|Aún hoy en día se seguía utilizando...
+ca-03_mov_scenario_04|52.5|El hombre del abrigo oscuro y la mujer con el niño. Manchas violeta se extienden sobre sus cartas.|a sabiendas de que era venenosa.
+ca-03_mov_scenario_04|57.5|Bosque bajo la nieve.|En su sombrío estado de ánimo, soñaban con Nuevatierra.
+ca-03_mov_scenario_04|65|Una carta negra con adornos dorados.|Próximo episodio: "Doctrina de la luz"
+ca-03_mov_scenario_05|2.5|Los cuatro, la chica con cuernos delante. Manchas violeta devoran su carta.|La domadora cayó enferma a causa del veneno.
+ca-03_mov_scenario_05|10|Una aldea de ladrillo y arena, con estatuas pálidas y alguien de blanco con una capucha de orejas largas.|Huyeron a Aldea de luz.
+ca-03_mov_scenario_05|15|Más aldeanos con túnicas piadosas.|Sus habitantes detestaban a los monstruos con toda su alma.
+ca-03_mov_scenario_05|22.5|La chica con cuernos, sola en el centro, con los aldeanos a su alrededor.|Sus particulares creencias hacían que la chica mestiza de humana y bestia fuera discriminada.
+ca-03_mov_scenario_05|30|Una sala de mármol con una carta boca abajo.|Quien resultó salvar a la chica y sus camaradas fue...
+ca-03_mov_scenario_05|35|Se da la vuelta: una mujer joven con túnica blanca, con las manos en el pecho.|la joven fundadora de una secta religiosa.
+ca-03_mov_scenario_05|40|En una sala blanca con estatuas, los cuatro se enfrentan a una figura negra y andrajosa. Desaparece, y una carta muestra una losa de piedra con escritura.|Guiados por las palabras de la gurú, consiguieron la litografía.
+ca-03_mov_scenario_05|47.5|Los cuatro entre muros de piedra tallada.|Al regresar los viajeros a la aldea, allí les esperaban...
+ca-03_mov_scenario_05|55|Una carta con una figura oscura recorre la aldea en remolino. Las calles quedan vacías.|...los aldeanos, que, paradójicamente, yacían sin vida.
+ca-03_mov_scenario_05|60|Una iglesia blanca, sola entre muros oscuros.|
+ca-03_mov_scenario_05|62.5|Una carta negra con adornos dorados.|Próximo episodio: "El lejano barranco"
+ca-03_mov_scenario_06|2.5|Nieve por todas partes. La chica del abrigo blanco, y luego los otros tres.|
+ca-03_mov_scenario_06|7.5|Una casa solitaria bajo montañas oscuras. Una anciana con capucha de piel oscura.|La anciana se sentía muy sola.
+ca-03_mov_scenario_06|15|Un camino nevado que se aleja entre muros.|Ansiaba el regreso de su hijo.
+ca-03_mov_scenario_06|20|Los cuatro en la nieve, con montañas por delante.|Los habitantes de la aldea soñaban con un lejano paraíso.
+ca-03_mov_scenario_06|25|Acantilados de hielo.|Su hijo se enfrentó al barranco con ese mismo objetivo.
+ca-03_mov_scenario_06|32.5|Un muro de hielo y una carta boca abajo. Se da la vuelta: una criatura hecha de fragmentos de hielo.|No obstante, el muro era alto y frío.
+ca-03_mov_scenario_06|37.5|Filas de tumbas en la nieve, cada una un montículo con un madero.|Los humanos no eran capaces de superarlo.
+ca-03_mov_scenario_06|45|La carta de la anciana. Llamas azules trepan por ella y la consumen.|Así, este muro volvió a robarle la vida a la anciana.
+ca-03_mov_scenario_06|52.5|Acantilados helados. El joven, el erudito y la chica del abrigo blanco.|El pasado de sus esperanzas, el futuro de su desesperación.
+ca-03_mov_scenario_06|57.5|Su barco se eleva junto al hielo, colgado de un globo a rayas.|
+ca-03_mov_scenario_06|60|Una carta negra con adornos dorados.|Próximo episodio: "Nuevatierra"
+ca-03_mov_scenario_07|2.5|Los lugares del viaje pasan veloces: la cueva, el lago ardiente, el hielo.|
+ca-03_mov_scenario_07|10|Los cuatro llegan a un bosque bajo la nieve.|Finalmente, los viajeros llegaron a Nuevatierra.
+ca-03_mov_scenario_07|15|Montañas y llanuras blancas.|Allí les esperaban unas extensas tierras...
+ca-03_mov_scenario_07|22.5|Una aldea. Un monstruo gordo se sienta tras un mostrador; delante, gente con ropa de sirvientes.|y una aldea en donde los monstruos tenían a humanos como ganado.
+ca-03_mov_scenario_07|27.5|Una babosa verde atiende una tienda. Ante ella yace una nota escrita a mano.|Perplejos a causa de tan singular situación,
+ca-03_mov_scenario_07|35|La chica del abrigo blanco entre los monstruos. Una hoja pasa rozando y los cautivos acuden a su lado.|se lanzaron a ayudar a los cautivos.
+ca-03_mov_scenario_07|42.5|Un enorme monstruo con escamas se enfrenta a los cuatro. Un tajo de luz lo abate.|
+ca-03_mov_scenario_07|47.5|En su lugar quedan cartas negras con palabras brillantes: Tú y yo somos iguales.|Sin embargo, las últimas palabras del monstruo...
+ca-03_mov_scenario_07|52.5|Las palabras brillantes se amontonan alrededor de la chica hasta que su carta pierde todo el color.|crearon un efecto devastador en el corazón de la chica.
+ca-03_mov_scenario_07|57.5|Una carta negra con adornos dorados.|Próximo episodio: "Hacia el final del viaje, y..."

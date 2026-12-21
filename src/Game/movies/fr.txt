@@ -1,0 +1,215 @@
+# video|second|what is seen|text printed in the video (empty: not copied yet)
+ca-01_mov_scenario_01|2.5|Des cartes en rangées sur une table de bois sombre : un chemin de briques, des villageois entre les briques.|À une époque lointaine où les hommes vivaient en paix...
+ca-01_mov_scenario_01|10|Une carte montre la silhouette noire d'un dragon aux ailes dressées.|Un dragon apparut soudain et plongea le monde dans la peur.
+ca-01_mov_scenario_01|15|Deux cartes de chevaliers en armure, appuyés sur leur épée, font face au dragon. Le haut de sa carte s'embrase.|Le royaume engagea toutes ses forces contre le monstre et parvint à le blesser.
+ca-01_mov_scenario_01|20|La carte du dragon s'éloigne des chevaliers.|Le dragon s'envola pour disparaître aussi soudainement qu'il était venu.
+ca-01_mov_scenario_01|27.5|Une carte de texte seule sur la table. Sa surface se plisse et se fissure.|Mais de longues années plus tard,
+ca-01_mov_scenario_01|32.5|Une ville en cartes : chemins de briques au bord de la mer, un jeune villageois, des boutiques.|alors que les hommes ont enfin retrouvé une vie paisible et heureuse...
+ca-01_mov_scenario_01|37.5|Un château blanc aux toits orange. Des cartes de chevaliers se posent à côté.|La rumeur que le dragon est de retour parmi eux parvient au palais.
+ca-01_mov_scenario_01|42.5|Une salle carrelée à tapis rouge. Trois cartes cerclées d'or s'illuminent : un guerrier à la peau sombre aux cheveux blancs, une femme en blanc aux longs cheveux violets, un barbu en manteau blanc.|Et la reine lance un appel pour recruter des héros prêts à pourchasser le monstre...
+ca-01_mov_scenario_01|52.5|Une carte noire aux ornements dorés.|Chapitre 1. Le voyage commence
+ca-01_mov_scenario_02|2.5|Un vieil homme à longue barbe et grand chapeau, assis sur un trône à haut dossier.|Répondant à l'appel de la reine, trois aventuriers insolites partent à la poursuite du dragon.
+ca-01_mov_scenario_02|10|Un jeune homme aux cheveux ébouriffés, en bleu, tient une épée.|Un jeune blanc-bec qui se prend pour un héros et est prêt à tout pour l'argent.
+ca-01_mov_scenario_02|15|À côté de lui, un monstre gris et rond avec un bonnet et une queue écailleuse.|Le monstre bizarre au calme olympien qui l'accompagne.
+ca-01_mov_scenario_02|20|Une femme aux longs cheveux noirs, vêtue de noir, une tache turquoise près de sa main levée.|Et une jeune femme fière au passé incertain, dont la haine pour le dragon est sans limites.
+ca-01_mov_scenario_02|25|D'un côté des cartes de prairie, de l'autre des cartes de grotte.|Bien que leurs objectifs divergent, ils décident de voyager ensemble pour chasser le monstre.
+ca-01_mov_scenario_02|32.5|Dans une grotte, un trait de lumière coupe deux cartes de monstres au-dessus d'un coffre rouge.|
+ca-01_mov_scenario_02|35|Le guerrier, la femme aux cheveux violets et l'homme au manteau blanc apparaissent ensemble.|Mais des membres de l'Ordre Blanc ne cessent de les devancer et leur marcher sur les pieds.
+ca-01_mov_scenario_02|40|Des cartes de forêt s'empilent jusqu'à couvrir la table.|Sur la piste du dragon, nos héros doivent traverser la forêt Girouette aux méandres infinis.
+ca-01_mov_scenario_02|45|Une carte face cachée se retourne sur les arbres : une fille aux cheveux pâles.|Au fin fond de la forêt, une jeune fille bien singulière les attend...
+ca-01_mov_scenario_02|52.5|Une carte noire aux ornements dorés.|Chapitre 2. La forêt Girouette
+ca-01_mov_scenario_03|5|De hautes herbes de tous côtés.|L'équipe du soi-disant héros a percé le secret de la forêt Girouette et rejoint ses tréfonds.
+ca-01_mov_scenario_03|10|La fille aux cheveux pâles apparaît devant une pierre dressée.|Ils font la rencontre d'une jeune elfe, le peuple de la forêt.
+ca-01_mov_scenario_03|15|La forêt cède la place à un chemin de briques et une maison.|Guidés par cette dernière, ils entrent dans le village sylvain où vit ce peuple.
+ca-01_mov_scenario_03|20|Une chaumière sous un ciel bleu. Les flammes engloutissent sa carte.|Mais la maison de la jeune elfe est détruite par un incendie...
+ca-01_mov_scenario_03|25|La carte de la fille, seule sur la table.|Criblée de dettes et sans recours face à ce désastre,
+ca-01_mov_scenario_03|30|Le jeune homme, le monstre et la sorcière se rassemblent autour d'elle.|la jeune elfe décide d'accompagner l'équipe du soi-disant héros dans sa quête.
+ca-01_mov_scenario_03|35|Sol sableux et prairies défilent.|Forts de cette nouvelle recrue, nos héros quittent le village sylvain...
+ca-01_mov_scenario_03|42.5|Un slime vert souriant. D'autres cartes se posent autour : villageois et petits monstres côte à côte.|Pour rejoindre le village Harmonie, où l'on dit qu'hommes et monstres cohabitent pacifiquement...
+ca-01_mov_scenario_03|52.5|Une carte noire aux ornements dorés.|Chapitre 3. Harmonie
+ca-01_mov_scenario_04|5|Une rue de village en briques, avec une femme et le slime vert.|Suite à un incident dans le village où hommes et monstres vivent en paix,
+ca-01_mov_scenario_04|10|La sorcière, et face à elle une silhouette noire. Elle s'illumine : une personne en noir aux cheveux courts et sombres, un œil couvert.|la jeune fille en noir retrouve un mystérieux borgne qui connaît la vérité sur son passé.
+ca-01_mov_scenario_04|15|Une lame de lumière jaillit entre cette carte et les trois de l'Ordre blanc.|Pendant que l'Ordre Blanc et le borgne croisent le fer,
+ca-01_mov_scenario_04|22.5|Les quatre compagnons entourent la carte du slime vert.|notre soi-disant héros ramène le monstre qui avait disparu au village Harmonie.
+ca-01_mov_scenario_04|27.5|Un plat de rôti, et un homme large aux cheveux gris bouclés et au col de fourrure, souriant.|Pour se rendre compte que ce dernier n'a d'harmonieux que le nom, et qu'il cache un terrible secret...
+ca-01_mov_scenario_04|32.5|La carte du monstre rond. Des taches violet sombre s'étendent jusqu'à la couvrir.|Le monstre au calme olympien se sacrifie pour notre héros, et est gravement touché par la lame du maire.
+ca-01_mov_scenario_04|37.5|Il reste le jeune homme, la fille et la sorcière.|Prêt à tout pour sauver son précieux compagnon, le soi-disant héros se dirige vers la prochaine ville,
+ca-01_mov_scenario_04|45|Deux silhouettes noires de grands hommes. Elles s'illuminent : l'un avec un renard sur les épaules, l'autre aux longs cheveux sombres et à la grande épée.|à la recherche d'hommes aux muscles saillants qui exercent la profession d'alchimiste...
+ca-01_mov_scenario_04|52.5|Une carte noire aux ornements dorés.|Chapitre 4. Le long de la côte
+ca-01_mov_scenario_05|5|Les deux mêmes silhouettes, une de chaque côté.|Dans la famille d'alchimistes musclés de la Ville côtière, donnez-moi le père et le fils.
+ca-01_mov_scenario_05|10|La première s'illumine : un homme musclé et barbu, un renard autour des épaules, une fiole rouge à la main.|Le paternel affirme que la connaissance est la clé du pouvoir.
+ca-01_mov_scenario_05|15|La seconde s'illumine : un jeune homme musclé aux longs cheveux sombres et à la grande épée.|Mais le fils se rebelle et encense la pureté de la force physique.
+ca-01_mov_scenario_05|20|Une bande de lumière blanche balaie les taches violettes de la carte du monstre rond.|Grâce à leur aide, le fidèle compagnon du héros est de nouveau sur pattes.
+ca-01_mov_scenario_05|25|La carte du père, de nouveau.|Les voilà repartis sur la trace du dragon, grâce à l'indice fourni par le père.
+ca-01_mov_scenario_05|30|La vue survole plage, mer, ville et prairies jusqu'à une tour blanche.|pour trouver le monstre dont les rugissements font trembler la terre.
+ca-01_mov_scenario_05|42.5|Cinq compagnons se rassemblent, le jeune épéiste parmi eux.|Ils se dirigent vers une haute tour hantée qui surplombe la mer,
+ca-01_mov_scenario_05|47.5|La silhouette noire du dragon.|Que vont-ils bien pouvoir découvrir dans cet endroit ?
+ca-01_mov_scenario_05|52.5|Une carte noire aux ornements dorés.|Chapitre 5. La tour du dragon
+ca-01_mov_scenario_06|5|Un anneau de lumière blanche éclate autour des compagnons et d'un dragon noir, vu en entier.|L'équipe du soi-disant héros a enfin trouvé le dragon au sommet de la tour.
+ca-01_mov_scenario_06|10|La personne en noir se tient près du dragon. Les deux cartes quittent la table.|Mais au milieu de la bataille, le borgne les interrompt et fuit avec le monstre.
+ca-01_mov_scenario_06|20|La carte de la sorcière change : une silhouette large et musclée, en noir.|Laissant la jeune fille en noir affublée d'un nouveau corps...
+ca-01_mov_scenario_06|22.5|Un bateau à voile en bois entouré de cartes de mer.|Nos héros partent à la poursuite du dragon à bord d'un navire lancé sur le vaste océan.
+ca-01_mov_scenario_06|30|Les cartes de mer sont de travers autour du bateau.|Le cri du dragon résonne à l'est et une tempête assaille l'embarcation.
+ca-01_mov_scenario_06|35|Les compagnons se serrent près du texte.|Nos héros se réunissent sur le pont et scrutent l'horizon.
+ca-01_mov_scenario_06|42.5|Une île de prairie, de forêt et de bois dans une brume violette.|Ils découvrent une île sinistre de laquelle émane une malveillance presque palpable.
+ca-01_mov_scenario_06|50|Un village de chemins de briques. Ses habitants ne sont que des silhouettes noires.|Et sur cette dernière, un village mystérieux à l'atmosphère pour le moins étrange...
+ca-01_mov_scenario_06|57.5|Une carte noire aux ornements dorés.|Chapitre 6. L'île du fléau
+ca-01_mov_scenario_07|5|Des villageois au sourire crispé, et un chevalier aux cheveux blancs courts en armure blanche.|Dans le village ravagé par les potions, le chevalier blanc se lamente de l'état de l'île.
+ca-01_mov_scenario_07|10|Une carte de texte, seule.|Nos héros retrouvent le dragon au milieu des vapeurs du volcan.
+ca-01_mov_scenario_07|15|Un arc de lumière file du dragon vers les compagnons.|Le borgne et le dragon leur révèlent la vérité sur la paix factice de ce monde :
+ca-01_mov_scenario_07|25|Le dragon repose sur un tas de cartes d'objets : fioles, plumes, bijoux.|toutes les potions consommées par ses habitants sont en fait issues du dragon.
+ca-01_mov_scenario_07|30|Les objets perdent leurs couleurs. La carte du dragon disparaît.|Avec la mort de ce dernier, la terre se met à trembler, et le volcan entre en éruption.
+ca-01_mov_scenario_07|35|Tout devient rouge. Des cartes de roche et de lave couvrent la table et les compagnons les traversent en courant.|Nos héros échappent de justesse aux coulées de lave.
+ca-01_mov_scenario_07|45|Le rouge s'efface sur les trois de l'Ordre blanc.|Quel est le secret que l'Ordre Blanc dissimule sur cette île ?
+ca-01_mov_scenario_07|50|Le chevalier en blanc près d'un écrin ouvert doublé de rouge, avec une petite fiole ornée.|Où le chevalier blanc a-t-il bien pu partir et quel est le véritable pouvoir des larmes de dragon ?
+ca-01_mov_scenario_07|57.5|Une carte noire aux ornements dorés.|Chapitre 7. Larme de dragon
+ca-02_mov_scenario_01|5|Des cartes de mer turquoise, parsemées de rochers sombres.|Au cœur d'un océan paradisiaque se niche un archipel peuplé d'esprits.
+ca-02_mov_scenario_01|12.5|Prairies et forêt autour d'un temple rond à colonnes. De chaque côté, les silhouettes noires d'une femme aux cheveux relevés et d'un homme.|Aux côtés de leur gardien, des prêtresses y accomplissent un rituel.
+ca-02_mov_scenario_01|17.5|Entre elles apparaît une troisième silhouette : une petite créature cornue et couronnée.|Ce rituel, en faisant appel au pouvoir des esprits, assure la protection des îles.
+ca-02_mov_scenario_01|22.5|La petite silhouette disparaît, puis celle de la femme ; celle de l'homme s'effrite. Un village demeure parmi les prairies.|Mais l'une d'entre elles, dépourvue de prêtresse, attend sa fatidique extinction.
+ca-02_mov_scenario_01|30|La couleur quitte la terre jusqu'à ce que tout soit gris.|
+ca-02_mov_scenario_01|32.5|Un jeune homme aux cheveux noirs courts, veste sombre, une épée dans le dos.|Pour la sauver de ce funeste destin, un jeune navigateur part en quête d'une prêtresse.
+ca-02_mov_scenario_01|35|À côté de lui, une fille aux cheveux turquoise et au manteau blanc à manches bouffantes.|Sa route croise celle d'une mystérieuse jeune fille qui a perdu sa voix et ses pouvoirs...
+ca-02_mov_scenario_01|40|Une peluche grise aux cornes rouges, à la bouche rouge et couronnée. Des cartes d'armes glissent autour d'elle.|Et d'une peluche se prétendant esprit, qui l'envoie à la recherche de puissantes reliques.
+ca-02_mov_scenario_01|45|La prairie laisse place à une plage pâle et un ponton de bois, puis à la mer. Un navire sur le dos d'une créature marine bleue.|Leur voyage à la rencontre des légendes de l'archipel ne fait que commencer...
+ca-02_mov_scenario_01|52.5|Une carte noire aux ornements dorés.|Prélude aux histoires
+ca-02_mov_scenario_01|55|La carte, de nouveau, avec un autre mot.|Fin
+ca-02_mov_scenario_02|5|Une fille aux longs cheveux noirs, en courte robe bleue aux manches blanches flottantes, lève une grande épée.|Belle et espiègle, telle est la Prêtresse Bleue.
+ca-02_mov_scenario_02|10|À côté d'elle, un jeune homme aux cheveux gris, gilet noir et manches blanches, une épée au côté.|Elle peut toujours compter sur son gardien au calme imperturbable.
+ca-02_mov_scenario_02|17.5|Les deux cartes sont tout près l'une de l'autre.|Chaque moment que ces amants passent ensemble est précieux.
+ca-02_mov_scenario_02|22.5|La vue parcourt une grotte.|Et leurs aventures, inoubliables.
+ca-02_mov_scenario_02|27.5|La grotte s'ouvre sur une plage pâle et une mer sombre parsemée de cristaux.|La prêtresse trouve le courage d'affronter sa cruelle destinée.
+ca-02_mov_scenario_02|35|Devant eux, une carte lumineuse : des boucles d'oreilles à gouttes turquoise.|
+ca-02_mov_scenario_02|40|Mer sombre. Puis un autel de pierre, entouré de pavage bleu et d'eau.|Et son sourire s'efface à jamais sur l'autel englouti.
+ca-02_mov_scenario_02|47.5|Une lumière blanche déchire sa carte. Elle se dissout en bulles, et sa place est vide.|
+ca-02_mov_scenario_02|52.5|Le jeune homme, seul. Des plumes noires tombent de sa carte.|Toute la haine du Gardien Bleu pour sa bien-aimée est alors dévoilée.
+ca-02_mov_scenario_02|57.5|Le jeune marin aux cheveux noirs, au-dessus de la mer.|Mais la plainte de leurs âmes résonne à jamais dans le cœur de nos aventuriers...
+ca-02_mov_scenario_02|62.5|Une carte noire aux ornements dorés.|L'histoire de la Prêtresse Bleue
+ca-02_mov_scenario_02|67.5|La carte, de nouveau, avec un autre mot.|Fin
+ca-02_mov_scenario_03|2.5|Un anneau de feu et un trait de lumière éclatent sur la table.|
+ca-02_mov_scenario_03|5|Un jeune homme aux cheveux blonds courts, en noir et rouge, fait face à la carte d'un squelette à l'épée.|Rouge, comme l'ardeur d'un jeune garçon aspirant à la force.
+ca-02_mov_scenario_03|10|Un chevalier en armure rouge complète, épée et bouclier, repousse la carte du squelette d'un coup.|Rouge, comme le sang des milliers d'ennemis vaincus par ce chevalier.
+ca-02_mov_scenario_03|17.5|Le jeune homme et le chevalier, côte à côte.|Guidé par ce combattant exceptionnel, le garçon apprend à maîtriser sa lame.
+ca-02_mov_scenario_03|22.5|Une ville de chemins de briques, avec une boutique rouge et une forge bleue.|À Polème, contrée guerrière n'accordant son respect qu'à ceux qui le méritent,
+ca-02_mov_scenario_03|27.5|Parmi les briques, le jeune homme à côté d'un homme en long manteau noir et rouge.|celui qui a échoué à accomplir sa destinée de prêtresse est la risée de tous.
+ca-02_mov_scenario_03|35|Au-dessus de la ville, une arène ronde et rouge.|Combattre dans l'arène est sa seule chance de prouver sa valeur.
+ca-02_mov_scenario_03|40|Sur un sol sableux, le jeune homme et le chevalier rouge encerclent un monstre sombre, qui s'évanouit. Le marin et la fille aux cheveux turquoise observent.|
+ca-02_mov_scenario_03|45|Le jeune homme reste seul. Sa carte est remplacée par une autre : une silhouette sous un voile noir, en robe rouge et noire.|Victorieux du tournoi, le garçon est enfin dévoilé comme étant la Prêtresse Rouge.
+ca-02_mov_scenario_03|55|La fille aux cheveux turquoise, seule sur la table.|Gravant dans l'esprit de tous son héroïsme et son courage...
+ca-02_mov_scenario_03|62.5|Une carte noire aux ornements dorés.|L'histoire de la Prêtresse Rouge
+ca-02_mov_scenario_03|65|La carte, de nouveau, avec un autre mot.|Fin
+ca-02_mov_scenario_04|2.5|Une silhouette noire en longue cape s'illumine : une fille aux longs cheveux blancs et au nœud noir, vêtue de blanc.|La Prêtresse Blanche, noble et impérieuse.
+ca-02_mov_scenario_04|10|À côté d'elle, une personne à la peau sombre aux cheveux noirs courts, dans le même uniforme blanc.|Et sa gardienne, tout aussi noble... et incompétente.
+ca-02_mov_scenario_04|15|Pavage blanc, arbres et canal. Les deux se tiennent de part et d'autre.|En dépit de leur discorde, toutes deux servent leur ville avec loyauté.
+ca-02_mov_scenario_04|22.5|Forêt sombre et prairies.|C'est en accomplissant leur devoir qu'elles découvrent la vérité.
+ca-02_mov_scenario_04|30|À côté de la fille aux cheveux blancs, une silhouette noire en ample robe.|Un bien sombre secret caché sous les blancs pavés de la capitale.
+ca-02_mov_scenario_04|35|La silhouette s'illumine : une femme en robe blanche, aux mêmes cheveux pâles.|
+ca-02_mov_scenario_04|40|Une salle sombre bordée de piliers ornés d'un crâne.|Confrontée à la terrible réalité, leur amitié ne s'en trouve que renforcée.
+ca-02_mov_scenario_04|45|Les deux en blanc, face à la fille aux cheveux turquoise et au marin.|
+ca-02_mov_scenario_04|47.5|Les deux cartes blanches gisent l'une sur l'autre. Leurs vêtements sont rouges et les bords des cartes brûlent. Des cartes de personnes en blanc les entourent.|Leurs sangs mêlés souillent leurs tenues immaculées dans un dernier sacrifice.
+ca-02_mov_scenario_04|55|Le marin et la fille aux cheveux turquoise.|Mais leur cruel destin est-il celui qui attend chaque prêtresse ?
+ca-02_mov_scenario_04|62.5|Une carte noire aux ornements dorés.|L'histoire de la Prêtresse Blanche
+ca-02_mov_scenario_04|65|La carte, de nouveau, avec un autre mot.|Fin
+ca-02_mov_scenario_05|2.5|Une silhouette à la main levée s'illumine : une personne aux cheveux sombres rejetés en arrière, en long manteau noir.|Sous ses airs rustres, le Gardien Noir n'a d'yeux que pour sa prêtresse.
+ca-02_mov_scenario_05|7.5|À côté, une fille aux cheveux gris, aussi en manteau noir.|Celle qui, malgré tous les malheurs qui l'accablent, a su garder un cœur généreux.
+ca-02_mov_scenario_05|12.5|De hautes herbes sèches, et au milieu une fleur bleue et violette. La carte de la fille est à côté.|Le couple cache un secret inavouable grâce au pouvoir d'une mystérieuse fleur.
+ca-02_mov_scenario_05|22.5|Les cartes d'herbe se dispersent ; la fille reste seule.|Et la Prêtresse Noire est tiraillée entre son devoir et la vie qui croît en elle...
+ca-02_mov_scenario_05|27.5|Dans l'herbe, trois monstres face au serviteur, au marin et à la fille turquoise.|
+ca-02_mov_scenario_05|30|Les trois monstres ont disparu. Un trait de lumière abat un énorme serpent noir.|Une âpre bataille s'engage pour protéger le village et la prêtresse en labeur.
+ca-02_mov_scenario_05|37.5|Des villageois en noir autour du couple. Une carte dorée tombe : un bébé emmailloté de blanc.|
+ca-02_mov_scenario_05|40|La carte de la fille devient une carte noire avec un cercueil.|Dans son dernier souffle, elle nomme l'enfant qu'elle a mis au monde.
+ca-02_mov_scenario_05|45|La terre s'effondre carte après carte et la mer prend sa place. Le navire sur le dos de la créature marine poursuit sa route.|Le Gardien Noir quitte son île condamnée, espérant des jours meilleurs pour sa fille.
+ca-02_mov_scenario_05|55|Le marin et la fille aux cheveux turquoise.|Dans cette histoire, amour et devoir s'opposent dans un combat sans vainqueur...
+ca-02_mov_scenario_05|62.5|Une carte noire aux ornements dorés.|L'histoire de la Prêtresse Noire
+ca-02_mov_scenario_05|65|La carte, de nouveau, avec un autre mot.|Fin
+ca-02_mov_scenario_06|5|En mer, un monstre aux longs tentacules surgit devant le marin et la fille aux cheveux turquoise.|Face à la calamité qui menace leur village natal.
+ca-02_mov_scenario_06|12.5|Un voilier arrive, avec des villageois et un homme en vêtements sombres portant un gros sac.|deux protecteurs remportent la victoire grâce à des renforts inattendus.
+ca-02_mov_scenario_06|20|Une carte de texte, seule. La table grisonne autour d'elle.|Une vérité gardée secrète depuis des années par les villageois est alors révélée.
+ca-02_mov_scenario_06|27.5|La fille, en couleur, entre quatre villageois sans couleur qui la regardent.|La haine des habitants envers la jeune fille...
+ca-02_mov_scenario_06|32.5|À côté d'elle, également sans couleur, l'homme au sac.|La déception d'un père devant les échecs de sa fille...
+ca-02_mov_scenario_06|42.5|La même fille petite, en capuche blanche. La couleur revient sur la table.|Tout n'était que leurre pour protéger la jeune prêtresse.
+ca-02_mov_scenario_06|50|Parmi les fleurs, sous une pluie de pétales, père et fille ensemble, tous deux en couleur.|Une bienveillante mascarade, maladroitement orchestrée.
+ca-02_mov_scenario_06|55|Ils restent côte à côte.|La jeune fille pleure dans les bras de son père et sa voix libérée sauve le village de la ruine...
+ca-02_mov_scenario_06|62.5|Une carte noire aux ornements dorés.|L'histoire de la Fin
+ca-02_mov_scenario_06|65|La carte, de nouveau, avec un autre mot.|Fin
+ca-02_mov_scenario_07|2.5|Un monde sans couleur : sol noir, temple gris.|Le monde mental, une terre sombre et désolée,
+ca-02_mov_scenario_07|10|Le sol se brise en blocs. Une écriture blanche y scintille en plusieurs langues : Fear, Asco, Ho paura.|gangrénée par les sentiments refoulés d'une jeune fille.
+ca-02_mov_scenario_07|15|La fille enfant, en couleur, entre son père et une femme en cape, tous deux gris.|La souffrance d'être née prêtresse, sans parvenir à remplir son rôle.
+ca-02_mov_scenario_07|20|La fille aux cheveux turquoise, seule.|Le désespoir d'avoir été rejetée par les êtres qui lui sont chers.
+ca-02_mov_scenario_07|25|Le marin à ses côtés, et leur navire gris derrière eux.|Un désir, né dans son cœur meurtri à l'issue du voyage entrepris avec le jeune homme.
+ca-02_mov_scenario_07|32.5|Autour des deux, l'écriture revient : Be with me.|Et l'amour qui en résulta, réprimé au plus profond de son être.
+ca-02_mov_scenario_07|37.5|La lumière inonde les dalles sombres. Un papillon bleu lumineux passe près des deux, villes et forêts s'éclairent.|Enfin libéré de ces tourments, le monde mental recouvre sa beauté.
+ca-02_mov_scenario_07|47.5|La peluche aux cornes rouges, les yeux rouges allumés, tenue par une silhouette aux longs cheveux blancs.|Mais la trahison d'un esprit qui se prétendait un ami le replonge dans les ténèbres...
+ca-02_mov_scenario_07|57.5|La silhouette noire d'une tour de bâtiments de travers empilés, avec des moulins à vent.|
+ca-03_mov_scenario_01|2.5|La lumière blanche s'efface sur un désert : dunes, cactus, sables mouvants avec des os.|Presented by SQUARE ENIX. Developed by Alim
+ca-03_mov_scenario_01|10|Un escalier descend dans l'obscurité. Dans un village de grotte, une fille aux cheveux pâles sauvages et à la grande épée, entourée de villageois.|Dans les entrailles de la terre se trouvent un humble village et la jeune fille qui le protège.
+ca-03_mov_scenario_01|20|Des cartes de villageois et de monstres, dont un slime vert, tombent les unes sur les autres. Un trait de lumière les traverse.|Mais un jour, les monstres viennent en trop grand nombre et mettent fin à cette vie paisible.
+ca-03_mov_scenario_01|25|Un jeune homme aux cheveux blancs courts, vêtu de noir.|Au milieu de cette tragédie apparaît un mystérieux jeune homme.
+ca-03_mov_scenario_01|30|La fille, entourée de ses villageois. L'une après l'autre, leurs cartes deviennent des cartes noires avec un cercueil.|Et après avoir sauvé cette jeune fille qui a désormais perdu toute raison de vivre...
+ca-03_mov_scenario_01|35|La carte du jeune homme vient à ses côtés. Ensemble, ils quittent la grotte.|Il prend sa main et la conduit vers la surface.
+ca-03_mov_scenario_01|47.5|De nouveau le désert, carte après carte de dunes.|Mais est-ce une lueur d'espoir qui l'attend au bout du chemin ? Ou un avenir plus sombre encore ?
+ca-03_mov_scenario_01|52.5|La fille et le jeune homme, côte à côte.|L'aventure commence pour cette guerrière sortie du royaume des ombres...
+ca-03_mov_scenario_01|60|Une carte noire aux ornements dorés.|Chapitre 1. Le monde d'en haut
+ca-03_mov_scenario_02|2.5|Des rangées de cartes face cachée. Elles se retournent : un désert, et l'entrée d'une grotte.|
+ca-03_mov_scenario_02|10|La fille sort, le jeune homme derrière elle.|La jeune fille voit la lumière du jour pour la première fois.
+ca-03_mov_scenario_02|15|Les dunes laissent place à une garrigue rougeâtre.|Se laissant guider par son désir de vengeance,
+ca-03_mov_scenario_02|22.5|Une ville de chemins de briques, avec des cheminées.|la voilà dans une ville d'acier, gouvernée par des sénateurs.
+ca-03_mov_scenario_02|27.5|Salle à tapis rouge, silhouettes en noir le long des murs. La carte de la fille tourne.|Ces derniers lui remettent alors une arme...
+ca-03_mov_scenario_02|30|À la lueur des bougies, la carte d'une bête semblable à un loup. D'autres cartes se rassemblent autour : les mêmes bêtes, en cartes de combat.|Une arme lui permettant de soumettre à sa volonté les monstres qu'elle hait tant.
+ca-03_mov_scenario_02|37.5|Dans une grotte, la fille, maintenant en manteau blanc, tranche en deux la carte d'une silhouette sombre.|La jeune fille fait usage de ce pouvoir pour abattre des monstres...
+ca-03_mov_scenario_02|42.5|La salle rouge. Un arc de lumière file du jeune homme vers un ancien en robe, dont la carte se consume.|Tandis que le jeune homme l'utilise pour se débarrasser de ses cruels maîtres.
+ca-03_mov_scenario_02|47.5|À l'orée de la ville attend un petit navire à voile noire. Les deux s'en approchent.|Leur vengeance assouvie, n'ayant plus nulle part où aller...
+ca-03_mov_scenario_02|52.5|Désert et rochers défilent à toute allure.|Tous deux se font alors la promesse de contempler un jour ensemble les étoiles.
+ca-03_mov_scenario_02|60|Une carte noire aux ornements dorés.|Chapitre 2. Nouveau départ
+ca-03_mov_scenario_03|2.5|Des dunes. Le jeune homme, la fille au manteau blanc et leur navire à voile noire.|Les sables arides du désert ont raison de nos deux compagnons.
+ca-03_mov_scenario_03|12.5|Un jeune homme en cape grise à capuche et mortier orné de feuilles les rejoint. Sa carte bascule.|Ils croisent alors la route d'un jeune érudit qui parcourt le monde pour étudier les monstres.
+ca-03_mov_scenario_03|17.5|Un camp sur une garrigue rouge, avec des tentes. Un homme en haut-de-forme porte un sac ; près de lui, une fille à deux cornes, vêtue de noir.|Tous trois sont recueillis par une troupe de cirque installée dans le désert.
+ca-03_mov_scenario_03|25|La fille cornue et la fille au manteau blanc, côte à côte.|Ils nouent de bien singulières amitiés...
+ca-03_mov_scenario_03|32.5|Entre des murs de briques sombres, un serpent géant fait face au jeune homme et à la fille. Deux traits de lumière le traversent.|En portant secours aux membres de la troupe.
+ca-03_mov_scenario_03|40|L'homme en haut-de-forme et la fille cornue. Sa carte quitte son côté.|Désormais accompagnés d'une dompteuse de monstres curieuse de découvrir le monde...
+ca-03_mov_scenario_03|47.5|L'érudit à côté d'une silhouette noire en longue robe. La silhouette s'embrase.|Et de cet érudit à la recherche de réponses sur son passé...
+ca-03_mov_scenario_03|55|Sur les dunes, les quatre se rassemblent, l'un après l'autre.|La jeune fille et son camarade repartent là où l'aventure les mènera.
+ca-03_mov_scenario_03|65|Une carte noire aux ornements dorés.|Chapitre 3. Prométha
+ca-03_mov_scenario_04|2.5|Les quatre voyageurs là où les dunes s'arrêtent et où le sol rougeoie.|Le groupe de voyageurs atteint une nouvelle destination.
+ca-03_mov_scenario_04|10|Une ville de chemins de briques derrière des clôtures de bois, du feu d'un côté.|Dans cette cité où l'eau est en flammes...
+ca-03_mov_scenario_04|15|Un grand homme aux cheveux blancs en manteau sombre boutonné, et une femme avec un petit enfant.|Des orphelins affamés et un duc dont l'enfant est atteint d'un étrange mal.
+ca-03_mov_scenario_04|20|Les quatre parmi des rochers.|Nos héros décident de leur venir en aide...
+ca-03_mov_scenario_04|27.5|Une bête aux écailles rouge sang. Un cercle magique blanc se referme sur sa carte et y laisse un blason couronné.|En triomphant du titan capable de contrôler le feu.
+ca-03_mov_scenario_04|32.5|Une brume violette couvre la ville. Les cartes des villageois penchent et tombent.|Malgré cela, le poison continue de ronger la cité et nos camarades font une terrible découverte :
+ca-03_mov_scenario_04|37.5|La carte d'un vieux villageois, puis plus rien que le lac en flammes.|c'est l'eau enflammée dont la ville tire sa prospérité qui intoxique les habitants.
+ca-03_mov_scenario_04|47.5|Chemins de briques, avec des flaques d'eau rouge entre eux.|La cité ne changera pas son mode de vie pour autant.
+ca-03_mov_scenario_04|52.5|L'homme au manteau sombre et la femme avec l'enfant. Des taches violettes s'étendent sur leurs cartes.|Bien que ses habitants sachent à quel danger mortel ils s'exposent.
+ca-03_mov_scenario_04|57.5|Une forêt sous la neige.|Un goût amer dans la bouche, nos amis reprennent la route vers leur nouvel objectif : la Terre Promise.
+ca-03_mov_scenario_04|65|Une carte noire aux ornements dorés.|Chapitre 4. Vers la lumière
+ca-03_mov_scenario_05|2.5|Les quatre, la fille cornue devant. Des taches violettes rongent sa carte.|La jeune dompteuse souffre à son tour des effets du terrible poison.
+ca-03_mov_scenario_05|10|Un village de briques et de sable, des statues pâles et quelqu'un en blanc sous une capuche à longues oreilles.|Le groupe trouve refuge dans le village d'Auberive.
+ca-03_mov_scenario_05|15|D'autres villageois en robes pieuses.|Mais là-bas, une étrange religion dicte à ses adeptes une profonde haine des monstres.
+ca-03_mov_scenario_05|22.5|La fille cornue seule au milieu, les villageois tout autour.|Les villageois réservent ainsi à la fillette au sang mêlé un accueil des plus cruels.
+ca-03_mov_scenario_05|30|Une salle de marbre avec une seule carte face cachée.|Jusqu'à ce que son groupe bénéficie d'une aide providentielle...
+ca-03_mov_scenario_05|35|Elle se retourne : une jeune femme en robe blanche, les mains sur la poitrine.|En la personne de la jeune Lumen.
+ca-03_mov_scenario_05|40|Dans une salle blanche à statues, les quatre font face à une silhouette noire en haillons. Elle disparaît ; une carte montre une dalle gravée.|Guidés par ses conseils éclairés, nos camarades partent récupérer une tablette de pierre sacrée.
+ca-03_mov_scenario_05|47.5|Les quatre entre des murs de pierre sculptés.|Mais à leur retour...
+ca-03_mov_scenario_05|55|Une carte à silhouette sombre tournoie dans le village. Les rues sont vides.|La révérende et ses pairs se sont donné la mort, victimes de leurs préceptes absurdes.
+ca-03_mov_scenario_05|60|Une église blanche, seule parmi des murs sombres.|
+ca-03_mov_scenario_05|62.5|Une carte noire aux ornements dorés.|Chapitre 5. L'épreuve du froid
+ca-03_mov_scenario_06|2.5|De la neige partout. La fille au manteau blanc, puis les trois autres.|
+ca-03_mov_scenario_06|7.5|Une maison isolée sous des montagnes sombres. Une vieille femme en capuche de fourrure.|La vieille femme vivait seule dans son village.
+ca-03_mov_scenario_06|15|Un chemin enneigé qui s'éloigne entre des murs.|Elle attendait le retour de son fils.
+ca-03_mov_scenario_06|20|Les quatre dans la neige, des montagnes devant eux.|Attiré par une contrée lointaine comme les autres villageois...
+ca-03_mov_scenario_06|25|Des falaises de glace.|Il tenta de franchir le redoutable glacier.
+ca-03_mov_scenario_06|32.5|Un mur de glace et une carte face cachée. Elle se retourne : une créature faite d'éclats de glace.|Mais cette immense barrière est impitoyable.
+ca-03_mov_scenario_06|37.5|Des rangées de tombes dans la neige, chacune un monticule avec une croix de bois.|Elle coûta la vie à bien des téméraires...
+ca-03_mov_scenario_06|45|La carte de la vieille femme. Des flammes bleues montent et la consument.|Et finit par prendre l'âme de la pauvre femme également.
+ca-03_mov_scenario_06|52.5|Des falaises gelées. Le jeune homme, l'érudit et la fille au manteau blanc.|Un crépuscule de désespoir est descendu sur cette terre de promesses.
+ca-03_mov_scenario_06|57.5|Leur navire s'élève le long de la glace, suspendu à un ballon rayé.|
+ca-03_mov_scenario_06|60|Une carte noire aux ornements dorés.|Chapitre 6. Terre Promise
+ca-03_mov_scenario_07|2.5|Les lieux du voyage défilent : la grotte, le lac en flammes, la glace.|
+ca-03_mov_scenario_07|10|Les quatre arrivent dans une forêt sous la neige.|Nos voyageurs atteignent enfin la Terre Promise.
+ca-03_mov_scenario_07|15|Montagnes et plaines blanches.|Au milieu des montagnes, ils découvrent une vallée sinueuse...
+ca-03_mov_scenario_07|22.5|Un village. Un monstre gras est assis derrière un comptoir ; devant, des gens en tenue de serviteurs.|Et un village où des monstres ont réduit les humains en esclavage.
+ca-03_mov_scenario_07|27.5|Un slime vert tient une boutique. Une note manuscrite est posée devant lui.|Révoltés par cet outrage à l'ordre naturel des choses...
+ca-03_mov_scenario_07|35|La fille au manteau blanc parmi les monstres. Une lame passe, et les captifs viennent à ses côtés.|Ils décident de redonner leur liberté aux prisonniers.
+ca-03_mov_scenario_07|42.5|Un énorme monstre écailleux fait face aux quatre. Un trait de lumière l'abat.|
+ca-03_mov_scenario_07|47.5|À sa place, des cartes noires aux mots lumineux : Tú y yo somos iguales.|Mais les dernières paroles d'un certain monstre...
+ca-03_mov_scenario_07|52.5|Les mots lumineux s'amassent autour de la fille jusqu'à ce que sa carte perde toute couleur.|Résonneront profondément dans le cœur de la jeune guerrière.
+ca-03_mov_scenario_07|57.5|Une carte noire aux ornements dorés.|Chapitre 7. La fin du voyage ?

@@ -72,7 +72,7 @@ internal static class Motions
         for (var i = 0; i < layers.Count; i++) if (layers[i] is { } l && l != null && l.name == "EventCmdImageKey" + id) return Who(Pictures.Of(l));
         return null;
     }
-    public static string? Who(CardMst? card) => Pictures.Known(card) ?? Pictures.Describe(card)?.Split(',')[0]
+    public static string? Who(CardMst? card) => Pictures.Known(card) ?? Pictures.Describe(card)?.Split(',', '、')[0]
         ?? (card != null && BattleWatcher.CardName(card.CardMstID) is { Length: > 0 } name ? name : null);
 
     /// <summary>The lines to tell now. Cards that do the same thing at the same time share one line, and a movement repeated in a row is told once.</summary>

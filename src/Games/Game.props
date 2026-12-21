@@ -22,7 +22,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)..\Game\**\*.cs" LinkBase="Shared" />
     <EmbeddedResource Include="$(MSBuildThisFileDirectory)..\Game\terrain.txt" LogicalName="VoiceOfCards.terrain.txt" />
     <EmbeddedResource Include="$(MSBuildThisFileDirectory)..\Game\effects.txt" LogicalName="VoiceOfCards.effects.txt" />
-    <EmbeddedResource Include="$(MSBuildThisFileDirectory)..\Game\movies.txt" LogicalName="VoiceOfCards.movies.txt" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)..\Game\movies\*.txt" LogicalName="VoiceOfCards.movies.%(Filename).txt" />
     <EmbeddedResource Include="$(MSBuildThisFileDirectory)..\Game\lang\*.json" LogicalName="VoiceOfCards.lang.%(Filename).json" />
     <ProjectReference Include="$(MSBuildThisFileDirectory)..\Core\VoiceOfCards.Core.csproj" />
     <Reference Include="$(GameDir)\MelonLoader\net6\MelonLoader.dll;$(GameDir)\MelonLoader\net6\0Harmony.dll;$(GameDir)\MelonLoader\net6\Il2CppInterop.Runtime.dll;$(GameDir)\MelonLoader\net6\Il2CppInterop.Common.dll" Private="false" />

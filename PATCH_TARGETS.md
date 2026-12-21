@@ -4,7 +4,8 @@
 
 | Target | Use | Seen working |
 |---|---|---|
-| `ControlStatus.ImportKeyboard` postfix | hide keys the mod claims; arrows walk; test input | isle, maiden, beasts |
+| `ControlStatus.ImportKeyboard` postfix | hide keys the mod claims; arrows walk; gamepad buttons the mod uses; test input | isle, maiden, beasts |
+| `GameSoundManager.VoicePlay(int, ushort, float)` postfix | whether the narrator says the line that comes next | isle, maiden, beasts |
 | `CAInputActions.SendActionEvent` prefix, `CAInputAction.OnUpdate` prefix | hide claimed keys from the PlayMaker screens, which have key bindings of their own | installed in all three; test key seen in beasts; Ctrl held there not tested |
 | `EventCmdChoices.DoCommand` postfix | which choice is open | isle, maiden, beasts |
 | `TelopViewManager.TextViewDraw` postfix | subtitles of the game master | isle, maiden, beasts |

@@ -33,7 +33,7 @@ internal static class KeyGuide
                 var card = canvas.GetChild(i); if (!card.gameObject.activeInHierarchy) continue;
                 var sprite = card.Find("Base/AffiliatedImage")?.GetComponent<Image>()?.sprite?.name; if (sprite == null || Key(sprite) is not { } key) continue;
                 var line = string.Join(". ", CardText.Read(card.gameObject)); if (line.Length == 0) continue;
-                line = $"{key}: {line}"; if (!r.Contains(line)) r.Add(line);
+                line = ModEntry.Text.Get("help.key", "key", key, "does", line); if (!r.Contains(line)) r.Add(line);
             }
         }
         catch (Exception e) { Log.Error("Key guide: " + e); }

@@ -26,12 +26,14 @@ internal static class StoryWatcher
 
     /// <summary>The game master's spoken lines, shown as subtitles.</summary>
     public static void Install(HarmonyLib.Harmony h) => Hooks.Patcher.Try(h, typeof(TelopViewManager), nameof(TelopViewManager.TextViewDraw), postfix: AfterSubtitle);
-    private static void AfterSubtitle(string __0) => Hooks.Patcher.Guard("subtitle", () => Tell(TextCleaner.Clean(__0)));
+    private static void AfterSubtitle(string __0) => Hooks.Patcher.Guard("subtitle", () => { _subtitle = TextCleaner.Clean(__0); _subtitleFrame = Time.frameCount; });
+    private static string _subtitle = ""; private static int _subtitleFrame; // told a moment later: by then its voice has started
 
     public static void Update()
     {
         try
         {
+            if (_subtitle.Length > 0 && Time.frameCount - _subtitleFrame > 2) { Tell(_subtitle, Voice.Speaks()); _subtitle = ""; }
             var layers = GameInstance.Singleton?.engine?.GraphicManager?.layers;
             if (layers == null || layers.Count == 0) { if (Cards.Count > 0) Cards.Clear(); Left.Clear(); _title = ""; TellMotions(); return; }
             var visible = new HashSet<IntPtr>(); var ready = new List<(int Order, Seen Card, List<string> Lines, CardMst? Picture)>();
@@ -59,7 +61,7 @@ internal static class StoryWatcher
                 if (lines.Count == 0) { Show(picture!); continue; }
                 // in a fight the damage number is a card too; the battle watcher tells it with its meaning
                 if (BattleReader.Scene != null && !lines.Any(l => l.Any(char.IsLetter))) continue;
-                Tell(string.Join("\n", lines.Count > 1 && lines[0] == _title ? lines.Skip(1) : lines));
+                Tell(string.Join("\n", lines.Count > 1 && lines[0] == _title ? lines.Skip(1) : lines), Voice.Speaks());
                 if (lines.Count > 1) _title = lines[0];
                 if (picture != null) Show(picture);
             }
@@ -103,10 +105,10 @@ internal static class StoryWatcher
         return false;
     }
 
-    private static void Tell(string text)
+    private static void Tell(string text, bool voiced = false)
     {
         if (text.Length == 0) return;
         ModEntry.Buffers.Story.Add(TextCleaner.Clean(text)); if (Past.Length > 40000) Past.Remove(0, 20000); Past.Append(text).Append('\n');
-        ModEntry.Speech.SayEvent(text);
+        if (voiced) ModEntry.Speech.LeaveToVoice(text); else ModEntry.Speech.SayEvent(text);
     }
 }

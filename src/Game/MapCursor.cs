@@ -17,7 +17,7 @@ internal static class MapCursor
     private static bool _untilReleased;
     public static bool IsOpen => _at >= 0;
     /// <summary>The key that closed the cursor must not reach the game as well.</summary>
-    public static bool ClaimsKeys { get { if (_untilReleased && !Closing.Any(Held)) _untilReleased = false; return IsOpen || _untilReleased; } }
+    public static bool ClaimsKeys { get { if (_untilReleased && !Pad.Closing && !Closing.Any(Held)) _untilReleased = false; return IsOpen || _untilReleased; } }
     /// <summary>The objective may be asked for with the cursor open: the game shows it and the cursor is gone.</summary>
     public static ControlStatus.CommonButton Passes => IsOpen ? ControlStatus.CommonButton.X : ControlStatus.CommonButton.None;
     private static readonly KeyCode[] Closing = { KeyCode.Return, KeyCode.KeypadEnter, KeyCode.Escape, KeyCode.Backspace };
@@ -25,6 +25,7 @@ internal static class MapCursor
     private static bool Held(KeyCode k) => Application.isFocused && Input.GetKey(k);
 
     private static FieldScene3D? Scene => GameScenes.Active?.TryCast<FieldScene3D>();
+    public static bool CanOpenNow => IsOpen || CanOpen(Scene);
     private static bool CanOpen(FieldScene3D? s) => s != null && s.state.ToString() == "MoveSelectLoop" && s.mapInfo != null && s.playerInfo != null && ModEntry.Router.Current == "field";
 
     public static void Update(bool ctrl)
@@ -33,13 +34,13 @@ internal static class MapCursor
         if (IsOpen && (!CanOpen(Scene) || Scene!.mapID != _map)) _at = -1; // something happened on the map: the cursor is gone
         if (ctrl) return;
         var back = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
-        if (Input.GetKeyDown(KeyCode.Tab)) Do(back ? "previous" : "next");
+        if (Input.GetKeyDown(KeyCode.Tab)) Do(back ? "previous" : "next"); else if (Pad.Down(Pad.Key.RB)) Do("next"); else if (Pad.Down(Pad.Key.LB)) Do("previous");
         if (!IsOpen) return;
         static bool Down(KeyCode arrow, KeyCode letter) => Input.GetKeyDown(arrow) || Input.GetKeyDown(letter); // the game walks with WASD
-        if (Down(KeyCode.UpArrow, KeyCode.W)) Do("up"); else if (Down(KeyCode.DownArrow, KeyCode.S)) Do("down");
-        else if (Down(KeyCode.LeftArrow, KeyCode.A)) Do("left"); else if (Down(KeyCode.RightArrow, KeyCode.D)) Do("right");
-        else if (Input.GetKeyDown(KeyCode.Home)) Do("home"); else if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter)) Do("walk");
-        else if (Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.Backspace)) Do("close");
+        if (Down(KeyCode.UpArrow, KeyCode.W) || Pad.Down(Pad.Key.Up)) Do("up"); else if (Down(KeyCode.DownArrow, KeyCode.S) || Pad.Down(Pad.Key.Down)) Do("down");
+        else if (Down(KeyCode.LeftArrow, KeyCode.A) || Pad.Down(Pad.Key.Left)) Do("left"); else if (Down(KeyCode.RightArrow, KeyCode.D) || Pad.Down(Pad.Key.Right)) Do("right");
+        else if (Input.GetKeyDown(KeyCode.Home) || Pad.Down(Pad.Key.LStick)) Do("home"); else if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter) || Pad.Down(Pad.Key.A)) Do("walk");
+        else if (Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.Backspace) || Pad.Down(Pad.Key.B)) Do("close");
     }
 
     internal static void Do(string action)

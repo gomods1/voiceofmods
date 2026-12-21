@@ -26,7 +26,7 @@ public sealed class Strings
         {
             using var s = new StreamReader(assembly.GetManifestResourceStream(name)!);
             var lang = name[(name.IndexOf(".lang.", StringComparison.Ordinal) + 6)..^5];
-            tables[lang] = JsonSerializer.Deserialize<Dictionary<string, string>>(s.ReadToEnd())!;
+            try { tables[lang] = JsonSerializer.Deserialize<Dictionary<string, string>>(s.ReadToEnd())!; } catch (JsonException e) { Log.Error($"Strings of '{lang}' cannot be read: {e.Message}"); }
         }
         return new Strings(tables);
     }

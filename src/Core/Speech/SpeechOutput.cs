@@ -16,6 +16,8 @@ public sealed class SpeechOutput
     public int Count { get; private set; }
     /// <summary>Every line handed to the voice, for the log and the test harness.</summary>
     public event Action<string>? Spoken;
+    /// <summary>Every line left to the game's own voice.</summary>
+    public event Action<string>? Voiced;
 
     public SpeechOutput(ISpeechBackend? backend, BufferManager buffers, Func<DateTime>? now = null)
     { _backend = backend; _buffers = buffers; _now = now ?? (() => DateTime.UtcNow); }
@@ -34,6 +36,15 @@ public sealed class SpeechOutput
         _lastRetry = _now();
         Log.Warn($"Speech failed ({error}), reconnecting");
         if (_backend.Reconnect() && _backend.Output(t) is { } again) Log.Warn($"Speech still failing: {again}");
+    }
+
+    /// <summary>A line the game's own voice says at this moment: kept and repeated like any other, but not said twice.</summary>
+    public void LeaveToVoice(string? text)
+    {
+        var t = TextCleaner.Clean(text);
+        if (t.Length == 0) return;
+        _buffers.Events.Add(t); LastSpoken = t; Count++;
+        Voiced?.Invoke(t);
     }
 
     /// <summary>Things that happen on their own (story, results, notices): also kept in the Events buffer.</summary>

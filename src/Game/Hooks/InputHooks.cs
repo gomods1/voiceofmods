@@ -89,9 +89,10 @@ internal static class InputHooks
         _was = now;
     }
 
-    private static void AfterImport(ControlStatus.InputInfo __result) => Patcher.Guard("input", () =>
+    private static void AfterImport(ControlStatus.InputInfo __result, ControlStatus.CommonAllocation allocation) => Patcher.Guard("input", () =>
     {
-        if (__result == null) return;
+        if (__result == null) return; Pad.Allocation = allocation;
+        if (!CardTable.TableReader.Online) Pad.Hide(__result);
         if (Claimed())
         {
 #if DEV

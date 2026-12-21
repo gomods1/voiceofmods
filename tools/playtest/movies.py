@@ -1,13 +1,13 @@
 """movies.py [numbers, default 1] [--games isle,maiden] : plays story videos in every running game at the same time and lists what was said at
-which second of the video, beside the time written in movies.txt. A screenshot per line goes to shots/movies/."""
+which second of the video, beside the time written in src/Game/movies. A screenshot per line goes to shots/movies/."""
 import sys; sys.stdout.reconfigure(encoding='utf-8'); import pathlib, re, threading, time
 sys.path.insert(0, str(pathlib.Path(__file__).parent)); import voc
 a = sys.argv[1:]; ids = list(voc.FOLDER)
 if '--games' in a: k = a.index('--games'); ids = a[k + 1].split(','); del a[k:k + 2]
-want = [int(x) for x in a] or [1]; rows = {}
-for l in (voc.SHOTS.parent / 'src/Game/movies.txt').read_text('utf-8').split('\n'):
+want = [int(x) for x in a] or [1]; rows = {}  # the times are the same in every language
+for l in (voc.SHOTS.parent / 'src/Game/movies/en.txt').read_text('utf-8').split('\n'):
     p = l.split('|')
-    if len(p) == 4: rows.setdefault(p[0], []).append((float(p[1]), p[2]))
+    if len(p) == 4 and l[0] != '#': rows.setdefault(p[0], []).append((float(p[1]), p[2]))
 M = 'get MovieManager.Instance.'; F = M + 'GetMovieView.video.criVideo.player.frameInfo.'
 def one(i, out):
     g = voc.attach(i); bad = 0
