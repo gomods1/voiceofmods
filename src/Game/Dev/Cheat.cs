@@ -22,6 +22,7 @@ internal static class Cheat
     {
         var a = arg.Split(' '); if (GameScenes.Active?.TryCast<FieldScene3D>() == null) return "not on a map";
         if (a.Contains("fresh")) PlayerMapManager.PlayerMapClear();
+        PlayerLog.Instance().isAllowJumpMoving = PlayerLog.Instance().isAllowSave = true; // the story does this when one leaves a map without long walks; the next map takes them away again
         Pages.Clear(); _move = new EventCmdMapMove { MapID = int.Parse(a[0]), CardID = int.Parse(a[1]) }; _tries = 0; return "moving";
     }
     /// <summary>"id [size]": plays an effect on a portrait of the open scene, with the command the events use.</summary>
@@ -76,6 +77,18 @@ internal static class Cheat
                 }
         return "no such event here";
     }
+    /// <summary>The next card with a random event has one for certain: mostly a fight. Answers with such cards around the piece, nearest first.</summary>
+    public static string Encounter()
+    {
+        if (GameScenes.Active?.TryCast<FieldScene3D>() is not { } f || f.mapInfo is not { } map) return "not on a map";
+        if (!_dice) _dice = Hooks.Patcher.Try(_harmony!, typeof(EventRandom), nameof(EventRandom.LotteryEventData), prefix: BeforeDice);
+        _surely = true; var me = map.GetCardInfoByMapCardID(f.playerInfo.CurrentMapCardID); var near = new List<(float Far, int Id)>();
+        for (var e = 0; e < map.GetEventCount(2); e++)
+            if (map.GetEventInfo(2, e) is { } i && map.GetCardInfoByMapCardID(i.MapCardID) is { } c) near.Add((System.Math.Abs(c.MapX - me.MapX) / me.GetCardWidth() + System.Math.Abs(c.MapY - me.MapY) / me.GetCardHeight(), i.MapCardID));
+        return $"{near.Count} cards: " + string.Join(" ", near.OrderBy(n => n.Far).Take(30).Select(n => $"{n.Id}({n.Far:0})"));
+    }
+    private static bool _dice, _surely;
+    private static void BeforeDice(EventRandom __instance) { if (_surely) { _surely = false; __instance.weightNotEvent = 0; } }
     private static void AfterIsActive(EventPageInfo __instance, ref bool __result) { if (Pages.Count > 0 && Pages.TryGetValue(__instance.Pointer, out var on)) __result = on; }
 }
 #endif

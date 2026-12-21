@@ -27,6 +27,7 @@ Commit after every verified step. The author address of this repository is the n
   `steps.py game press:A wait:2 get:Path shot:name ...` is a few steps by hand, with everything that was heard.
   `scene.py game map card event page` goes to any event of the story and hears it out (commands `goto`, `force`). Never save after it.
   `visit.py game map card "Right Up"` walks on any map laid out as at first; `layout.py game map` draws it from the game's data. `slates.py` solves the slates of Beasts by ear. Harness: `cards [all]`, `layouts <folder>`, `weather <type>`, `ending credits|gameover`.
+  `flee.py game [map card]` brings about a random fight (harness command `encounter`), looks at the details and flees: isle 1 9, maiden 14 111, beasts 26 197.
   `effects.py game` photographs the effects on a portrait of the open scene.
   Harness commands: `help open|next|close`, `pad <Key>` (stand-in gamepad), `guide` (key pictures), `review`, `cursor`, `get <Path>[index]`. Lines the
   game's voice says are heard as "(voice) ...". The tools make the mod speak English (`words en`), whatever the game's language; set the variable

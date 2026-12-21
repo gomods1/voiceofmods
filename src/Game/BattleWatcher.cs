@@ -37,7 +37,7 @@ internal static class BattleWatcher
         {
             var s = BattleReader.Scene; var m = s == null ? null : BattlePartyManager.Instance();
             if (s == null || m?.MonsterParty == null || m.PlayerParty == null) { if (_opened || All.Count > 0) { All.Clear(); Field.Clear(); _opened = false; _turn = _action = ""; _turnOf = -1; } return; }
-            var units = m.GetAllUnitList(false); var loop = s.sceneState.ToString() == "LoopBattle"; var t = ModEntry.Text;
+            EventCard(s); var units = m.GetAllUnitList(false); var loop = s.sceneState.ToString() == "LoopBattle"; var t = ModEntry.Text;
             if (!_opened)
             {
                 if (!loop) return;
@@ -64,6 +64,15 @@ internal static class BattleWatcher
         }
         catch (Exception e) { if (e.Message != _lastError) Log.Error("Battle: " + e); _lastError = e.Message; }
     }
+
+    /// <summary>The game master can lay a card on the table that changes the rules of this fight: fire hurts less, say. The details keep showing it.</summary>
+    private static void EventCard(BattleScene s)
+    {
+        var card = s.gmCardObject; if (card == null || card.ParentGameObject == null) { _event = default; return; }
+        if (card.Pointer == _event || card.IsBack() || CardText.Read(card.ParentGameObject) is not { Count: > 0 } lines) return;
+        _event = card.Pointer; Tell(CardText.Sentences(lines));
+    }
+    private static IntPtr _event;
 
     /// <summary>A hit in several parts is one sentence: it is told once the life total has held still.</summary>
     private static void Compare(BattleUnit u)

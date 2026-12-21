@@ -30,8 +30,10 @@ internal sealed class MenuReader : IScreenReader
     /// <summary>Whatever part of the menu takes the keys now.</summary>
     public static IControllerInputHandler? Listener => IsOpen ? Main?.inputHandler : null;
     private static bool Lit(MonoBehaviour? b) => b != null && b.gameObject.activeInHierarchy;
+    private static bool _toldNoSave;
     public bool IsActive(string scene)
     {
+        if (!IsOpen) _toldNoSave = false;
         if ((Lit(_card) && _card!.IsHighlighted) || (Lit(_section) && _section!.IsHighlighted)) return true;
         // back from a screen inside a section: the section's card is the choice again, but the game does not light it anew
         if (Listener?.TryCast<SubMenu>() is not { } s || !s.IsListening() || s.buttonList?.Current()?.TryCast<TopMenuCard>() is not { } back || !Lit(back)) return false;
@@ -131,6 +133,9 @@ internal sealed class MenuReader : IScreenReader
             if (PartyStatus.Slip(gear.equipMemo, changesOnly: true) is { Count: > 0 } change) said = CardText.Sentences(new[] { said, string.Join(", ", change) }); // what the portrait would gain or lose
             if (gear.characterCard is { } wearer) lines.Add(PartyStatus.Name(wearer) + ": " + string.Join(", ", PartyStatus.Slip(gear.equipMemo)));
         }
+        // where the story forbids saving, the card with the data lies in the dark and the selection jumps over it
+        var closed = _section != null && GameScenes.Active?.TryCast<FieldScene3D>() != null && !PlayerLog.Instance().isAllowSave ? ModEntry.Text.Get("menu.no_save") : null;
+        if (closed != null) { if (!_toldNoSave) said = CardText.Sentences(new[] { said, closed }); else lines.Add(closed); _toldNoSave = true; }
         var more = new FocusReadout(""); if (_card != null && Listener?.TryCast<FormationPartyMenu>() is { } party) said = InParty(party, said, more);
         var r = new FocusReadout(said); for (var i = 1; i < lines.Count; i++) r.Add(lines[i]);
         more.Details.ForEach(l => r.Add(l));

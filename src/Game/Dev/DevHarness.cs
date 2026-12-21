@@ -102,6 +102,7 @@ internal static class DevHarness
             case "weather": return Cheat.Weather(arg);
             case "show": return Cheat.Show(arg);
             case "ending": return Cheat.Ending(arg);
+            case "encounter": return Cheat.Encounter();
             case "events": return Events.Write(arg);
             case "layouts": return Events.Layouts(arg);
             case "get": return Inspector.Read(arg);

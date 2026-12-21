@@ -13,11 +13,12 @@ internal sealed class ScreenRouter
     public string Current => _current?.Id ?? "none";
 
     /// <summary>No key stays silent: at the end of a list, or where there is only one thing, an arrow changes nothing, so the
-    /// selected thing is said again. On the map every step has an answer of its own.</summary>
+    /// selected thing is said again. On the map every step has an answer of its own, but where no card lies there is nothing to step on.</summary>
     private void AnswerArrow(IScreenReader r)
     {
-        var at = Hooks.InputHooks.ArrowAt; if (at < 0 || at == _answered || r is FieldReader || UnityEngine.Time.unscaledTime - at < 0.4f) return;
-        _answered = at; if (Hooks.InputHooks.SaidAtArrow == ModEntry.Speech.Count) ModEntry.Speech.Say(_heard);
+        var at = Hooks.InputHooks.ArrowAt; if (at < 0 || at == _answered || UnityEngine.Time.unscaledTime - at < 0.4f) return;
+        _answered = at; if (r is FieldReader && UnityEngine.Time.unscaledTime - at > 1) return; // pressed during an event, which is over now
+        if (Hooks.InputHooks.SaidAtArrow == ModEntry.Speech.Count) ModEntry.Speech.Say(r is FieldReader ? ModEntry.Text.Get("map.edge") : _heard);
     }
     /// <summary>The game only buzzes when an item cannot be used on somebody: the line that says "unavailable" comes again.</summary>
     private void AnswerConfirm(IScreenReader r)

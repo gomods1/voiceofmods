@@ -41,7 +41,7 @@ public sealed class ModEntry : MelonMod
         _active = true;
         Hooks.InputHooks.Install(HarmonyInstance);
         Screens.ChoiceReader.Install(HarmonyInstance);
-        StoryWatcher.Install(HarmonyInstance); Voice.Install(HarmonyInstance); Pictures.Install(HarmonyInstance); Motions.Install(HarmonyInstance);
+        StoryWatcher.Install(HarmonyInstance); Voice.Install(HarmonyInstance); Pictures.Install(HarmonyInstance); Motions.Install(HarmonyInstance); DiceWatcher.Install(HarmonyInstance);
         Screens.MenuReader.Install(HarmonyInstance); OptionsTab.Install(HarmonyInstance);
         Screens.FieldReader.Install(HarmonyInstance); MapEvents.Install(HarmonyInstance);
         BattleWatcher.Install(HarmonyInstance);
@@ -63,7 +63,7 @@ public sealed class ModEntry : MelonMod
         FollowLanguage();
         ReviewKeys.Update();
         StoryWatcher.Update();
-        MapEvents.Update(); EndingWatcher.Update();
+        MapEvents.Update(); EndingWatcher.Update(); DiceWatcher.Update();
         MovieWatcher.Update();
         BattleWatcher.Update();
         CardTable.TableWatcher.Update();
