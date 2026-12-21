@@ -17,10 +17,11 @@ internal static class Cheat
     public static void Install(HarmonyLib.Harmony h) { _harmony = h; Hooks.Patcher.Try(h, typeof(BattleUnit), nameof(BattleUnit.DecCurrentHp), prefix: BeforeDamage); }
     private static void BeforeDamage(BattleUnit __instance, ref int __5) { if (On) __5 = __instance.IsPlayer() ? 0 : 999; }
 
-    /// <summary>"map card": the game's own change of map, as its events do it.</summary>
+    /// <summary>"map card [fresh]": the game's own change of map, as its events do it. "fresh" forgets what has happened on every map: all cards lie as at first.</summary>
     public static string Go(string arg)
     {
         var a = arg.Split(' '); if (GameScenes.Active?.TryCast<FieldScene3D>() == null) return "not on a map";
+        if (a.Contains("fresh")) PlayerMapManager.PlayerMapClear();
         Pages.Clear(); _move = new EventCmdMapMove { MapID = int.Parse(a[0]), CardID = int.Parse(a[1]) }; _tries = 0; return "moving";
     }
     /// <summary>"id [size]": plays an effect on a portrait of the open scene, with the command the events use.</summary>
@@ -40,7 +41,10 @@ internal static class Cheat
     public static void Update()
     {
         if (_effect != null && _effect.DoCommand()) _effect = null;
-        if (_move != null && (++_tries > 900 || GameScenes.Active?.TryCast<FieldScene3D>() is not { } s || s.DoEventCmdMapMove(_move))) _move = null;
+        if (_move == null) return; if (++_tries > 900 || GameScenes.Active?.TryCast<FieldScene3D>() is not { } s) { _move = null; return; }
+        if (s.state != FieldScene3D.State.MoveSelectLoop) return;
+        // once only: a second call files the cards of this map under the number of the next one. The scene changes its map only while events run.
+        var m = _move; _move = null; s.DoEventCmdMapMove(m); s.state = FieldScene3D.State.EventLoop;
     }
 
     /// <summary>"event page": this page of an event of the present map counts as the one whose conditions are met; it starts as usual, by stepping on its card.</summary>

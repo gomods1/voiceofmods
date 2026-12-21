@@ -41,6 +41,21 @@ internal static class Events
         return $"{maps} maps, {commands} commands, {errors.Count} errors {string.Join(" | ", errors.Take(4))}";
     }
 
+    /// <summary>folder: writes folder/../layouts.tsv, where every card of every map lies at first and what it is.</summary>
+    public static string Layouts(string folder)
+    {
+        var b = new StringBuilder("map\tcard\tcolumn\trow\tback\twall\thidden\tpicture\n"); var maps = 0;
+        foreach (var file in Directory.GetFiles(folder, "*.bytes").OrderBy(f => f))
+        {
+            var map = new MapInfo(); try { map.Load(new Il2CppSystem.IO.BinaryReader(new Il2CppSystem.IO.MemoryStream(File.ReadAllBytes(file)))); maps++; } catch { continue; } // one file is no map
+            var l = map.GetCardInfoList();
+            for (var i = 0; l != null && i < l.Count; i++)
+                if (l[i] is { } c)
+                    b.Append(FormattableString.Invariant($"{Path.GetFileNameWithoutExtension(file)}\t{c.MapCardID}\t{c.MapX / Math.Max(1, c.GetCardWidth()):0.##}\t{c.MapY / Math.Max(1, c.GetCardHeight()):0.##}\t{(c.DefaultBack ? 1 : 0)}\t{(c.NotPass ? 1 : 0)}\t{(c.Invisible ? 1 : 0)}\t{CardMstList.Instance()?.Get(c.CardMstID)?.TryCast<CardMst>()?.TextureTable}\n"));
+        }
+        File.WriteAllText(Path.Combine(folder, "..", "layouts.tsv"), b.ToString()); return $"{maps} maps";
+    }
+
     private static string Row(EventCmd? c)
     {
         var o = Inspector.Real(c); if (o == null) return "null\t";

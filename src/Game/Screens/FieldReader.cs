@@ -30,10 +30,12 @@ internal sealed class FieldReader : IScreenReader
         var s = Scene!; var here = s.mapInfo.GetCardInfoByMapCardID(s.playerInfo.CurrentMapCardID);
         if (here == null) return null;
         MapCursor.Stopped = true; var r = new FocusReadout(Name(here)); var around = s.AdjacentCardInfoList;
+        if (MapEvents.Counter() is { Length: > 0 } left) r.Add(left);
         if (around == null) return r;
         for (var i = 0; i < around.Count; i++)
             if (around[i] is { } c && c.MapCardID != here.MapCardID)
                 r.Add(ModEntry.Text.Get(c.NotPass && !c.IsBack() ? "field.way_blocked" : "field.way", "direction", Direction(here, c), "card", Name(c)));
+        if (MapCursor.WatchedPlaces(s, here) is { Length: > 0 } red) r.Add(red);
         return r;
     }
 
@@ -42,13 +44,22 @@ internal sealed class FieldReader : IScreenReader
     private static void AfterBlocked(MapCardInfo __0) => Hooks.Patcher.Guard("blocked", () =>
     { if (__0 != null && __0.NotPass) ModEntry.Speech.Say(ModEntry.Text.Get("field.blocked", "card", Name(__0))); });
 
-    /// <summary>The bright border of the card where the story goes on.</summary>
-    internal static bool Glows(MapCardInfo c) => c.ChangeMaterialName == MapCardInfo.CardGlowKey;
-    internal static string Name(MapCardInfo c) => Glows(c) ? ModEntry.Text.Get("field.glowing", "card", PlainName(c)) : PlainName(c);
+    /// <summary>The bright border of the card where the story goes on; in one place of Maiden also a red or a blue one.</summary>
+    internal static bool Glows(MapCardInfo c) => Glow(c) is { Length: > 0 } g && g != Evil;
+    /// <summary>The red border of the cards a guard sees: whoever steps there is caught.</summary>
+    internal static bool Watched(MapCardInfo c) => Glow(c) == Evil;
+    private const string Evil = "card_glow_evil";
+    // "card_glow<back>" is the same border on a face-down card
+    private static string Glow(MapCardInfo c) => c.ChangeMaterialName is { Length: > 0 } m && m.Split('<')[0] is "card_glow" or "card_glow_red" or "card_glow_blue" or Evil ? c.ChangeMaterialName.Split('<')[0] : "";
+    internal static string Name(MapCardInfo c)
+    {
+        var key = Glow(c) switch { "card_glow" => "field.glowing", "card_glow_blue" => "field.glowing_blue", "" => null, _ => "field.glowing_red" };
+        return key == null ? PlainName(c) : ModEntry.Text.Get(key, "card", PlainName(c));
+    }
 
     private static string PlainName(MapCardInfo c)
     {
-        if (c.IsBack()) return ModEntry.Text.Get("field.unknown");
+        if (c.IsBack()) return ModEntry.Text.Get(MapCursor.Moves(c) ? "field.unknown_moving" : "field.unknown");
         var id = c.FrontImageMstID != 0 ? c.FrontImageMstID : c.CardMstID; // an event can put another picture on a card
         var mst = CardMstList.Instance()?.Get(id)?.TryCast<CardMst>();
         var name = CardText.Title(c.GetGameObject());
@@ -70,7 +81,7 @@ internal sealed class FieldReader : IScreenReader
     {
         var mst = CardMstList.Instance()?.Get(c.FrontImageMstID != 0 ? c.FrontImageMstID : c.CardMstID)?.TryCast<CardMst>();
         if (Terrain.IsEmptied(mst)) return Glows(c);
-        return Glows(c) || Terrain.IsExit(mst) || Terrain.IsPerson(mst) || Terrain.IsThing(mst) || (mst != null && TextCleaner.Clean(TextManager.Instance().CategoryGet(TextManager.Category.CardName, mst.CardNameTextID, null) ?? "").Length > 0);
+        return Glows(c) || Terrain.IsExit(mst) || Terrain.IsPerson(mst) || Terrain.IsMonster(mst) || Terrain.IsThing(mst) || (mst != null && TextCleaner.Clean(TextManager.Instance().CategoryGet(TextManager.Category.CardName, mst.CardNameTextID, null) ?? "").Length > 0);
     }
 
     internal static string Direction(MapCardInfo from, MapCardInfo to)

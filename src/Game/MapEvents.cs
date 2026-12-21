@@ -1,0 +1,82 @@
+using System;
+using Il2CppCardAnalogica;
+using Il2CppUIFramework;
+using UnityEngine;
+using VoiceOfCards.Core;
+using VoiceOfCards.Core.Text;
+namespace VoiceOfCards.Game;
+
+/// <summary>What the events of a map show outside the story cards: the card that counts the steps left, the gold in the corner, the name of
+/// a place on arrival and the card the view turns to.</summary>
+internal static class MapEvents
+{
+    private static string _count = "", _told = ""; private static int _since; private static string _lastError = "";
+
+    public static void Install(HarmonyLib.Harmony h)
+    {
+        Hooks.Patcher.Try(h, typeof(EventCmdDisplayCarryingGold), nameof(EventCmdDisplayCarryingGold.DoCommand), postfix: AfterPurse);
+        Hooks.Patcher.Try(h, typeof(EventCmdChangePossessionGold), nameof(EventCmdChangePossessionGold.DoCommand), postfix: AfterGold);
+        Hooks.Patcher.Try(h, typeof(EventCmdMapCameraMove), nameof(EventCmdMapCameraMove.DoCommand), prefix: BeforeView);
+        Hooks.Patcher.Try(h, typeof(UIMapNameDisplayAnim), nameof(UIMapNameDisplayAnim.Initialize), postfix: AfterMapName);
+    }
+
+    /// <summary>"Remaining Moves: 4", with the title the card has; empty while no such card lies on the table.</summary>
+    public static string Counter()
+    {
+        var m = CountDownManager.Instance(); if (m == null || !m.IsDisplay || m.IsHadeCard) return "";
+        var cards = m.countDownAnim?.animProcesses; var title = cards != null && cards.Count > 0 && cards[0]?.cardTitleText is { } t && t != null ? TextCleaner.Clean(t.text) : "";
+        return $"{(title.Length > 0 ? title : TextCleaner.Clean(TextManager.Instance().Get("RemainingSteps")))}: {m.CountValue}";
+    }
+
+    public static void Update()
+    {
+        try
+        {
+            if (GameScenes.Active?.TryCast<FieldScene3D>() is not { } s) { _count = _told = ""; Views.Clear(); _purseDue = -1; return; }
+            TellPurse(); TellViews(s);
+            var now = Counter(); if (now != _count) { _count = now; _since = 0; }
+            // a step first says where the piece stands; when an event takes over at once there is no such line
+            if (_count != _told && ++_since > 90) Tell();
+        }
+        catch (Exception e) { if (e.Message != _lastError) Log.Error("Map events: " + e); _lastError = e.Message; }
+    }
+
+    public static void Tell() { if (_count == _told) return; _told = _count; if (_count.Length > 0) ModEntry.Speech.SayEvent(_count); }
+
+    /// <summary>The gold lies in the corner while the story gives or takes some, and is counted up or down there.</summary>
+    private static float _purseDue = -1;
+    private static void AfterPurse(EventCmdDisplayCarryingGold __instance) { if (__instance.IsShow) _purseDue = Time.unscaledTime + 0.6f; else if (_purseDue > 0) _purseDue = Time.unscaledTime; }
+    private static void AfterGold() => _purseDue = Time.unscaledTime + 0.4f; // called again and again while it counts
+    private static void TellPurse()
+    {
+        if (_purseDue < 0 || Time.unscaledTime < _purseDue) return; _purseDue = -1;
+        var card = UIMoneyAnim.Instance()?.moneyCardObject; if (card != null) ModEntry.Speech.SayEvent(string.Join(" ", CardText.Read(card)));
+    }
+
+    /// <summary>The view goes to a card and back again: a door that opens far away, somebody who appears. Told a moment later, when the card shows what
+    /// happens to it. A card that walks away meanwhile is told by the map cursor.</summary>
+    private static readonly System.Collections.Generic.List<(int Map, int Card, float X, float Y, float Due)> Views = new(); private static int _viewCard, _viewFrame;
+    private static void BeforeView(EventCmdMapCameraMove __instance) => Hooks.Patcher.Guard("view", () =>
+    {
+        var again = Time.frameCount - _viewFrame <= 1 && __instance.CardID == _viewCard; _viewFrame = Time.frameCount; _viewCard = __instance.CardID;
+        if (again || __instance.MoveType != 0 || GameScenes.Active?.TryCast<FieldScene3D>() is not { } s || s.playerInfo == null) return;
+        if (__instance.CardID == s.playerInfo.CurrentMapCardID || s.mapInfo?.GetCardInfoByMapCardID(__instance.CardID) is not { } c) return;
+        Views.Add((s.mapInfo.MapID, c.MapCardID, c.MapX, c.MapY, Time.unscaledTime + 1.3f));
+    });
+    private static void TellViews(FieldScene3D s)
+    {
+        while (Views.Count > 0 && (Views[0].Due < Time.unscaledTime || Views[0].Map != s.mapInfo?.MapID))
+        {
+            var v = Views[0]; Views.RemoveAt(0); if (v.Map != s.mapInfo?.MapID || s.mapInfo?.GetCardInfoByMapCardID(v.Card) is not { } c || c.MapX != v.X || c.MapY != v.Y || MapCursor.Showing(s, v.X, v.Y) is not { } shows) continue;
+            if (s.mapInfo.GetCardInfoByMapCardID(s.playerInfo.CurrentMapCardID) is { } me) ModEntry.Speech.SayEvent(ModEntry.Text.Get("map.view", "place", MapCursor.Place(me, shows)));
+        }
+    }
+
+    private static void AfterMapName(UIMapNameDisplayAnim __instance) => Hooks.Patcher.Guard("map name", () =>
+    {
+        var card = CardMstList.Instance()?.Get(__instance.CardMstID)?.TryCast<CardMst>(); if (card == null) return;
+        var name = TextCleaner.Clean(TextManager.Instance().CategoryGet(TextManager.Category.CardName, card.CardNameTextID, null) ?? "");
+        Log.Info($"Map name {__instance.CardMstID}: '{name}', on the card: {string.Join(" | ", CardText.Read(__instance.gameObject))}");
+        if (name.Length > 0) ModEntry.Speech.SayEvent(name);
+    });
+}

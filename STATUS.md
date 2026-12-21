@@ -15,6 +15,7 @@ Debug build of this date is in the three game folders. "Seen" means heard in the
 | Battle: units, commands, targets, results, level-up | seen | seen | seen, also a fight beside an ally (the gate) |
 | Main menu, skills, saving (`menu.py`, `crawl.py`) | seen | seen | seen (heard by `journey.py` and `crawl.py`) |
 | Items, equipment, traits, party order (`items.py`) | seen, 3 characters | seen, 3 characters | seen, 1 character |
+| Map events: steps left, gold in the corner, name of the place, the view that goes to a card, cards that walk, red borders (`visit.py`) | gold, names | guard rooms (maps 30, 32), monster nest (34) | snowballs (37), names |
 | Collection: empty cards, story on the front, locked back | empty cards only | seen | seen |
 | Shops: buy, sell, who can wear it, too little gold (`shop.py`) | seen | seen | seen |
 | Scenes: portraits, answers that are pictures, movements, effects | portraits, tower question | all of it, also the queen's questions | all of it, also the two puzzles (slabs, map pieces) |

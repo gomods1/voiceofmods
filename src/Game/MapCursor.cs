@@ -30,7 +30,7 @@ internal static class MapCursor
 
     public static void Update(bool ctrl)
     {
-        if (Stopped && Scene is { } here && here.playerInfo != null && here.mapInfo != null) { Stopped = false; LookAround(here); }
+        if (Stopped && Scene is { } here && here.playerInfo != null && here.mapInfo != null) { Stopped = false; MapEvents.Tell(); LookAround(here); }
         if (IsOpen && (!CanOpen(Scene) || Scene!.mapID != _map)) _at = -1; // something happened on the map: the cursor is gone
         if (ctrl) return;
         var back = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
@@ -111,8 +111,8 @@ internal static class MapCursor
     private static List<MapCardInfo> Places(FieldScene3D s, MapCardInfo me, Dictionary<int, int> steps)
     {
         var all = List(s.mapInfo.GetCardInfoList()).Where(c => Seen(c) && c.MapCardID != me.MapCardID).ToList();
-        var known = all.Where(c => FieldReader.Glows(c) || (!c.IsBack() && FieldReader.IsPlace(c)));
-        var dark = all.Where(c => c.IsBack() && !FieldReader.Glows(c) && steps.ContainsKey(c.MapCardID)).OrderBy(c => steps[c.MapCardID]).Take(1);
+        var known = all.Where(c => FieldReader.Glows(c) || Moves(c) || (!c.IsBack() && FieldReader.IsPlace(c)));
+        var dark = all.Where(c => c.IsBack() && !FieldReader.Glows(c) && !Moves(c) && steps.ContainsKey(c.MapCardID)).OrderBy(c => steps[c.MapCardID]).Take(1);
         // a wall of the same blocked building is one place: the nearest of them
         float Far(MapCardInfo c) => Mathf.Abs(c.MapX - me.MapX) + Mathf.Abs(c.MapY - me.MapY);
         var blocked = known.Where(c => c.NotPass && !FieldReader.Glows(c)).GroupBy(FieldReader.Name).SelectMany(g => g.OrderBy(Far).Skip(1)).Select(c => c.MapCardID).ToHashSet();
@@ -135,25 +135,54 @@ internal static class MapCursor
 
     /// <summary>Set when the piece has come to rest and its card was read.</summary>
     internal static bool Stopped;
-    private static readonly Dictionary<int, string> InSight = new(); private static int _sightMap = -1, _rested = -1; private static float _arrived;
-    /// <summary>Cards turn over beside the piece, and events change the map: names the places that are new since the last stop.</summary>
+    private static readonly Dictionary<int, string> InSight = new(); private static IntPtr _sightMap; private static int _rested = -1; private static float _arrived;
+    private static readonly Dictionary<int, (float X, float Y)> Lay = new(); private static readonly HashSet<int> Movers = new();
+    /// <summary>A card that has moved over this map: a guard, a monster, a snowball. Everybody at the table sees that, also while it lies face down.</summary>
+    internal static bool Moves(MapCardInfo c) => Scene?.mapInfo is { } m && m.Pointer == _sightMap && Movers.Contains(c.MapCardID);
+
+    /// <summary>Cards turn over beside the piece, events change the map and some cards walk: names what is new since the last stop.</summary>
     private static void LookAround(FieldScene3D s)
     {
         var me = s.mapInfo.GetCardInfoByMapCardID(s.playerInfo.CurrentMapCardID); if (me == null) return;
-        var fresh = new List<MapCardInfo>(); if (s.mapID != _sightMap) { InSight.Clear(); _sightMap = s.mapID; _arrived = Time.unscaledTime; }
+        var fresh = new List<MapCardInfo>(); var moved = new List<MapCardInfo>();
+        // the scene has the number of the next map before it has its cards; a map laid out again is a new one too
+        if (s.mapInfo.Pointer != _sightMap) { InSight.Clear(); Lay.Clear(); Movers.Clear(); _sightMap = s.mapInfo.Pointer; _arrived = Time.unscaledTime; }
         var first = Time.unscaledTime - _arrived < 2; // the cards of a new map are still being laid out
         foreach (var c in List(s.mapInfo.GetCardInfoList()))
         {
+            if (c == null) continue;
+            // a snowball waits hidden beside the map and shows when it begins to fall: hidden cards are followed too, but only told once they show
+            if (!first && Lay.TryGetValue(c.MapCardID, out var was) && (was.X != c.MapX || was.Y != c.MapY) && Seen(c)) { Movers.Add(c.MapCardID); moved.Add(c); }
+            if (first || Seen(c) || !Lay.ContainsKey(c.MapCardID)) Lay[c.MapCardID] = (c.MapX, c.MapY);
             if (!Seen(c) || (c.NotPass && !FieldReader.Glows(c)) || (!FieldReader.Glows(c) && (c.IsBack() || !FieldReader.IsPlace(c)))) { if (c != null) InSight.Remove(c.MapCardID); continue; }
             var name = FieldReader.Name(c); if (InSight.TryGetValue(c.MapCardID, out var old) && old == name) continue;
             InSight[c.MapCardID] = name; if (!first && c.MapCardID != me.MapCardID && c.MapCardID != _rested) fresh.Add(c);
         }
-        _rested = me.MapCardID;
-        if (fresh.Count == 0 || !ModEntry.Settings.Sight.On) return;
-        var t = ModEntry.Text; var near = fresh.OrderBy(c => Mathf.Abs(c.MapX - me.MapX) + Mathf.Abs(c.MapY - me.MapY)).ToList();
-        var places = near.Take(3).Select(c => t.Get("map.place", "card", InSight[c.MapCardID], "offset", Offset(me, c))).ToList();
-        if (near.Count > 3) places.Add(t.Get("map.more", "count", near.Count - 3));
-        ModEntry.Speech.SayEvent(t.Get("map.sight", "places", string.Join("; ", places)));
+        _rested = me.MapCardID; var t = ModEntry.Text;
+        // what can end the walk comes first and does not hang on the setting for places
+        if (moved.Count > 0) ModEntry.Speech.SayEvent(t.Get("map.moved", "places", Nearest(me, moved, 4)));
+        if (WatchedPlaces(s, me, 4, 5) is { Length: > 0 } red) ModEntry.Speech.SayEvent(red);
+        fresh.RemoveAll(c => moved.Contains(c));
+        if (fresh.Count > 0 && ModEntry.Settings.Sight.On) ModEntry.Speech.SayEvent(t.Get("map.sight", "places", Nearest(me, fresh, 3)));
+    }
+
+    private static string Nearest(MapCardInfo me, List<MapCardInfo> cards, int most)
+    {
+        var t = ModEntry.Text; var near = cards.OrderBy(c => Mathf.Abs(c.MapX - me.MapX) + Mathf.Abs(c.MapY - me.MapY)).ToList(); var places = new List<string>(); var last = "";
+        foreach (var c in near.Take(most)) { var name = FieldReader.Name(c); places.Add(name == last ? Offset(me, c) : Place(me, c)); last = name; } // five guards: the name once, then only where
+        if (near.Count > most) places.Add(t.Get("map.more", "count", near.Count - most));
+        return string.Join("; ", places);
+    }
+    /// <summary>The card that shows at this place: a monster lies on ground that the game hides meanwhile.</summary>
+    internal static MapCardInfo? Showing(FieldScene3D s, float x, float y) => List(s.mapInfo.GetCardInfoList()).Where(c => Seen(c) && c.MapX == x && c.MapY == y).OrderByDescending(c => c.OverlapIndex).FirstOrDefault();
+    internal static string Place(MapCardInfo me, MapCardInfo c) => ModEntry.Text.Get("map.place", "card", FieldReader.Name(c), "offset", Offset(me, c));
+
+    /// <summary>The cards with a red border: all of them for the details of the card underfoot, the near ones after each step.</summary>
+    internal static string WatchedPlaces(FieldScene3D s, MapCardInfo me, int most = 20, int within = 99)
+    {
+        var red = List(s.mapInfo.GetCardInfoList()).Where(c => Seen(c) && FieldReader.Watched(c) && Mathf.Abs(c.MapX - me.MapX) <= within * me.GetCardWidth() && Mathf.Abs(c.MapY - me.MapY) <= within * me.GetCardHeight())
+            .OrderBy(c => Mathf.Abs(c.MapX - me.MapX) + Mathf.Abs(c.MapY - me.MapY)).ToList();
+        return red.Count == 0 ? "" : ModEntry.Text.Get("map.red", "places", string.Join("; ", red.Take(most).Select(c => c.MapCardID == me.MapCardID ? ModEntry.Text.Get("map.you") : Offset(me, c))));
     }
 
     private static string Offset(MapCardInfo me, MapCardInfo c)
@@ -163,7 +192,7 @@ internal static class MapCursor
         int x = Mathf.RoundToInt((c.MapX - me.MapX) / Math.Max(1, me.GetCardWidth())), y = Mathf.RoundToInt((c.MapY - me.MapY) / Math.Max(1, me.GetCardHeight()));
         if (x != 0) parts.Add(t.Get(x > 0 ? "map.right" : "map.left", "count", Math.Abs(x)));
         if (y != 0) parts.Add(t.Get(y > 0 ? "map.down" : "map.up", "count", Math.Abs(y)));
-        return string.Join(", ", parts);
+        return parts.Count > 0 ? string.Join(", ", parts) : t.Get("map.you");
     }
 
     private static List<MapCardInfo> List(Il2CppSystem.Collections.Generic.List<MapCardInfo>? l)

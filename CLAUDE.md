@@ -26,6 +26,7 @@ Commit after every verified step. The author address of this repository is the n
   `cards.py game [seconds] [play|rules] [rule=...]` plays the card game by ear; call it again to go on.
   `steps.py game press:A wait:2 get:Path shot:name ...` is a few steps by hand, with everything that was heard.
   `scene.py game map card event page` goes to any event of the story and hears it out (commands `goto`, `force`). Never save after it.
+  `visit.py game map card "Right Up"` walks on any map laid out as at first; `layout.py game map` draws it from the game's data. Harness: `cards [all]`, `layouts <folder>`.
   `effects.py game` photographs the effects on a portrait of the open scene.
   Harness commands: `help open|next|close`, `pad <Key>` (stand-in gamepad), `guide` (key pictures), `review`, `cursor`, `get <Path>[index]`. Lines the
   game's voice says are heard as "(voice) ...". The tools make the mod speak English (`words en`), whatever the game's language; set the variable
@@ -63,6 +64,11 @@ with no frame cap and no reduced drawing, and build while they run.
 - The title's "Sala de juegos" entry is grey until a match was offered in a town; it then sits at index 3. The test command `opentable` opens it anyway.
 - Something newly unlocked shows one `NoticeScene` page at the next start, to be confirmed once.
 - A card's effect works only in the kind of set its `MultiSkillTerm` names (equal cards or a run).
+
+- Maps where sight decides: Maiden 30 and 32 (guards; `card_glow_evil` is the red border of the cards they see), 34 (nest: counter, monsters that walk),
+  Beasts 37 (snowballs, hidden cards until they fall) and 26 (slates with patterns). `MapEvents` and `MapCursor.LookAround` tell them.
+- A map change files the cards of the map that is left under `FieldScene3D.mapID`, and that number changes before `mapInfo` does: recognise a map by the
+  pointer of its `mapInfo`.
 
 - The game says its language is `jp` for the first moments after the start, until its settings are read: never act on it before the title.
 - `GameSoundManager.VoicePlay` starts the narrator's voice just before the card with the line is laid.

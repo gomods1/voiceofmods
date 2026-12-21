@@ -98,7 +98,9 @@ internal static class DevHarness
             case "skills": return Skills();
             case "arrows": Hooks.InputHooks.ArrowsOff = arg == "off"; return "arrow fix " + arg;
             case "tables": return Tables(arg);
+            case "cards": return MapCards(arg);
             case "events": return Events.Write(arg);
+            case "layouts": return Events.Layouts(arg);
             case "get": return Inspector.Read(arg);
             case "submit": // what Enter does in the game's text box, without needing the front window
                 var field = InputTextManager.Instance()?.inputPlatform?.inputTMPView?.GetComponent<TMP_InputField>();
@@ -145,6 +147,19 @@ internal static class DevHarness
     }
 
     /// <summary>Writes the card table and the interface texts to a folder in re/ (game data: never shipped).</summary>
+    /// <summary>Every card of the map that is not hidden: number, column, row, stack, what it is. "all" lists the hidden ones too.</summary>
+    private static string MapCards(string arg)
+    {
+        var s = GameScenes.Active?.TryCast<Il2CppCardAnalogica.FieldScene3D>(); if (s?.mapInfo == null) return "not on a map";
+        var b = new StringBuilder($"map {s.mapInfo.MapID}, piece on {s.playerInfo.CurrentMapCardID}\n"); var l = s.mapInfo.GetCardInfoList();
+        for (var i = 0; i < l.Count; i++)
+            if (l[i] is { } c && (arg == "all" || (c.IsActive() && !c.Invisible)))
+            {
+                var m = Il2CppCardAnalogica.CardMstList.Instance()?.Get(c.FrontImageMstID != 0 ? c.FrontImageMstID : c.CardMstID)?.TryCast<Il2CppCardAnalogica.CardMst>();
+                b.Append($"{c.MapCardID}\t{c.MapX / Math.Max(1, c.GetCardWidth()):0.##}\t{c.MapY / Math.Max(1, c.GetCardHeight()):0.##}\t{c.OverlapIndex}\t{(c.IsBack() ? "back" : "front")}{(c.NotPass ? " wall" : "")}{(c.IsActive() ? "" : " off")}{(c.Invisible ? " hidden" : "")}\t{m?.TextureTable}\t{Screens.FieldReader.Name(c)}\n");
+            }
+        return b.ToString().TrimEnd('\n').Replace('\n', '\x1e');
+    }
     private static string Tables(string folder)
     {
         var text = Il2CppCardAnalogica.TextManager.Instance();

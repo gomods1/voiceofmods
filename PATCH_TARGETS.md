@@ -9,6 +9,9 @@
 | `CAInputActions.SendActionEvent` prefix, `CAInputAction.OnUpdate` prefix | hide claimed keys from the PlayMaker screens, which have key bindings of their own | installed in all three; test key seen in beasts; Ctrl held there not tested |
 | `EventCmdChoices.DoCommand` postfix | which choice is open | isle, maiden, beasts |
 | `TelopViewManager.TextViewDraw` postfix | subtitles of the game master | isle, maiden, beasts |
+| `EventCmdMapCameraMove.DoCommand` prefix (called every frame until done) | the view goes to a card | isle, maiden, beasts |
+| `EventCmdDisplayCarryingGold.DoCommand`, `EventCmdChangePossessionGold.DoCommand` postfix | gold in the corner (`UIMoneyAnim.moneyCardObject`) | isle (seen) |
+| `UIMapNameDisplayAnim.Initialize` postfix | name of the place on arrival (`CardMstID`) | isle, maiden, beasts |
 | `FieldScene3D.NotMoveProcessing` postfix | "Blocked: ..." | isle, beasts |
 | `MenuCardButton.Highlight`, `TopMenuCard.Highlight` postfix | focus in the main menu and the options sections | isle, maiden, beasts |
 | `KeyBindingSource.GetState`, `GetValue` postfix | card table: hide claimed keys, arrows act as WASD, test input | isle, maiden, beasts |
