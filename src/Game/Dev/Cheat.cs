@@ -78,6 +78,14 @@ internal static class Cheat
                 }
         return "no such event here";
     }
+    /// <summary>Everybody with these numbers joins the party (1010, 1020 ... are the heroes): what does the party screen say when it is full?</summary>
+    public static string Join(string arg)
+    {
+        var deck = PartyDeckInfoList.Instance()?.GetActiveDeckInfo(); if (deck == null) return "no party";
+        foreach (var id in arg.Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(int.Parse))
+            if (!deck.IsCharacter(id)) { var c = CharacterBaseStatusInfoList.Instance().AddCharacterInfo(id); c.ParamUpdate(); c.Recovery(); deck.AddCharacter(id); }
+        var l = deck.GetCharacterList(false); return $"{l.Count} in the party, {deck.GetPartyMainCharacterCount()} in front";
+    }
     /// <summary>The next card with a random event has one for certain: mostly a fight. Answers with such cards around the piece, nearest first.</summary>
     public static string Encounter()
     {
