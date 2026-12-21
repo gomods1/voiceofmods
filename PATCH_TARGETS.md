@@ -17,10 +17,18 @@
 | `FieldScene3D.NotMoveProcessing` postfix | "Blocked: ..." | isle, beasts |
 | `MenuCardButton.Highlight`, `TopMenuCard.Highlight` postfix | focus in the main menu and the options sections | isle, maiden, beasts |
 | `KeyBindingSource.GetState`, `GetValue` postfix | card table: hide claimed keys, arrows act as WASD, test input | isle, maiden, beasts |
+| `DiceManager.DiceDrop` postfix (third argument: the number) | dice of fights, fleeing and the story; `IsRotationAnim` while they spin, `IsDiceAnim` until they lie | isle, maiden, beasts |
 | `CMG_GameView.RollDiceAnime` postfix | card table: the number of the dice, and a turn lost to it | isle, maiden, beasts |
 | `CMG_ProcessOtherInfoViewCtrl.SlidePlayerBoard` postfix | card table: N and M, one player after the other | not yet |
 | `BattleUnit.DecCurrentHp` prefix | how a hit landed | beasts |
 | `StatusMenuCard.SetCharacterInformation` postfix | whose level-up card it is | not yet |
+
+Test builds only: `EventRandom.LotteryEventData` prefix (`encounter`), `EventCmdBattle.DoCommand` prefix (`fight`), `PlayerCardCollection.GetCollectionCardState`,
+`IsUnlocked`, `IsBackUnlocked` postfix (`album`), `MultiSystemInfo.IsCardMultiFlag` postfix plus the switches 4111 to 4114 (`allrules`).
+
+Fights, read without a hook: `gmEventMst` with `gmEventState` (event card), `escapeStateState`, `escapeSelectIndex`, `escapeChoiceCardList`, `escapeDescCard1` to `3`
+(fleeing), `playStateCase`, `detailsIndex`, `detailsObjectList`, `detailsGmCard` (details). Menu: `FormationSkillDetailView` / `FormationCollectSkillDetailView`
+(`IsChangeView` = the lower tray, `selectedSetSkillCardIndex` = picked up), `FormationPartyMenu.currentState` (`SELECTED_SUB_CHARA` = picked in the reserve).
 
 Read without a hook: `BattleScene` (`sceneState`, `battleSelectState`, `choiceObjectList[selectIndex]`), story cards (event engine's
 graphic layers), `MainMenu.Instance.inputHandler` (the part of the menu that takes the keys: `OptionItemMenuBase` for the values of a

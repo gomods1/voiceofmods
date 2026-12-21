@@ -26,6 +26,7 @@ Commit after every verified step. The author address of this repository is the n
   `cards.py game [seconds] [play|rules] [rule=...]` plays the card game by ear; call it again to go on.
   `steps.py game press:A wait:2 get:Path shot:name ...` is a few steps by hand, with everything that was heard.
   `album.py game [first section] [how many]` leafs through the collection with everything unlocked, `party.py` swaps with the reserve, `skills.py` the monster skills.
+  Harness: `album`, `allrules` (card game), `join 1010 1020 ...` (heroes), `submit [name]` (text box); none of them writes to the save, but never save after them.
   `scene.py game map card event page` goes to any event of the story and hears it out (commands `goto`, `force`). Never save after it.
   `visit.py game map card "Right Up"` walks on any map laid out as at first; `layout.py game map` draws it from the game's data. `slates.py` solves the slates of Beasts by ear. Harness: `cards [all]`, `layouts <folder>`, `weather <type>`, `ending credits|gameover`.
   `flee.py game [map card]` meets a random fight (harness command `encounter`), looks at the details and flees: isle 1 9, maiden 14 111, beasts 26 159.
