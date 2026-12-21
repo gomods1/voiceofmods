@@ -5,7 +5,7 @@ R = pathlib.Path(__file__).resolve().parents[1]; bad = 0
 rules = dict(l.split(' = ') for l in (R / 'src/Game/terrain.txt').read_text('utf-8').splitlines() if ' = ' in l and l[0] != '#')
 words = json.loads((R / 'src/Game/lang/en.json').read_text('utf-8'))
 def label(t):
-    b = re.sub(r'(-A3|-ko|-a|_full|_dlc\d)+$', '', t)
+    b = re.sub(r'(-A3|-ko|-a|_full|_coll|_dlc\d)+$', '', t)
     if re.search(r'(-bk|_bk|_44)(_dlc\d)?$', t) and t not in rules: return 'silhouette'
     return rules.get(t) or rules.get(b) or next((v for k, v in rules.items() if k.endswith('*') and t.startswith(k[:-1])), None)
 for g in ('isle', 'maiden', 'beasts'):

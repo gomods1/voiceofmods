@@ -15,7 +15,7 @@ internal static class CardText
         foreach (var t in card.GetComponentsInChildren<TMP_Text>(false))
         {
             if (t == null || !t.enabled) continue;
-            var s = TextCleaner.Clean(t.text);
+            var s = t.name.Contains("Title") ? TextCleaner.Title(t.text) : TextCleaner.Clean(t.text);
             if (t.name.Length == 8 && t.name.StartsWith("CardApp") && t.name[7] is >= '1' and <= '4' && s.Length > 1 && "+-\u2212".Contains(s[0])) { stats[(t.name[7] - '1' + 3) % 4] ??= s; continue; }
             if (s.Length == 0 || lines.Contains(s)) continue;
             if (t.name.Contains("Title")) lines.Insert(titles++, s); else lines.Add(s);

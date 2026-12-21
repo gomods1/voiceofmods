@@ -28,6 +28,8 @@ Eq("竜の島と世界", TextCleaner.Clean("竜の島\nと世界"), "Japanese li
 Eq("Veneno. Cada vez que te mueves", TextCleaner.Clean("【Veneno】@Cada vez que te mueves"), "name of a condition");
 Eq("Inicio del juego. ¿Quieres jugar?", TextCleaner.Clean("Inicio del juego\n¿Quieres jugar?"), "a question under a title");
 Eq("Y ahora ¿qué hacemos?", TextCleaner.Clean("Y ahora\n¿qué hacemos?"), "a question inside a sentence");
+Eq("Miembro de la Orden Blanca", TextCleaner.Title("Miembro de la Orden\nBlanca"), "a title broken over two lines");
+Eq("白の騎士", TextCleaner.Title("白の\n騎士"), "a Japanese title gets no space");
 Eq("竜", TextCleaner.Clean("<r=りゅう>竜</r>"), "ruby text");
 Eq("Press to go", TextCleaner.Clean("Press <sprite name=\"A\"> to go"), "sprites");
 

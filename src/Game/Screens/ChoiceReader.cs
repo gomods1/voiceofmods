@@ -71,13 +71,21 @@ internal sealed class ChoiceReader : IScreenReader
         return list == null || list.Count == 0 || i >= list.Count ? null : $"{_cmd.Pointer}:{i}";
     }
 
+    /// <summary>Some answers are only a picture: whom to send, which piece to lay. Never silent, even for a picture without words.</summary>
+    private static FocusReadout Picture(GameObject card, int i)
+    {
+        var t = ModEntry.Text; var shown = Pictures.Of(card.GetComponentInParent<CmdGraphicLayer>()); var words = Pictures.Describe(shown); var who = Pictures.Who(shown);
+        var r = new FocusReadout(who ?? words ?? t.Get("choice.unnamed", "n", i + 1)); if (who != null && words != null) r.Add(words);
+        return r.Add(t.Get("position", "n", i + 1, "total", _cmd!.choicesObjectList.Count));
+    }
+
     public FocusReadout? ReadFocus()
     {
         var i = _cmd!.choicesCtrl.SelectIndex;
         // a choice opens with nothing selected: say that an answer is expected
         if (i < 0) return new FocusReadout(ModEntry.Text.Get(Held ? "choice.open_hold" : "choice.open", "count", _cmd.choicesObjectList.Count));
         var lines = CardText.Read(_cmd.choicesObjectList[i].Obj);
-        if (lines.Count == 0) return null;
+        if (lines.Count == 0) return Picture(_cmd.choicesObjectList[i].Obj, i);
         var r = new FocusReadout(lines[0]); // the rest of a card that has to be lifted is its answer, still out of view
         if (Held) r.Add(ModEntry.Text.Get("choice.hold")); else lines.GetRange(1, lines.Count - 1).ForEach(l => r.Add(l));
         return r.Add(ModEntry.Text.Get("position", "n", i + 1, "total", _cmd.choicesObjectList.Count));

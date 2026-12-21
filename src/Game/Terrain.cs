@@ -29,11 +29,17 @@ internal static class Terrain
 
     private static string? Key(string picture)
     {
-        if (!Keys.TryGetValue(picture, out var key) && !Keys.TryGetValue(Regex.Replace(picture, @"(-A3|-ko|-a|_full|_dlc\d)+$", ""), out key))
+        if (!Keys.TryGetValue(picture, out var key) && !Keys.TryGetValue(Base(picture), out key))
             key = Families.FirstOrDefault(f => picture.StartsWith(f.Start)).Key;
         if (key == null && Regex.IsMatch(picture, @"(-bk|_bk|_44)(_dlc\d)?$")) key = "silhouette"; // the games' endings for a blacked-out picture
         return key;
     }
+
+    /// <summary>Other files with the same picture: another colouring, size or costume.</summary>
+    private static string Base(string picture) => Regex.Replace(picture, @"(-A3|-ko|-a|_full|_coll|_dlc\d)+$", "");
+    public static string Plain(CardMst? card) => Base(Picture(card));
+    /// <summary>True when there are words for what the card shows.</summary>
+    public static bool IsPicture(CardMst? card) => Picture(card) is { Length: > 0 } p && Key(p) != null;
 
     private static string Picture(CardMst? card) => card?.TextureTable?.Split('@')[0] ?? "";
 

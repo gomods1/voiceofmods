@@ -1,12 +1,45 @@
 #if DEV
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using Il2CppCardAnalogica;
 namespace VoiceOfCards.Game.Dev;
 
-/// <summary>Debug builds only: short fights that cannot be lost, to reach later parts of a story. Off unless the harness asks for it.</summary>
+/// <summary>Debug builds only: ways to reach later parts of a story. Everything is off unless the harness asks for it.</summary>
 internal static class Cheat
 {
+    /// <summary>Short fights that cannot be lost.</summary>
     public static bool On;
-    public static void Install(HarmonyLib.Harmony h) => Hooks.Patcher.Try(h, typeof(BattleUnit), nameof(BattleUnit.DecCurrentHp), prefix: BeforeDamage);
+    private static HarmonyLib.Harmony? _harmony; private static bool _patched;
+    private static EventCmdMapMove? _move; private static int _tries;
+    private static readonly Dictionary<IntPtr, bool> Pages = new();
+
+    public static void Install(HarmonyLib.Harmony h) { _harmony = h; Hooks.Patcher.Try(h, typeof(BattleUnit), nameof(BattleUnit.DecCurrentHp), prefix: BeforeDamage); }
     private static void BeforeDamage(BattleUnit __instance, ref int __5) { if (On) __5 = __instance.IsPlayer() ? 0 : 999; }
+
+    /// <summary>"map card": the game's own change of map, as its events do it.</summary>
+    public static string Go(string arg)
+    {
+        var a = arg.Split(' '); if (GameScenes.Active?.TryCast<FieldScene3D>() == null) return "not on a map";
+        Pages.Clear(); _move = new EventCmdMapMove { MapID = int.Parse(a[0]), CardID = int.Parse(a[1]) }; _tries = 0; return "moving";
+    }
+    public static void Update() { if (_move != null && (++_tries > 900 || GameScenes.Active?.TryCast<FieldScene3D>() is not { } s || s.DoEventCmdMapMove(_move))) _move = null; }
+
+    /// <summary>"event page": this page of an event of the present map counts as the one whose conditions are met; it starts as usual, by stepping on its card.</summary>
+    public static string Force(string arg)
+    {
+        var a = arg.Split(' ').Select(int.Parse).ToArray(); var map = GameScenes.Active?.TryCast<FieldScene3D>()?.mapInfo; if (map == null) return "not on a map";
+        if (!_patched) _patched = Hooks.Patcher.Try(_harmony!, typeof(EventPageInfo), nameof(EventPageInfo.IsActive), postfix: AfterIsActive);
+        Pages.Clear();
+        for (var list = 0; list < 4; list++)
+            for (var e = 0; e < map.GetEventCount(list); e++)
+                if (map.GetEventInfo(list, e) is { } i && i.EventID == a[0] && i.pageList is { } p && a[1] < p.Count)
+                {
+                    for (var n = 0; n < p.Count; n++) Pages[p[n].Pointer] = n == a[1];
+                    return $"event {a[0]} on card {i.MapCardID}, page {a[1]} of {p.Count}";
+                }
+        return "no such event here";
+    }
+    private static void AfterIsActive(EventPageInfo __instance, ref bool __result) { if (Pages.Count > 0 && Pages.TryGetValue(__instance.Pointer, out var on)) __result = on; }
 }
 #endif

@@ -33,7 +33,7 @@ def one(i, out):
                 t = g.cmd('cursor next'); n = g.cmd(AT)
                 if n in seen or n == '-1': break
                 seen.add(n)
-                if 'Sala de juegos' not in t: places[n] = t  # the card game: nothing here can play it yet
+                if 'Sala de juegos' not in t and not t.startswith('Blocked'): places[n] = t  # the card game has a player of its own (cards.py)
             if not places: bad.append('the cursor knows no place'); break
             if until and any(until in t for t in [*places.values(), *g.story]): g.cmd('cursor close'); out.append(f'  reached {until} after {steps} walks'); out.insert(0, f'===== {i}: {len(bad)} findings'); out += [f'  FINDING {b}' for b in dict.fromkeys(bad)]; return
             m = g.cmd(S + 'mapID')

@@ -82,10 +82,13 @@ internal static class DevHarness
             case "opentable": // from the title menu; the entry is grey until the story has shown a game room, so that flag is set first
                 var flags = Il2CppCardAnalogica.MultiSystemInfo.Instance(); flags.CardMultiFlagDictionary[(int)Il2CppCardAnalogica.MultiSystemInfo.CardMultiFlagKey.CARD_MULTI_FLAG_KEY_NOTIFY_OPEN_MULTI] = true;
                 GameScenes.Active!.TryCast<Il2CppCardAnalogica.TitleScene>()!.view.OpenMulti(); return $"open {flags.IsNotifyMultiOpen()}";
+            case "goto": return Cheat.Go(arg);
+            case "force": return Cheat.Force(arg);
             case "cheat": Cheat.On = arg == "on"; return "cheat " + arg;
             case "skills": return Skills();
             case "arrows": Hooks.InputHooks.ArrowsOff = arg == "off"; return "arrow fix " + arg;
             case "tables": return Tables(arg);
+            case "events": return Events.Write(arg);
             case "get": return Inspector.Read(arg);
             case "submit": // what Enter does in the game's text box, without needing the front window
                 var field = InputTextManager.Instance()?.inputPlatform?.inputTMPView?.GetComponent<TMP_InputField>();
