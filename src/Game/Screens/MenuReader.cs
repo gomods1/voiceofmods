@@ -87,9 +87,10 @@ internal sealed class MenuReader : IScreenReader
     /// <summary>Once somebody is picked up, a second cursor looks for the other half of the swap, but the game keeps lighting the first.</summary>
     private static bool SecondCursor()
     {
-        if (Listener?.TryCast<FormationPartyMenu>() is not { selectedMainCharaCardIndex: >= 0 } p) { _picked = default; return true; }
-        var held = Button(p.buttonList, p.selectedMainCharaCardIndex); if (held == null) return false;
-        if (_picked == default) { _picked = held.Pointer; _told = false; }
+        if (Listener?.TryCast<FormationPartyMenu>() is not { } p) { _picked = default; return true; }
+        var held = p.selectedMainCharaCardIndex >= 0 ? Button(p.buttonList, p.selectedMainCharaCardIndex) : p.currentState.ToString() == "SELECTED_SUB_CHARA" ? p.changePartyList?.Current()?.TryCast<MenuCardButton>() : null;
+        if (held == null) { _picked = default; return p.selectedMainCharaCardIndex < 0; }
+        if (_picked == default) { _picked = held.Pointer; _told = false; _who = held.GetCard()?.TryCast<MenuCard3DCharacter>() is { } c ? PartyStatus.Name(c) : ""; }
         if (held.Pointer != _picked) return false; // the two are just changing places
         _card = held;
         foreach (var l in new[] { p.changePartyList, p.buttonList })
@@ -97,18 +98,23 @@ internal sealed class MenuReader : IScreenReader
         return true;
     }
     private static MenuCardButton? Button(ConditionalList? l, int i) => l == null || i >= l.Length() ? null : l.GetButton(i)?.TryCast<MenuCardButton>();
-    private static System.IntPtr _picked; private static bool _told;
+    private static System.IntPtr _picked, _row; private static bool _told; private static string _who = "";
 
     /// <summary>The order of the party is what this screen is for, so the place is part of the line.</summary>
     private static string InParty(FormationPartyMenu p, string name, FocusReadout r)
     {
+        var reserve = (p.changePartyList?.Length() ?? 0) > 0; if (!reserve) _row = default;
         foreach (var (l, title) in new[] { (p.buttonList, p.currentPartyTitle), (p.changePartyList, p.changePartyTitle) })
             for (var i = 0; i < (l?.Length() ?? 0); i++)
-                if (Button(l, i)?.Pointer == _card!.Pointer) { name += ", " + ModEntry.Text.Get("position", "n", i + 1, "total", l!.Length()); r.Add(TextCleaner.Clean(title?.textComponent?.text)); }
+                if (Button(l, i)?.Pointer == _card!.Pointer)
+                {
+                    name += ", " + ModEntry.Text.Get("position", "n", i + 1, "total", l!.Length()); var row = TextCleaner.Clean(title?.textComponent?.text); r.Add(row);
+                    if (reserve && l.Pointer != _row && row.Length > 0 && (_picked == default || _told)) { _row = l.Pointer; name = row + ". " + name; } // those in front above, the reserve below
+                }
         if (_picked == default) return name;
         if (_picked == _card!.Pointer) return ModEntry.Text.Get("option.in_use", "name", name);
         if (_told) return name;
-        _told = true; return ModEntry.Text.Get("party.swap", "picked", PartyStatus.Name(Button(p.buttonList, p.selectedMainCharaCardIndex)!.GetCard().Cast<MenuCard3DCharacter>()), "name", name);
+        _told = true; return ModEntry.Text.Get("party.swap", "picked", _who, "name", name);
     }
 
     public string? FocusKey() => !SecondCursor() ? null : EmptyList() ?? EmptyTray() ?? Step() + (_card != null ? _card.Pointer : _section != null ? _section.Pointer : default);

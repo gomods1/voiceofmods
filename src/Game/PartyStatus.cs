@@ -35,7 +35,15 @@ internal static class PartyStatus
         var v = StatusView.Instance; var who = v?.displayCharacterCards; var what = v?.displayStatusCards;
         for (var i = 0; who != null && what != null && i < who.Count && i < what.Count; i++)
             if (who[i].CharacterInfo?.CharacterMstID == c.CharacterInfo?.CharacterMstID && what[i] != null) return Lines(what[i]);
-        return c.CharacterInfo is { } info && Numbers.TryGetValue(info.CharacterMstID, out var seen) ? seen : new List<string>(); // the row of numbers is put away inside a section
+        return c.CharacterInfo is { } info && Numbers.TryGetValue(info.CharacterMstID, out var seen) ? seen : c.CharacterInfo is { } other ? InReserve(other) : new List<string>(); // the row of numbers is put away inside a section
+    }
+    /// <summary>Whoever waits in the reserve has no card of numbers anywhere: the same five, under the names the others' cards give them.</summary>
+    private static List<string> InReserve(CharacterDeckInfo c)
+    {
+        var r = new List<string>(); var names = Numbers.Values.FirstOrDefault(n => n.Count >= 5); if (names == null || c.GetStatusInfo() is not { } s) return r;
+        var values = new[] { s.BaseLv.ToString(), $"{s.BaseNowHp}/{c.GetTotalMaxHp()}", c.GetTotalAtk().ToString(), c.GetTotalDef().ToString(), c.GetTotalSpd().ToString() };
+        for (var i = 0; i < 5; i++) r.Add(names[i][..(names[i].LastIndexOf(' ') + 1)] + values[i]);
+        return r;
     }
     private static readonly Dictionary<int, List<string>> Numbers = new(); private static readonly Dictionary<int, string> Names = new();
     public static string? NameOf(int characterId) => Names.TryGetValue(characterId, out var n) ? n : null;
