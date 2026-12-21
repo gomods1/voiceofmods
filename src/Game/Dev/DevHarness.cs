@@ -99,6 +99,9 @@ internal static class DevHarness
             case "arrows": Hooks.InputHooks.ArrowsOff = arg == "off"; return "arrow fix " + arg;
             case "tables": return Tables(arg);
             case "cards": return MapCards(arg);
+            case "weather": return Cheat.Weather(arg);
+            case "show": return Cheat.Show(arg);
+            case "ending": return Cheat.Ending(arg);
             case "events": return Events.Write(arg);
             case "layouts": return Events.Layouts(arg);
             case "get": return Inspector.Read(arg);

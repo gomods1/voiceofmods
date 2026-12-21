@@ -17,6 +17,8 @@ internal static class MapEvents
         Hooks.Patcher.Try(h, typeof(EventCmdDisplayCarryingGold), nameof(EventCmdDisplayCarryingGold.DoCommand), postfix: AfterPurse);
         Hooks.Patcher.Try(h, typeof(EventCmdChangePossessionGold), nameof(EventCmdChangePossessionGold.DoCommand), postfix: AfterGold);
         Hooks.Patcher.Try(h, typeof(EventCmdMapCameraMove), nameof(EventCmdMapCameraMove.DoCommand), prefix: BeforeView);
+        Hooks.Patcher.Try(h, typeof(EventCmdPrefabCreate), nameof(EventCmdPrefabCreate.Initialize), postfix: AfterPicture);
+        Hooks.Patcher.Try(h, typeof(EventCmdMapEffect), nameof(EventCmdMapEffect.DoCommand), prefix: BeforeWeather);
         Hooks.Patcher.Try(h, typeof(UIMapNameDisplayAnim), nameof(UIMapNameDisplayAnim.Initialize), postfix: AfterMapName);
     }
 
@@ -71,6 +73,22 @@ internal static class MapEvents
             if (s.mapInfo.GetCardInfoByMapCardID(s.playerInfo.CurrentMapCardID) is { } me) ModEntry.Speech.SayEvent(ModEntry.Text.Get("map.view", "place", MapCursor.Place(me, shows)));
         }
     }
+
+    /// <summary>Weather and light over the whole table. Most maps set theirs each time they are entered, so the same one is not told twice in a row.</summary>
+    private static string _weather = "";
+    private static readonly string?[] Weathers = { "dark", "fog", "embers", "rays", "dark", "night", "sepia", "embers", "violet", "blue", "turquoise", "grey", "grey", "rain", "sun", "snow", "moon", "candle", "grey", null };
+    private static void BeforeWeather(EventCmdMapEffect __instance) => Hooks.Patcher.Guard("weather", () =>
+    {
+        var n = __instance.EffectType; if (n < 0 || n >= Weathers.Length || Weathers[n] is not { } w) return;
+        if (w == _weather) return; _weather = w; StoryWatcher.Describe(ModEntry.Text.Get("weather." + w));
+    });
+
+    /// <summary>The title of the story appears as a picture of its own in each language.</summary>
+    private static void AfterPicture(EventCmdPrefabCreate __instance) => Hooks.Patcher.Guard("title picture", () =>
+    {
+        const string titles = "ChapterTitleViewObject_"; if (__instance.PrefabName?.StartsWith(titles) != true) return;
+        var text = ModEntry.Text.Get($"chapter.{GameProfile.Id}_{__instance.PrefabName[titles.Length..]}"); ModEntry.Buffers.Story.Add(text); ModEntry.Speech.SayEvent(text);
+    });
 
     private static void AfterMapName(UIMapNameDisplayAnim __instance) => Hooks.Patcher.Guard("map name", () =>
     {

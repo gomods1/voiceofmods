@@ -63,7 +63,7 @@ public sealed class ModEntry : MelonMod
         FollowLanguage();
         ReviewKeys.Update();
         StoryWatcher.Update();
-        MapEvents.Update();
+        MapEvents.Update(); EndingWatcher.Update();
         MovieWatcher.Update();
         BattleWatcher.Update();
         CardTable.TableWatcher.Update();

@@ -95,6 +95,8 @@ internal static class StoryWatcher
     }
 
     private static void TellMotions() { foreach (var line in Motions.Take()) TellMove(line); }
+    /// <summary>What a sighted player sees happen; aloud only if the player wants movements described.</summary>
+    public static void Describe(string line) => TellMove(line);
     private static void TellMove(string line) { if (ModEntry.Settings.Motions.On) Tell(line); else ModEntry.Buffers.Story.Add(line); }
 
     // Answer cards wait below the picture until their choice opens; cards of earlier pages are moved out of it.

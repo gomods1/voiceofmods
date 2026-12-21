@@ -38,9 +38,23 @@ internal static class Cheat
         return "no portrait on the table";
     }
     private static EventCmdEffectPlay? _effect;
+    /// <summary>"folder name": shows a picture the events show with PrefabCreate, in the language of the game.</summary>
+    public static string Show(string arg) { var i = arg.LastIndexOf(' '); _show = new EventCmdPrefabCreate { FilePath = arg[..i], PrefabName = arg[(i + 1)..], IsExistingPerLanguage = true, IsEndWait = true }; return "showing"; }
+    private static EventCmdPrefabCreate? _show;
+    /// <summary>"credits" or "gameover": the command with which events show it. The story does not go on afterwards: load a save.</summary>
+    public static string Ending(string arg) { _ending = arg switch { "credits" => new EventCmdShowCredit(), "gameover" => new EventCmdFieldGameOver(), _ => null }; return _ending == null ? "credits or gameover" : "running"; }
+    private static EventCmd? _ending;
+    /// <summary>"type": the weather or light with this number over the present map, nothing else; "" takes it away.</summary>
+    public static string Weather(string arg)
+    {
+        if (GameScenes.Active?.TryCast<FieldScene3D>() is not { } s) return "not on a map";
+        s.DebugMapEffectClear(); if (arg.Length > 0) s.DebugMapEffect(int.Parse(arg)); return "done";
+    }
     public static void Update()
     {
         if (_effect != null && _effect.DoCommand()) _effect = null;
+        if (_ending != null && _ending.DoCommand()) _ending = null;
+        if (_show != null && _show.DoCommand()) _show = null;
         if (_move == null) return; if (++_tries > 900 || GameScenes.Active?.TryCast<FieldScene3D>() is not { } s) { _move = null; return; }
         if (s.state != FieldScene3D.State.MoveSelectLoop) return;
         // once only: a second call files the cards of this map under the number of the next one. The scene changes its map only while events run.
