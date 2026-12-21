@@ -81,7 +81,7 @@ internal sealed class MenuReader : IScreenReader
 
     /// <summary>Where confirming changes the same card's meaning: worn or offered, picked up or not.</summary>
     private static string Step() => Listener is not { } l ? "" : l.TryCast<FormationEquipDetailView>() is { } e ? (e.IsChangeView ? "offered" : "worn") + Title()
-        : _card != null && l.TryCast<FormationPartyMenu>() is { } p ? p.currentState.ToString() : Tray(l);
+        : _card != null && l.TryCast<FormationPartyMenu>() is { } p ? p.currentState.ToString() : Tray(l) + (InUse(l).Held >= 0 ? "*" : "");
     /// <summary>The skills in use lie above, all the others below: the name of the tray the choice is in.</summary>
     private static string Tray(IControllerInputHandler l)
     {
@@ -92,11 +92,29 @@ internal sealed class MenuReader : IScreenReader
         return TextCleaner.Clean(plate?.textComponent?.text);
     }
     private static string _tray = "";
+    /// <summary>The upper tray with the skills in use, the one picked up there for a swap (or -1), and whether the choice is below.</summary>
+    private static (Il2CppUIFramework.CircularButtonList? List, int Held, bool Below) InUse(IControllerInputHandler l)
+    {
+        if (l.TryCast<FormationSkillDetailView>() is { } s) return (s.skillButtonList, s.selectedSetSkillCardIndex, s.IsChangeView);
+#if !ISLE
+        if (l.TryCast<FormationCollectSkillDetailView>() is { } c) return (c.skillButtonList, c.selectedSetSkillCardIndex, c.IsChangeView);
+#endif
+        return (null, -1, false);
+    }
     private static string Title() => CardText.Title(_card?.GetCard()?.GetCardContainer());
 
     /// <summary>Once somebody is picked up, a second cursor looks for the other half of the swap, but the game keeps lighting the first.</summary>
     private static bool SecondCursor()
     {
+        if (Listener is { } now && InUse(now) is { List: { } top } used)
+        {
+            if (used.Held < 0) { _picked = default; return true; }
+            var first = top.GetButton(used.Held)?.TryCast<MenuCardButton>(); if (first == null) return false;
+            if (_picked == default) { _picked = first.Pointer; _told = false; _who = CardText.Title(first.GetCard()?.GetCardContainer()); }
+            if (first.Pointer != _picked) return false; // the two are just changing places
+            if (!used.Below) _card = top.Current()?.TryCast<MenuCardButton>() ?? first;
+            return true;
+        }
         if (Listener?.TryCast<FormationPartyMenu>() is not { } p) { _picked = default; return true; }
         var held = p.selectedMainCharaCardIndex >= 0 ? Button(p.buttonList, p.selectedMainCharaCardIndex) : p.currentState.ToString() == "SELECTED_SUB_CHARA" ? p.changePartyList?.Current()?.TryCast<MenuCardButton>() : null;
         if (held == null) { _picked = default; return p.selectedMainCharaCardIndex < 0; }
@@ -148,6 +166,8 @@ internal sealed class MenuReader : IScreenReader
         if (Listener?.TryCast<FormationCollectSkillDetailView>() is { IsChangeView: true } skills && _card?.GetCard()?.TryCast<MenuCard3DSkill>() is { } skill && skills.GetEquipedCharacter(skill.SkillId)?.GetName() is { Length: > 0 } user)
             said += ", " + ModEntry.Text.Get("item.used_by", "name", TextCleaner.Clean(user)); // the small portrait on the card
 #endif
+        if (_picked != default && _card != null && Listener is { } at && InUse(at).List != null)
+            if (_card.Pointer == _picked) said = ModEntry.Text.Get("option.in_use", "name", said); else if (!_told) { _told = true; said = ModEntry.Text.Get("party.swap", "picked", _who, "name", said); }
         var tray = Listener is { } now ? Tray(now) : ""; if (tray != _tray && tray.Length > 0) said = CardText.Sentences(new[] { tray, said }); _tray = tray;
         if (Listener?.TryCast<FormationEquipDetailView>() is { } gear)
         {

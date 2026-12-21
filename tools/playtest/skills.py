@@ -15,7 +15,9 @@ def run(i):
     for _ in range(4):
         if any(n in l for l in h for n in ('Izar',)): break
         h = key('Right')
-    for k in ('A', 'Right', 'Left', 'A', 'Down', 'Right', 'Right', 'A', 'Up', 'Left', 'A', 'Down', 'B', 'B', 'B', 'B'): key(k)
+    for k in ('A', 'Right', 'Left', 'A', 'Down', 'Right', 'Right', 'A'): key(k)  # two into use
+    for k in ('A', 'Right', 'Left', 'A', 'A', 'Down', 'Right', 'A'): key(k)     # the two swapped, then one for another from below
+    for k in ('A', 'Down', 'Left', 'A', 'A', 'B', 'B', 'B', 'B'): key(k)        # one that somebody else uses: a question
     return '\n'.join(o)
 with cf.ThreadPoolExecutor(3) as p:
     for r in p.map(run, sys.argv[1:] or ['beasts']): print(r)
