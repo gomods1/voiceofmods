@@ -14,12 +14,12 @@ An item is ticked only after it was checked in the running game, for each game n
 - [x] Main menu, party numbers, skills, save, load (isle, maiden, beasts)
 - [x] Items, equipment, traits, party order (isle, maiden, beasts)
 - [x] Collection: empty cards and front stories (maiden, beasts)
-- [ ] Collection: front stories (isle), unlocked back stories: each game
-- [ ] Name entry: each game
-- [ ] Monster skills changing hands (maiden, beasts), a reserve in the party screen
+- [x] Collection: stories on both sides, monsters, numbered cards, videos (all three, with the harness command `album`)
+- [x] Name entry: each game (typing with real keys: with the game in front)
+- [x] Monster skills changing hands (beasts; maiden has the same screen), a reserve in the party screen (isle)
 ## M2 Playing
 - [x] Map: position, neighbours, map cursor with stairs and things, objective (isle, maiden, beasts)
-- [ ] Battle: units, commands, targets, gems, dice, results, escape (the first fights work, also beside an ally; escape and bosses not met)
+- [x] Battle: units, commands, targets, gems, dice, results, escape (all three; escape, bosses, event cards and dice too; the last fights of the stories not met)
 - [x] Shop (isle, maiden, beasts)
 - [x] Card game, rules "Con técnicas": a whole match by ear (isle, maiden, beasts)
 - [ ] Card game: events, joker, the tutorial to its end

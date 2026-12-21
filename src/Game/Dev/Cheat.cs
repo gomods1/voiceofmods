@@ -78,6 +78,17 @@ internal static class Cheat
                 }
         return "no such event here";
     }
+    /// <summary>The whole collection counts as found, with both sides of every story, until the game is closed. Nothing is written to the save.</summary>
+    public static string Album()
+    {
+        var c = typeof(PlayerCardCollection);
+        Hooks.Patcher.Try(_harmony!, c, nameof(PlayerCardCollection.GetCollectionCardState), postfix: AfterState);
+        foreach (var m in new[] { nameof(PlayerCardCollection.IsUnlocked), nameof(PlayerCardCollection.IsBackUnlocked) })
+            foreach (var o in c.GetMethods().Where(x => x.Name == m)) _harmony!.Patch(o, postfix: new HarmonyLib.HarmonyMethod(typeof(Cheat).GetMethod(nameof(AfterFound), System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic)));
+        return "ok";
+    }
+    private static void AfterState(ref PlayerCardCollection.CardState __result) => __result = PlayerCardCollection.CardState.CompleteUnlock;
+    private static void AfterFound(ref bool __result) => __result = true;
     /// <summary>Everybody with these numbers joins the party (1010, 1020 ... are the heroes): what does the party screen say when it is full?</summary>
     public static string Join(string arg)
     {

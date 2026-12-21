@@ -28,7 +28,7 @@ internal sealed class ItemReader : IScreenReader
         else if (l.TryCast<FormationCollectSkillCheckView>() is { } q) (_view, _answers, _about, _busy) = (q.Pointer, q.buttons, q.desc, !q.isListening);
         else if (l.TryCast<ItemEventConsumeRangeAll>() is { } a) (_view, _list, _busy, _question) = (a.Pointer, a.buttonList, a.IsAnimating, a.questionCard);
 #endif
-        else if (l.TryCast<CardViewer>() is { } v) (_view, _busy, _shown) = (v.Pointer, !v.isListening, CardText.Read(v.card?.GetCardContainer()));
+        else if (l.TryCast<CardViewer>() is { } v) (_view, _busy, _shown) = (v.Pointer, !v.isListening, CardText.Read(v.card?.GetCardContainer()) is { Count: > 0 } written ? written : v.card is { } bare ? Picture(bare.GetCardMstId()) : new());
         else if (l.TryCast<CardViewHandler>() is { } w) (_view, _busy, _shown) = (w.Pointer, !w.isListening, w.currentCard is { } big ? Picture(big.CardMstId) : new());
         else if (l.TryCast<CollectionEventHandler>() is { } s) (_view, _busy, _shown) = (s.Pointer, s.IsAnimating, Story(s));
         else { _asked = default; _hp.Clear(); return false; }
@@ -47,9 +47,12 @@ internal sealed class ItemReader : IScreenReader
     {
         if (s.isDisplayingMessage && CardText.Read(s.infoCard?.gameObject) is { Count: > 0 } notice) return notice;
         // a story card carries the text of both its sides, the locked one too: only the side that shows may be read
-        var story = new List<string>(); var stack = s.cardStoryStack; var front = stack?.IsBaseCardFront != false; var card = s.card?.GetCard();
+        var story = new List<string>(); var stack = s.cardStoryStack; var front = true; var card = s.card?.GetCard();
         if (stack?.GetFrontCard() is { } top && top != null)
+        {
+            front = top.card == null || UnityEngine.Vector3.Dot(top.card.transform.forward, top.transform.forward) > 0; // the stack's own "front" is about the picture beside it
             foreach (var t in front ? new[] { top.frontTitle, top.frontText } : new[] { top.backTitle, top.backText }) if (TextCleaner.Clean(t?.text) is { Length: > 0 } x) story.Add(x);
+        }
         var seen = CardText.Read(card?.GetCardContainer()); if (front && card != null) seen.AddRange(Picture(card.GetCardMstId()).Skip(1));
         foreach (var line in seen) if (!story.Contains(line)) story.Add(line);
         return story;
@@ -58,7 +61,7 @@ internal sealed class ItemReader : IScreenReader
     /// <summary>A card that is only a picture: the name the game has for it, then the description of the picture where there is one.</summary>
     internal static List<string> Picture(int cardId)
     {
-        var name = BattleWatcher.CardName(cardId); var seen = CardMstList.Instance()?.Get(cardId)?.TryCast<CardMst>() is { } mst && (Terrain.IsPerson(mst) || Terrain.IsMonster(mst)) ? Pictures.Describe(mst) : null;
+        var name = BattleWatcher.CardName(cardId); var seen = CardMstList.Instance()?.Get(cardId)?.TryCast<CardMst>() is { } mst && (name.Length == 0 || Terrain.IsPerson(mst) || Terrain.IsMonster(mst)) ? Pictures.Describe(mst) : null; // some of the isle's treasures are nothing but a big number
         return new[] { name, seen ?? "" }.Where(x => x.Length > 0).DefaultIfEmpty("").ToList();
     }
 

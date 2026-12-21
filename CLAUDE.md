@@ -25,6 +25,7 @@ Commit after every verified step. The author address of this repository is the n
   `again.py [game...] [slot=1] [nobuild] [save]` is the loop after a change: close, build, start, load.
   `cards.py game [seconds] [play|rules] [rule=...]` plays the card game by ear; call it again to go on.
   `steps.py game press:A wait:2 get:Path shot:name ...` is a few steps by hand, with everything that was heard.
+  `album.py game [first section] [how many]` leafs through the collection with everything unlocked, `party.py` swaps with the reserve, `skills.py` the monster skills.
   `scene.py game map card event page` goes to any event of the story and hears it out (commands `goto`, `force`). Never save after it.
   `visit.py game map card "Right Up"` walks on any map laid out as at first; `layout.py game map` draws it from the game's data. `slates.py` solves the slates of Beasts by ear. Harness: `cards [all]`, `layouts <folder>`, `weather <type>`, `ending credits|gameover`.
   `flee.py game [map card]` meets a random fight (harness command `encounter`), looks at the details and flees: isle 1 9, maiden 14 111, beasts 26 159.
@@ -86,7 +87,9 @@ with no frame cap and no reduced drawing, and build while they run.
 - `CardObject3D.IsBack()` lies for story cards; go by where the card points (`Pictures.FaceDown`).
 - An answer can be a picture without any text: every list needs a fallback that says something.
 - A slot, list or card that the game fills in later must not be read before: after saving, the mod said "empty". Find the game's own busy flag.
-- A story card holds the text of both its sides, the locked one too. Read only the side that shows.
+- A story card holds the text of both its sides, the locked one too. Read only the side that shows. That is where `StoryCard.card` points; the stack's
+  `IsBaseCardFront` is about the picture beside it.
+- Skill and party screens have a second cursor while something is picked up for a swap; the game keeps lighting the first one (`MenuReader.SecondCursor`).
 - Labels for numbers beside icons are proved against a value the game computes, not by the order of the fields.
 - Never call `AccessTools.TypeByName` with a name that may miss: it froze the game for seconds. Use `TypeLookup`.
 - A test must wait for the game's own ready flag, not for the scene name.
