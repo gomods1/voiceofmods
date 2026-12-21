@@ -89,6 +89,9 @@ internal static class Cheat
     }
     private static void AfterState(ref PlayerCardCollection.CardState __result) => __result = PlayerCardCollection.CardState.CompleteUnlock;
     private static void AfterFound(ref bool __result) => __result = true;
+    /// <summary>Every kind of rules of the card game can be chosen, until the game is closed; nothing is written to the save.</summary>
+    public static string AllRules() { Hooks.Patcher.Try(_harmony!, typeof(MultiSystemInfo), nameof(MultiSystemInfo.IsCardMultiFlag), postfix: AfterFlag); for (var i = 4111; i <= 4114; i++) PlayerSwitchInfo.Instance()?.Set(i, 1); return "ok"; }
+    private static void AfterFlag(MultiSystemInfo.CardMultiFlagKey __0, ref bool __result) { if (__0.ToString().Contains("_PLAY_")) __result = true; }
     /// <summary>Everybody with these numbers joins the party (1010, 1020 ... are the heroes): what does the party screen say when it is full?</summary>
     public static string Join(string arg)
     {

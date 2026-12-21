@@ -104,6 +104,7 @@ internal static class DevHarness
             case "ending": return Cheat.Ending(arg);
             case "encounter": return Cheat.Encounter();
             case "join": return Cheat.Join(arg);
+            case "allrules": return Cheat.AllRules();
             case "album": return Cheat.Album();
             case "fight": return Fights.Next(arg, Cheat.Patches!);
             case "fights": return Fights.List(arg);

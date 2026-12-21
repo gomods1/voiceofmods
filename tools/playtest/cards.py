@@ -1,4 +1,4 @@
-"""cards.py game [seconds, default 55] [play | rules] [look] [rule=Sencillo | Con técnicas | Con eventos | Todo desbloqueado] : plays the card game of the game room by what the mod says: advances messages, finds equal
+"""cards.py game [seconds, default 55] [play | rules] [look] [at=MAP:CARD, beside a game room: isle 5, maiden 5] [rule=Sencillo | Con técnicas | Con eventos | Todo desbloqueado] : plays the card game of the game room by what the mod says: advances messages, finds equal
 numbers or runs among the cards it hears, picks them, answers yes, throws a card when told to. Goes to the game room first unless it already sits at the table.
 Stops at the time limit and can simply be called again to go on. Silence for 9 s is a finding. "look" also
 tries the views of the table (E, M, N) the first time the game allows them. Appends everything to re/<game>/cards.log."""
@@ -58,6 +58,7 @@ def seat():
     if g.state()['scene'] not in ('FieldScene3D', 'MultiplayScene'):  # the title menu has it too once a match has been played; before that the same call opens it
         g.title(0); out(g.cmd('opentable')); g.until('the game room', lambda: g.state()['scene'] == 'MultiplayScene', 30, .1); hear(12)
     if g.state()['screen'] == 'field':  # else it is already in the middle of the questions
+        if at := next((x[3:] for x in sys.argv if x.startswith('at=')), ''): g.cmd('goto ' + at.replace(':', ' ') + ' fresh'); time.sleep(3); hear(2); g.cmd('allrules')
         for _ in range(25):
             if 'Sala de juegos' in g.cmd('cursor next'): break
         else: sys.exit('no game room here')
@@ -72,6 +73,7 @@ def seat():
         for n in range(8):  # yes to every question; among the rules the ones asked for; some lists end instead of going round
             if any(x.startswith(('Sí', 'Iniciar', 'Jugar', 'Avanzar', rule)) for x in key('Left' if n < 3 else 'Right')): break
         key('A', 8)
+g.cmd('allrules')
 if g.state()['scene'] != 'MultiplayScene' or g.state()['screen'] in ('choice', 'none'): seat()
 def look():
     F = 'get VoiceOfCards.Game.CardTable.TableReader.Manager.processManager.'; able = lambda: g.cmd(F + 'otherInfoViewCtrl.isSlidePlayerPossive') == 'True'
