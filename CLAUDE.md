@@ -28,7 +28,8 @@ Commit after every verified step. The author address of this repository is the n
   `scene.py game map card event page` goes to any event of the story and hears it out (commands `goto`, `force`). Never save after it.
   `effects.py game` photographs the effects on a portrait of the open scene.
   Harness commands: `help open|next|close`, `pad <Key>` (stand-in gamepad), `guide` (key pictures), `review`, `cursor`, `get <Path>[index]`. Lines the
-  game's voice says are heard as "(voice) ...".
+  game's voice says are heard as "(voice) ...". The tools make the mod speak English (`words en`), whatever the game's language; set the variable
+  `VOC_WORDS=game` to hear it as the player does.
   `journey.py ... speed=4 cheat` only to get somewhere: faster clock, fights that cannot be lost.
 - Unit tests: `dotnet run --project tests/Core.Tests` (a plain program: `dotnet test` runs nothing and still exits 0).
 - `tools/steam.txt`: this machine's Steam library, read by the build and every tool. Never write the path anywhere else.

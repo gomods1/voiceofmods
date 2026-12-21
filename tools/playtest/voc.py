@@ -2,6 +2,7 @@
 import os, subprocess, threading, time, pathlib
 STEAM = (pathlib.Path(__file__).resolve().parents[1] / 'steam.txt').read_text('utf-8').strip()
 FOLDER = {'isle': 'VoiceofCardsTheIsleDragonRoars', 'maiden': 'VoiceofCardsTheForsakenMaiden', 'beasts': 'VoiceofCardsTheBeastsofBurden'}
+WORDS = os.environ.get('VOC_WORDS', 'en')  # the tools look for the mod's English words; VOC_WORDS=game leaves the mod in the game's language
 SHOTS = pathlib.Path(__file__).resolve().parents[2] / 'shots'
 
 class Game:
@@ -15,9 +16,13 @@ class Game:
         self.t0 = time.monotonic(); self.proc = subprocess.Popen([exe], cwd=self.dir); self.note('pid', self.proc.pid)
         while time.monotonic() - self.t0 < timeout:
             if self.proc.poll() is not None: raise RuntimeError(f'game exited early, code {self.proc.returncode}')
-            try: self.pipe = open(rf'\\.\pipe\voc-{self.id}', 'r+b', buffering=0); self.note('pipe connected'); return self
+            try: self.pipe = open(rf'\\.\pipe\voc-{self.id}', 'r+b', buffering=0); self.note('pipe connected'); self.words(); return self
             except OSError: time.sleep(.2)
         raise TimeoutError('mod pipe never appeared')
+    def words(self):
+        try: self.cmd('words ' + WORDS)
+        except RuntimeError as e:
+            if 'unknown command' not in str(e): raise  # an older build, about to be closed
     def cmd(self, line):
         self.pipe.write((line + '\n').encode()); buf = b''
         while not buf.endswith(b'\n'):
@@ -197,4 +202,4 @@ def run_each(ids, body):
 
 def attach(gid):
     """Talks to a game that cli.py left running for a longer session."""
-    g = Game(gid); g.t0 = time.monotonic(); g.pipe = open(rf'\\.\pipe\voc-{gid}', 'r+b', buffering=0); return g
+    g = Game(gid); g.t0 = time.monotonic(); g.pipe = open(rf'\\.\pipe\voc-{gid}', 'r+b', buffering=0); g.words(); return g
