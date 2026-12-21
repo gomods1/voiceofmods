@@ -29,7 +29,7 @@ internal sealed class FieldReader : IScreenReader
     {
         var s = Scene!; var here = s.mapInfo.GetCardInfoByMapCardID(s.playerInfo.CurrentMapCardID);
         if (here == null) return null;
-        var r = new FocusReadout(Name(here)); var around = s.AdjacentCardInfoList;
+        MapCursor.Stopped = true; var r = new FocusReadout(Name(here)); var around = s.AdjacentCardInfoList;
         if (around == null) return r;
         for (var i = 0; i < around.Count; i++)
             if (around[i] is { } c && c.MapCardID != here.MapCardID)
@@ -54,6 +54,7 @@ internal sealed class FieldReader : IScreenReader
         var name = CardText.Title(c.GetGameObject());
         if (name.Length == 0 && mst != null) name = TextCleaner.Clean(TextManager.Instance().CategoryGet(TextManager.Category.CardName, mst.CardNameTextID, null) ?? "");
         if (name.Length == 0) name = Terrain.Name(mst) ?? Unnamed(c, mst);
+        if (Terrain.IsEmptied(mst)) return ModEntry.Text.Get("field.emptied", "card", name);
         return Terrain.IsExit(mst) ? ModEntry.Text.Get("field.exit", "card", name) : name;
     }
 
@@ -68,6 +69,7 @@ internal sealed class FieldReader : IScreenReader
     internal static bool IsPlace(MapCardInfo c)
     {
         var mst = CardMstList.Instance()?.Get(c.FrontImageMstID != 0 ? c.FrontImageMstID : c.CardMstID)?.TryCast<CardMst>();
+        if (Terrain.IsEmptied(mst)) return Glows(c);
         return Glows(c) || Terrain.IsExit(mst) || Terrain.IsPerson(mst) || Terrain.IsThing(mst) || (mst != null && TextCleaner.Clean(TextManager.Instance().CategoryGet(TextManager.Category.CardName, mst.CardNameTextID, null) ?? "").Length > 0);
     }
 

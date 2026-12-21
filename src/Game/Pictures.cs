@@ -41,6 +41,9 @@ internal static class Pictures
         return null;
     }
 
+    /// <summary>The name, if the player can know it: a companion, or somebody the story has named.</summary>
+    public static string? Known(CardMst? card) => Companion(card) ?? (Who(card) is { } name && StoryWatcher.Heard(name) ? name : null);
+
     /// <summary>For an answer that is only a portrait: the player has to know whom they choose, travelling along or not.</summary>
     public static string? Who(CardMst? card)
     {

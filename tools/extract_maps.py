@@ -18,5 +18,5 @@ for f in dict.fromkeys(files):
         if o.type.name != 'TextAsset': continue
         a = o.read(); b = a.m_Script.encode('utf-8', 'surrogateescape') if isinstance(a.m_Script, str) else bytes(a.m_Script)
         k = re.sub(r'\d+', '#', a.m_Name); n[k] += 1; size[k] += len(b); first.setdefault(k, (a.m_Name, f.name, b[:16].hex()))
-        if 'list' not in sys.argv and re.match(r'Pack\d+_map', a.m_Name): (out / (a.m_Name + '.bytes')).write_bytes(b)
+        if 'list' not in sys.argv and re.match(r'Pack\d+_map|.*[Ee]ffect', a.m_Name): (out / (a.m_Name + '.bytes')).write_bytes(b)
 print(f'{gid}: {sum(n.values())} text assets in {len(files)} files, {bad} unreadable, {time.monotonic() - t0:.0f} s\n' + '\n'.join(f'   {c:5} {size[k]:>10} bytes  {k}  {first[k]}' for k, c in n.most_common(12)), flush=True)

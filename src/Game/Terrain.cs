@@ -54,6 +54,9 @@ internal static class Terrain
     /// <summary>Stairs, a pit, a lever: the game gives these no name, but nobody who sees the map takes them for ground.</summary>
     public static bool IsThing(CardMst? card) => Picture(card) is { Length: > 0 } p && Key(p) is { } key && Things.Contains(key);
 
+    /// <summary>An emptied chest keeps its name; only the picture shows that nothing is left in it.</summary>
+    public static bool IsEmptied(CardMst? card) => Picture(card) is { Length: > 0 } p && Key(p) == "chest_open";
+
     /// <summary>A portrait: somebody stands there.</summary>
     public static bool IsPerson(CardMst? card) => card?.TextureTable?.Contains("_card_chara-") == true;
 

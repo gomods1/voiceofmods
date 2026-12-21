@@ -29,6 +29,7 @@ internal static class MapCursor
 
     public static void Update(bool ctrl)
     {
+        if (Stopped && Scene is { } here && here.playerInfo != null && here.mapInfo != null) { Stopped = false; LookAround(here); }
         if (IsOpen && (!CanOpen(Scene) || Scene!.mapID != _map)) _at = -1; // something happened on the map: the cursor is gone
         if (ctrl) return;
         var back = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
@@ -111,7 +112,10 @@ internal static class MapCursor
         var all = List(s.mapInfo.GetCardInfoList()).Where(c => Seen(c) && c.MapCardID != me.MapCardID).ToList();
         var known = all.Where(c => FieldReader.Glows(c) || (!c.IsBack() && FieldReader.IsPlace(c)));
         var dark = all.Where(c => c.IsBack() && !FieldReader.Glows(c) && steps.ContainsKey(c.MapCardID)).OrderBy(c => steps[c.MapCardID]).Take(1);
-        return known.Concat(dark).OrderBy(c => steps.TryGetValue(c.MapCardID, out var n) ? n : int.MaxValue).ThenBy(c => c.MapCardID).ToList();
+        // a wall of the same blocked building is one place: the nearest of them
+        float Far(MapCardInfo c) => Mathf.Abs(c.MapX - me.MapX) + Mathf.Abs(c.MapY - me.MapY);
+        var blocked = known.Where(c => c.NotPass && !FieldReader.Glows(c)).GroupBy(FieldReader.Name).SelectMany(g => g.OrderBy(Far).Skip(1)).Select(c => c.MapCardID).ToHashSet();
+        return known.Where(c => !blocked.Contains(c.MapCardID)).Concat(dark).OrderBy(c => steps.TryGetValue(c.MapCardID, out var n) ? n : int.MaxValue).ThenBy(Far).ToList();
     }
 
     private static MapCardInfo? Next(FieldScene3D s, MapCardInfo from, string way)
@@ -126,6 +130,28 @@ internal static class MapCursor
             var cost = along + 2 * Mathf.Abs(aside); if (cost < least) { least = cost; best = c; }
         }
         return best;
+    }
+
+    /// <summary>Set when the piece has come to rest and its card was read.</summary>
+    internal static bool Stopped;
+    private static readonly Dictionary<int, string> InSight = new(); private static int _sightMap = -1, _rested = -1;
+    /// <summary>Cards turn over beside the piece, and events change the map: names the places that are new since the last stop.</summary>
+    private static void LookAround(FieldScene3D s)
+    {
+        var me = s.mapInfo.GetCardInfoByMapCardID(s.playerInfo.CurrentMapCardID); if (me == null) return;
+        var fresh = new List<MapCardInfo>(); var first = s.mapID != _sightMap; if (first) { InSight.Clear(); _sightMap = s.mapID; }
+        foreach (var c in List(s.mapInfo.GetCardInfoList()))
+        {
+            if (!Seen(c) || (c.NotPass && !FieldReader.Glows(c)) || (!FieldReader.Glows(c) && (c.IsBack() || !FieldReader.IsPlace(c)))) { if (c != null) InSight.Remove(c.MapCardID); continue; }
+            var name = FieldReader.Name(c); if (InSight.TryGetValue(c.MapCardID, out var old) && old == name) continue;
+            InSight[c.MapCardID] = name; if (!first && c.MapCardID != me.MapCardID && c.MapCardID != _rested) fresh.Add(c);
+        }
+        _rested = me.MapCardID;
+        if (fresh.Count == 0) return;
+        var t = ModEntry.Text; var near = fresh.OrderBy(c => Mathf.Abs(c.MapX - me.MapX) + Mathf.Abs(c.MapY - me.MapY)).ToList();
+        var places = near.Take(3).Select(c => t.Get("map.place", "card", InSight[c.MapCardID], "offset", Offset(me, c))).ToList();
+        if (near.Count > 3) places.Add(t.Get("map.more", "count", near.Count - 3));
+        ModEntry.Speech.SayEvent(t.Get("map.sight", "places", string.Join("; ", places)));
     }
 
     private static string Offset(MapCardInfo me, MapCardInfo c)

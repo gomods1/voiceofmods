@@ -37,7 +37,7 @@ public sealed class ModEntry : MelonMod
         _active = true;
         Hooks.InputHooks.Install(HarmonyInstance);
         Screens.ChoiceReader.Install(HarmonyInstance);
-        StoryWatcher.Install(HarmonyInstance); Pictures.Install(HarmonyInstance);
+        StoryWatcher.Install(HarmonyInstance); Pictures.Install(HarmonyInstance); Motions.Install(HarmonyInstance);
         Screens.MenuReader.Install(HarmonyInstance);
         Screens.FieldReader.Install(HarmonyInstance);
         BattleWatcher.Install(HarmonyInstance);

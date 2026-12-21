@@ -14,9 +14,13 @@ namespace VoiceOfCards.Game;
 /// forgotten, so stepping back to it reads it again.</summary>
 internal static class StoryWatcher
 {
-    private sealed class Seen { public string Text = ""; public int Same; public bool Spoken; }
+    private sealed class Seen { public string Text = ""; public int Same; public bool Spoken; public CardMst? Picture; }
     private static readonly Dictionary<IntPtr, Seen> Cards = new();
     private static readonly HashSet<string> Described = new(); // since the game was started
+    private static readonly System.Text.StringBuilder Past = new(); // what the story has told
+    /// <summary>True when the story has said this name: a portrait may then be called by it without giving anything away.</summary>
+    public static bool Heard(string name) => Past.ToString().Contains(name);
+    private static readonly List<CardMst> Left = new(); // portraits that went away while others stayed
     private static string _title = "", _lastError = "";
 
     /// <summary>The game master's spoken lines, shown as subtitles.</summary>
@@ -28,7 +32,7 @@ internal static class StoryWatcher
         try
         {
             var layers = GameInstance.Singleton?.engine?.GraphicManager?.layers;
-            if (layers == null || layers.Count == 0) { if (Cards.Count > 0) Cards.Clear(); _title = ""; return; }
+            if (layers == null || layers.Count == 0) { if (Cards.Count > 0) Cards.Clear(); Left.Clear(); _title = ""; TellMotions(); return; }
             var visible = new HashSet<IntPtr>(); var ready = new List<(int Order, Seen Card, List<string> Lines, CardMst? Picture)>();
             for (var i = 0; i < layers.Count; i++)
             {
@@ -40,11 +44,13 @@ internal static class StoryWatcher
                 if (lines.Count == 0 && picture == null) continue;
                 var text = string.Join("\n", lines) + "\n" + picture?.CardMstID;
                 if (!Cards.TryGetValue(layer.Pointer, out var c)) Cards[layer.Pointer] = c = new Seen();
+                c.Picture = picture;
                 // a prefab's sample text shows for a moment before the real one: wait until it holds still
                 if (c.Text != text) { c.Text = text; c.Same = 0; c.Spoken = false; continue; }
                 if (c.Spoken || ++c.Same < 4) continue;
                 ready.Add((layer.transform.GetSiblingIndex(), c, lines, picture));
             }
+            if (ready.Count > 0) TellLeft();
             // cards laid down together are read in the order they were created; the layer list is not in that order
             foreach (var (_, card, lines, picture) in ready.OrderBy(r => r.Order))
             {
@@ -56,7 +62,12 @@ internal static class StoryWatcher
                 if (lines.Count > 1) _title = lines[0];
                 if (picture != null) Show(picture);
             }
-            foreach (var gone in Cards.Keys.Where(k => !visible.Contains(k)).ToList()) Cards.Remove(gone);
+            foreach (var gone in Cards.Keys.Where(k => !visible.Contains(k)).ToList())
+            {
+                if (Cards[gone] is { Spoken: true, Picture: { } p } && Terrain.IsPerson(p)) Left.Add(p);
+                Cards.Remove(gone);
+            }
+            if (Cards.Values.All(c => c.Spoken)) TellMotions(); // first the cards, then what happens to them
         }
         catch (Exception e) { if (e.Message != _lastError) Log.Error("Story: " + e); _lastError = e.Message; }
     }
@@ -65,10 +76,22 @@ internal static class StoryWatcher
     /// to the review buffer.</summary>
     private static void Show(CardMst picture)
     {
-        var words = Pictures.Describe(picture)!; var name = Pictures.Companion(picture);
+        var words = Pictures.Describe(picture)!; var name = Pictures.Known(picture);
         var text = ModEntry.Text.Get(name == null ? "story.picture" : "story.picture_of", "name", name ?? "", "text", words);
         if (Described.Add(Terrain.Plain(picture))) Tell(text); else ModEntry.Buffers.Story.Add(text);
     }
+
+    /// <summary>At the end of a scene all cards go, a few at a time. Somebody has left only when the scene goes on with another who was there.</summary>
+    private static void TellLeft()
+    {
+        var here = Cards.Values.Where(c => c.Picture != null).ToList();
+        if (here.Any(c => c.Spoken && Terrain.IsPerson(c.Picture)))
+            foreach (var p in Left.Where(p => here.All(c => Terrain.Plain(c.Picture) != Terrain.Plain(p))))
+                if (Motions.Who(p) is { } name) Tell(ModEntry.Text.Get("motion.leave", "name", name));
+        Left.Clear();
+    }
+
+    private static void TellMotions() { foreach (var line in Motions.Take()) Tell(line); }
 
     // Answer cards wait below the picture until their choice opens; cards of earlier pages are moved out of it.
     // Unity's own flag: true while some camera really draws the text.
@@ -81,7 +104,7 @@ internal static class StoryWatcher
     private static void Tell(string text)
     {
         if (text.Length == 0) return;
-        ModEntry.Buffers.Story.Add(TextCleaner.Clean(text));
+        ModEntry.Buffers.Story.Add(TextCleaner.Clean(text)); if (Past.Length > 40000) Past.Remove(0, 20000); Past.Append(text).Append('\n');
         ModEntry.Speech.SayEvent(text);
     }
 }

@@ -83,6 +83,7 @@ internal static class DevHarness
                 var flags = Il2CppCardAnalogica.MultiSystemInfo.Instance(); flags.CardMultiFlagDictionary[(int)Il2CppCardAnalogica.MultiSystemInfo.CardMultiFlagKey.CARD_MULTI_FLAG_KEY_NOTIFY_OPEN_MULTI] = true;
                 GameScenes.Active!.TryCast<Il2CppCardAnalogica.TitleScene>()!.view.OpenMulti(); return $"open {flags.IsNotifyMultiOpen()}";
             case "goto": return Cheat.Go(arg);
+            case "effect": return Cheat.Effect(arg);
             case "force": return Cheat.Force(arg);
             case "cheat": Cheat.On = arg == "on"; return "cheat " + arg;
             case "skills": return Skills();

@@ -2,12 +2,12 @@
 glowing card, else a named place or an exit it has not used, else turns the nearest unknown card; confirms its way through stories and fights; then tries the
 objective key and the main menu, and saves in slot 1. Every key answered with silence is reported. With until= it stops, without trying the menu, as soon as that place is on the map, or those words have been said.
 Writes re/<game>/journey.log (as it goes) and shots/journey/."""
-import sys; sys.stdout.reconfigure(encoding='utf-8'); import json, pathlib, re, threading, time
+import sys; sys.stdout.reconfigure(encoding='utf-8'); import json, pathlib, random, re, threading, time
 sys.path.insert(0, str(pathlib.Path(__file__).parent)); import voc
 a = [x for x in sys.argv[1:] if not x.startswith(('until=', 'speed=')) and x != 'cheat']; speed = next((x[6:] for x in sys.argv if x.startswith('speed=')), '1'); until = next((x[6:] for x in sys.argv if x.startswith('until=')), None); budget = int(a.pop(0)) if a and a[0].isdigit() else 240; ids = a or list(voc.FOLDER)
 S = 'get BaseSceneManager.Instance.GetActive.'; AT = 'get VoiceOfCards.Game.MapCursor._at'
 def one(i, out):
-    log = pathlib.Path(voc.SHOTS.parent, 're', i, 'journey.log'); g = voc.attach(i); g.story = []; speed != '1' and g.cmd('speed ' + speed); 'cheat' in sys.argv and g.cmd('cheat on'); end = time.monotonic() + budget; memo = pathlib.Path(voc.SHOTS.parent, 're', i, 'been.json'); been, leads = ({tuple(k.split()): v for k, v in d.items()} for d in (json.loads(memo.read_text()) if memo.exists() else [{}, {}])); bad = []; steps = 0; fights = 0; saved = time.monotonic(); kept = []
+    log = pathlib.Path(voc.SHOTS.parent, 're', i, 'journey.log'); g = voc.attach(i); g.story = []; speed != '1' and g.cmd('speed ' + speed); 'cheat' in sys.argv and g.cmd('cheat on'); end = time.monotonic() + budget; memo = pathlib.Path(voc.SHOTS.parent, 're', i, 'been.json'); been, leads = ({tuple(k.split()): v for k, v in d.items()} for d in (json.loads(memo.read_text()) if memo.exists() else [{}, {}])); bad = []; steps = 0; lost = 0; fights = 0; saved = time.monotonic(); kept = []
     def visit(m, n): been[(m, n)] = been.get((m, n), 0) + 1; memo.write_text(json.dumps([{' '.join(k): v for k, v in d.items()} for d in (been, leads)]))
     maps = lambda: {k[0] for k in been}
     def hear(first=2.5, quiet=.4):
@@ -34,7 +34,10 @@ def one(i, out):
                 if n in seen or n == '-1': break
                 seen.add(n)
                 if 'Sala de juegos' not in t and not t.startswith('Blocked'): places[n] = t  # the card game has a player of its own (cards.py)
-            if not places: bad.append('the cursor knows no place'); break
+            if not places:  # nothing marked, for anybody: look around by hand
+                if lost > 25: bad.append('no place in sight after 25 steps by hand'); break
+                lost += 1; g.cmd('cursor close'); g.press(random.choice(('Left', 'Right', 'Up', 'Down'))); time.sleep(.5); continue
+            lost = 0
             if until and any(until in t for t in [*places.values(), *g.story]): g.cmd('cursor close'); out.append(f'  reached {until} after {steps} walks'); out.insert(0, f'===== {i}: {len(bad)} findings'); out += [f'  FINDING {b}' for b in dict.fromkeys(bad)]; return
             m = g.cmd(S + 'mapID')
             rank = lambda n: (0 if 'glowing' in places[n] else 3 if 'Face-down' in places[n] else 1 if 'exit' not in places[n] else 2)

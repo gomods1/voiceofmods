@@ -23,7 +23,25 @@ internal static class Cheat
         var a = arg.Split(' '); if (GameScenes.Active?.TryCast<FieldScene3D>() == null) return "not on a map";
         Pages.Clear(); _move = new EventCmdMapMove { MapID = int.Parse(a[0]), CardID = int.Parse(a[1]) }; _tries = 0; return "moving";
     }
-    public static void Update() { if (_move != null && (++_tries > 900 || GameScenes.Active?.TryCast<FieldScene3D>() is not { } s || s.DoEventCmdMapMove(_move))) _move = null; }
+    /// <summary>"id [size]": plays an effect on a portrait of the open scene, with the command the events use.</summary>
+    public static string Effect(string arg)
+    {
+        var layers = GameInstance.Singleton?.engine?.GraphicManager?.layers; var a = arg.Split(' '); var key = "EventCmdImageKey";
+        for (var i = 0; layers != null && i < layers.Count; i++)
+            if (layers[i] is { } l && l != null && l.name.StartsWith(key) && Terrain.IsPicture(Pictures.Of(l)))
+            {
+                EffectManager.Instance().Clear();
+                _effect = new EventCmdEffectPlay { EffectID = int.Parse(a[0]), CardType = 1, CardID = int.Parse(l.name[key.Length..]), Scale = a.Length > 1 ? float.Parse(a[1]) : 1, KeyName = "look" };
+                return "playing on " + l.name;
+            }
+        return "no portrait on the table";
+    }
+    private static EventCmdEffectPlay? _effect;
+    public static void Update()
+    {
+        if (_effect != null && _effect.DoCommand()) _effect = null;
+        if (_move != null && (++_tries > 900 || GameScenes.Active?.TryCast<FieldScene3D>() is not { } s || s.DoEventCmdMapMove(_move))) _move = null;
+    }
 
     /// <summary>"event page": this page of an event of the present map counts as the one whose conditions are met; it starts as usual, by stepping on its card.</summary>
     public static string Force(string arg)
