@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Il2CppCardAnalogica;
 using Il2CppTMPro;
 using UnityEngine;
 using VoiceOfCards.Core.Text;
@@ -17,6 +18,7 @@ internal static class CardText
             if (t == null || !t.enabled) continue;
             var s = t.name.Contains("Title") ? TextCleaner.Title(t.text) : TextCleaner.Clean(t.text);
             if (t.name.Length == 8 && t.name.StartsWith("CardApp") && t.name[7] is >= '1' and <= '4' && s.Length > 1 && "+-\u2212".Contains(s[0])) { stats[(t.name[7] - '1' + 3) % 4] ??= s; continue; }
+            if (t.name == "CardApp2" && titles > 0 && s.Any(char.IsLetter) && !s.Any(char.IsDigit)) { lines[titles - 1] += ", " + s; continue; } // a monster's card: its name, then what it can do
             if (s.Length == 0 || lines.Contains(s)) continue;
             if (t.name.Contains("Title")) lines.Insert(titles++, s); else lines.Add(s);
         }
@@ -24,6 +26,12 @@ internal static class CardText
         if (stats.Any(v => v != null && v != "+0"))
             for (var i = 0; i < 4; i++) if (stats[i] is { } v) lines.Add(ModEntry.Text.Get(StatWords[i], "value", v));
         return lines;
+    }
+    /// <summary>The stars on a monster's skill card are painted into its frame: "..._cskill_gold-03" has three.</summary>
+    public static string Stars(int cardMstId)
+    {
+        var frame = CardMstList.Instance()?.Get(cardMstId)?.TryCast<CardMst>()?.TextureEffect ?? ""; var at = frame.IndexOf("cskill_gold-", System.StringComparison.Ordinal);
+        return at >= 0 && at + 14 <= frame.Length && int.TryParse(frame.Substring(at + 12, 2), out var n) && n > 0 ? ModEntry.Text.Get(n == 1 ? "item.star" : "item.stars", "n", n) : "";
     }
     public static readonly string[] StatWords = { "battle.attack", "battle.defense", "stat.speed", "stat.life" };
     /// <summary>One after the other as sentences: a full stop only where the game wrote no mark of its own.</summary>

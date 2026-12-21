@@ -81,7 +81,17 @@ internal sealed class MenuReader : IScreenReader
 
     /// <summary>Where confirming changes the same card's meaning: worn or offered, picked up or not.</summary>
     private static string Step() => Listener is not { } l ? "" : l.TryCast<FormationEquipDetailView>() is { } e ? (e.IsChangeView ? "offered" : "worn") + Title()
-        : _card != null && l.TryCast<FormationPartyMenu>() is { } p ? p.currentState.ToString() : "";
+        : _card != null && l.TryCast<FormationPartyMenu>() is { } p ? p.currentState.ToString() : Tray(l);
+    /// <summary>The skills in use lie above, all the others below: the name of the tray the choice is in.</summary>
+    private static string Tray(IControllerInputHandler l)
+    {
+        var plate = l.TryCast<FormationSkillDetailView>() is { } s ? s.IsChangeView ? s.changeSkillTitle : s.currentSkillTitle : null;
+#if !ISLE
+        if (l.TryCast<FormationCollectSkillDetailView>() is { } c) plate = c.IsChangeView ? c.changeSkillTitle : c.currentSkillTitle;
+#endif
+        return TextCleaner.Clean(plate?.textComponent?.text);
+    }
+    private static string _tray = "";
     private static string Title() => CardText.Title(_card?.GetCard()?.GetCardContainer());
 
     /// <summary>Once somebody is picked up, a second cursor looks for the other half of the swap, but the game keeps lighting the first.</summary>
@@ -133,6 +143,12 @@ internal sealed class MenuReader : IScreenReader
         }
         if (lines.Count == 0 || lines[0].Length == 0) return null;
         var said = lines[0];
+        if (_card?.GetCard() is { } shape && CardText.Stars(shape.GetCardMstId()) is { Length: > 0 } stars) said += ", " + stars;
+#if !ISLE
+        if (Listener?.TryCast<FormationCollectSkillDetailView>() is { IsChangeView: true } skills && _card?.GetCard()?.TryCast<MenuCard3DSkill>() is { } skill && skills.GetEquipedCharacter(skill.SkillId)?.GetName() is { Length: > 0 } user)
+            said += ", " + ModEntry.Text.Get("item.used_by", "name", TextCleaner.Clean(user)); // the small portrait on the card
+#endif
+        var tray = Listener is { } now ? Tray(now) : ""; if (tray != _tray && tray.Length > 0) said = CardText.Sentences(new[] { tray, said }); _tray = tray;
         if (Listener?.TryCast<FormationEquipDetailView>() is { } gear)
         {
             if (_card?.GetCard()?.TryCast<MenuCard3DItem>() is { } piece && piece.ItemId == MenuCard3DItem.EQUIP_NONE_UNIQUE_ID) said = CardText.Sentences(lines); // "Weapons. Nothing equipped."

@@ -75,6 +75,7 @@ internal sealed class BattleReader : IScreenReader
         if (lines.Count == 0 || !lines[0].Any(char.IsLetter)) return null;
         var card = units.GetSkillCard(o) ?? units.GetItemCard(o);
         var locked = card != null && !s.activeUnit.IsUseCommandCard(card);
+        if (CardText.Stars(card?.CardMstID ?? 0) is { Length: > 0 } stars) lines[0] += ", " + stars;
         var r = new FocusReadout(locked ? t.Get("item.unavailable", "name", lines[0]) : lines[0]);
         for (var i = 1; i < lines.Count; i++) r.Add(lines[i]);
         return r.Add(place);
