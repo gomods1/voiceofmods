@@ -7,5 +7,7 @@
     <RootNamespace>VoiceOfCards.Core</RootNamespace>
     <CheckEolTargetFramework>false</CheckEolTargetFramework>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- no path of the building computer in the files that ship -->
+    <DebugType Condition="'$(Configuration)'=='Release'">none</DebugType>
   </PropertyGroup>
 </Project>

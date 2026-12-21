@@ -17,6 +17,8 @@
     <!-- Debug builds carry the test harness; Release builds must not. -->
     <DefineConstants Condition="'$(Configuration)'=='Debug'">$(DefineConstants);DEV</DefineConstants>
     <NoWarn>$(NoWarn);MSB3277</NoWarn>
+    <!-- no path of the building computer in the files that ship -->
+    <DebugType Condition="'$(Configuration)'=='Release'">none</DebugType>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="$(MSBuildThisFileDirectory)..\Game\**\*.cs" LinkBase="Shared" />
