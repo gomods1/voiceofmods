@@ -1,0 +1,143 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Il2CppCardAnalogica;
+using Il2CppUIFramework;
+using UnityEngine;
+using VoiceOfCards.Core.Buffers;
+using VoiceOfCards.Game.Screens;
+namespace VoiceOfCards.Game;
+
+/// <summary>Reads the map without moving the piece. Tab and Shift+Tab: places worth going to, nearest first. Arrows: the
+/// next card that way. Home: back to the piece. Enter: walk there, with the game's own click. Escape or Backspace: close.</summary>
+internal static class MapCursor
+{
+    private static int _at = -1; // card number under the cursor, -1 while closed
+    private static int _map = -1;
+    private static bool _untilReleased;
+    public static bool IsOpen => _at >= 0;
+    /// <summary>The key that closed the cursor must not reach the game as well.</summary>
+    public static bool ClaimsKeys { get { if (_untilReleased && !Closing.Any(Held)) _untilReleased = false; return IsOpen || _untilReleased; } }
+    /// <summary>The objective may be asked for with the cursor open: the game shows it and the cursor is gone.</summary>
+    public static ControlStatus.CommonButton Passes => IsOpen ? ControlStatus.CommonButton.X : ControlStatus.CommonButton.None;
+    private static readonly KeyCode[] Closing = { KeyCode.Return, KeyCode.KeypadEnter, KeyCode.Escape, KeyCode.Backspace };
+    // A key let go while another window is in front stays "held" in Unity for good, and so does Input.anyKey.
+    private static bool Held(KeyCode k) => Application.isFocused && Input.GetKey(k);
+
+    private static FieldScene3D? Scene => GameScenes.Active?.TryCast<FieldScene3D>();
+    private static bool CanOpen(FieldScene3D? s) => s != null && s.state.ToString() == "MoveSelectLoop" && s.mapInfo != null && s.playerInfo != null && ModEntry.Router.Current == "field";
+
+    public static void Update(bool ctrl)
+    {
+        if (IsOpen && (!CanOpen(Scene) || Scene!.mapID != _map)) _at = -1; // something happened on the map: the cursor is gone
+        if (ctrl) return;
+        var back = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
+        if (Input.GetKeyDown(KeyCode.Tab)) Do(back ? "previous" : "next");
+        if (!IsOpen) return;
+        static bool Down(KeyCode arrow, KeyCode letter) => Input.GetKeyDown(arrow) || Input.GetKeyDown(letter); // the game walks with WASD
+        if (Down(KeyCode.UpArrow, KeyCode.W)) Do("up"); else if (Down(KeyCode.DownArrow, KeyCode.S)) Do("down");
+        else if (Down(KeyCode.LeftArrow, KeyCode.A)) Do("left"); else if (Down(KeyCode.RightArrow, KeyCode.D)) Do("right");
+        else if (Input.GetKeyDown(KeyCode.Home)) Do("home"); else if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter)) Do("walk");
+        else if (Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.Backspace)) Do("close");
+    }
+
+    internal static void Do(string action)
+    {
+        var s = Scene; var t = ModEntry.Text; if (!CanOpen(s)) return;
+        var me = s!.mapInfo.GetCardInfoByMapCardID(s.playerInfo.CurrentMapCardID); if (me == null) return;
+        var here = IsOpen ? s.mapInfo.GetCardInfoByMapCardID(_at) ?? me : me;
+        switch (action)
+        {
+            case "close": _at = -1; _untilReleased = true; ModEntry.Speech.Say(t.Get("map.closed")); return;
+            case "walk": Walk(s, me, here); return;
+            case "home": Show(s, me, me, null); return;
+            case "next": case "previous":
+                var steps = Steps(s, me); var places = Places(s, me, steps);
+                if (places.Count == 0) { ModEntry.Speech.Say(t.Get("map.no_places")); return; }
+                var i = places.FindIndex(p => p.MapCardID == _at);
+                i = i < 0 ? (action == "next" ? 0 : places.Count - 1) : (i + (action == "next" ? 1 : places.Count - 1)) % places.Count;
+                Show(s, me, places[i], t.Get("position", "n", i + 1, "total", places.Count), steps); return;
+            default:
+                var to = Next(s, here, action);
+                if (to == null) { ModEntry.Speech.Say(t.Get("map.edge")); return; }
+                Show(s, me, to, null); return;
+        }
+    }
+
+    private static void Show(FieldScene3D s, MapCardInfo me, MapCardInfo c, string? place, Dictionary<int, int>? steps = null)
+    {
+        _at = c.MapCardID; _map = s.mapID; var t = ModEntry.Text; var name = FieldReader.Name(c); var same = c.MapCardID == me.MapCardID;
+        if (c.NotPass && !c.IsBack()) name = t.Get("field.blocked", "card", name);
+        var where = same ? t.Get("map.you") : Offset(me, c); steps ??= Steps(s, me);
+        var way = same ? null : steps.TryGetValue(c.MapCardID, out var n) ? t.Get(n == 1 ? "map.step" : "map.steps", "count", n) : t.Get("map.no_way");
+        // a place is chosen to go to: say at once where it is; a card stepped onto only needs its name
+        var r = new FocusReadout(place != null || same ? $"{name}, {where}" : name, place == null && !same ? where : null, way, place);
+        ModEntry.Buffers.SetFocus(r); ModEntry.Speech.Say(r.Summary);
+    }
+
+    private static void Walk(FieldScene3D s, MapCardInfo me, MapCardInfo c)
+    {
+        var t = ModEntry.Text; if (c.MapCardID == me.MapCardID) { ModEntry.Speech.Say(t.Get("map.already")); return; }
+        var target = c;
+        if (!CanWalk(s, c))
+        {   // the game lets the piece go to any face-up card, and to a face-down one only from beside it
+            var steps = Steps(s, me);
+            target = List(s.mapInfo.GetAdjacentCardInfoList(c, false)).Where(x => x.MapCardID != me.MapCardID && CanWalk(s, x) && steps.ContainsKey(x.MapCardID)).OrderBy(x => steps[x.MapCardID]).FirstOrDefault();
+            if (c.NotPass && !c.IsBack() || target == null) { ModEntry.Speech.Say(t.Get("map.cannot", "card", FieldReader.Name(c))); return; }
+        }
+        ModEntry.Speech.Say(t.Get(target.MapCardID == c.MapCardID ? "map.walk" : "map.walk_beside", "card", FieldReader.Name(c)));
+        _at = -1; _untilReleased = true; s.OnClickPlay(true, target.GetGameObject());
+    }
+
+    private static bool CanWalk(FieldScene3D s, MapCardInfo c) => !c.NotPass && List(s.MovePossibleCardInfoList).Any(x => x.MapCardID == c.MapCardID);
+    private static bool Seen(MapCardInfo c) => c != null && c.IsActive() && !c.Invisible;
+
+    /// <summary>Steps from the piece to every card it can get to over cards already face up; the unknown ends a path.</summary>
+    private static Dictionary<int, int> Steps(FieldScene3D s, MapCardInfo me)
+    {
+        var d = new Dictionary<int, int> { [me.MapCardID] = 0 }; var q = new Queue<MapCardInfo>(); q.Enqueue(me);
+        while (q.Count > 0)
+        {
+            var c = q.Dequeue(); if (c.IsBack() && c.MapCardID != me.MapCardID) continue;
+            foreach (var n in List(s.mapInfo.GetAdjacentCardInfoList(c, false)))
+                if (Seen(n) && !d.ContainsKey(n.MapCardID) && (n.IsBack() || !n.NotPass)) { d[n.MapCardID] = d[c.MapCardID] + 1; q.Enqueue(n); }
+        }
+        return d;
+    }
+
+    /// <summary>Exits and cards with a name of their own, as far as they are face up, and the nearest face-down card.</summary>
+    private static List<MapCardInfo> Places(FieldScene3D s, MapCardInfo me, Dictionary<int, int> steps)
+    {
+        var all = List(s.mapInfo.GetCardInfoList()).Where(c => Seen(c) && c.MapCardID != me.MapCardID).ToList();
+        var known = all.Where(c => FieldReader.Glows(c) || (!c.IsBack() && FieldReader.IsPlace(c)));
+        var dark = all.Where(c => c.IsBack() && !FieldReader.Glows(c) && steps.ContainsKey(c.MapCardID)).OrderBy(c => steps[c.MapCardID]).Take(1);
+        return known.Concat(dark).OrderBy(c => steps.TryGetValue(c.MapCardID, out var n) ? n : int.MaxValue).ThenBy(c => c.MapCardID).ToList();
+    }
+
+    private static MapCardInfo? Next(FieldScene3D s, MapCardInfo from, string way)
+    {
+        MapCardInfo? best = null; var least = float.MaxValue;
+        foreach (var c in List(s.mapInfo.GetCardInfoList()))
+        {
+            if (!Seen(c) || c.MapCardID == from.MapCardID) continue;
+            float x = c.MapX - from.MapX, y = c.MapY - from.MapY;
+            var (along, aside) = way switch { "right" => (x, y), "left" => (-x, y), "down" => (y, x), _ => (-y, x) };
+            if (along <= 0.01f || Mathf.Abs(aside) > along) continue;
+            var cost = along + 2 * Mathf.Abs(aside); if (cost < least) { least = cost; best = c; }
+        }
+        return best;
+    }
+
+    private static string Offset(MapCardInfo me, MapCardInfo c)
+    {
+        var t = ModEntry.Text; var parts = new List<string>(); 
+        // positions are in the game's drawing units, the player counts cards
+        int x = Mathf.RoundToInt((c.MapX - me.MapX) / Math.Max(1, me.GetCardWidth())), y = Mathf.RoundToInt((c.MapY - me.MapY) / Math.Max(1, me.GetCardHeight()));
+        if (x != 0) parts.Add(t.Get(x > 0 ? "map.right" : "map.left", "count", Math.Abs(x)));
+        if (y != 0) parts.Add(t.Get(y > 0 ? "map.down" : "map.up", "count", Math.Abs(y)));
+        return string.Join(", ", parts);
+    }
+
+    private static List<MapCardInfo> List(Il2CppSystem.Collections.Generic.List<MapCardInfo>? l)
+    { var r = new List<MapCardInfo>(); for (var i = 0; l != null && i < l.Count; i++) if (l[i] != null) r.Add(l[i]); return r; }
+}

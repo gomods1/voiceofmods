@@ -1,0 +1,46 @@
+# Hook targets
+
+"Seen working" names the games where the effect was observed in the running game (isle 1.0.3, maiden 1.0.3, beasts 1.0.0).
+
+| Target | Use | Seen working |
+|---|---|---|
+| `ControlStatus.ImportKeyboard` postfix | hide keys the mod claims; arrows walk; test input | isle, maiden, beasts |
+| `CAInputActions.SendActionEvent` prefix, `CAInputAction.OnUpdate` prefix | hide claimed keys from the PlayMaker screens, which have key bindings of their own | installed in all three; test key seen in beasts; Ctrl held there not tested |
+| `EventCmdChoices.DoCommand` postfix | which choice is open | isle, maiden, beasts |
+| `TelopViewManager.TextViewDraw` postfix | subtitles of the game master | isle, maiden, beasts |
+| `FieldScene3D.NotMoveProcessing` postfix | "Blocked: ..." | isle, beasts |
+| `MenuCardButton.Highlight`, `TopMenuCard.Highlight` postfix | focus in the main menu and the options sections | isle, maiden, beasts |
+| `BattleUnit.DecCurrentHp` prefix | how a hit landed | beasts |
+| `StatusMenuCard.SetCharacterInformation` postfix | whose level-up card it is | not yet |
+
+Read without a hook: `BattleScene` (`sceneState`, `battleSelectState`, `choiceObjectList[selectIndex]`), story cards (event engine's
+graphic layers), `MainMenu.Instance.inputHandler` (the part of the menu that takes the keys: `OptionItemMenuBase` for the values of a
+setting, `OptionItemBaseHandler` for a question, `SubMenu` for a section), `OptionItemMenuBase.flipCardList` (the value in use; not for the
+languages: after "No" it keeps the refused one, so `GetTextLanguageIndex` / `GetVoiceLanguageIndex` are asked), `ComponentItemMenu.
+CheckComponentOpenSwitch` (unlocked) and `ComponentItemContainer.GetMst(i).DLCSetID` (extra content), `SaveView.buttonList`,
+`YesNoView.buttons`, `MovieManager...criVideo.player.frameInfo` (time / tunit = seconds), `InputTextManager`, `NextQuestCard` (objective), `MapCardInfo.ChangeMaterialName == CardGlowKey` (glowing card).
+
+## Shops, skills, saving (read without a hook)
+- `ShopView`s stay in the scene's `viewList` after closing: take the newest whose menu `status` is not "Exit". State = that `status`, by name.
+- Goods: `buySlide` and `partySlide` (`GetNowSelectCard`, `selectPage`, `OnePageObjMaxCnt`); questions and notices ("too little gold"): `choicesList`.
+- Equipment numbers on any card: `CardApp1` life, `CardApp2` attack, `CardApp3` defence, `CardApp4` speed. Proved by nine articles in Maiden against
+  the change the shop shows for the character. The order on the card is another one: attack, defence, speed, life.
+- What a piece changes for each character: `ShopCharacterCard.memoCtrl` (`equipMemo` with before/after numbers, or `planeMemo` with a word).
+- Who can wear it: `ShopCharacterCard.equipDispState` by name (Not, Can, Equipped); the words come from `planeMemo.equippedTextKey` and
+  `notEquipableTextKey`. The game only darkens the card of somebody who cannot, and shows that person's numbers all the same.
+- After a sale of the last of its kind nothing is lit until an arrow is pressed, and the old message stays in `messageList`.
+- The gold counts down while the card "you have bought" already lies there, so the purse is read again (`FollowPurse`).
+- Skills: `FormationSkillDetailView.skillCards` holds used and spare skills together; `skillButtonList` the tray being chosen from.
+- Saving: `SaveView.isSaving` is true until the slot has its new text, about 2 s. `YesNoView.selected` is the SLOT, not the answer; the answer is
+  `buttons.CurrentIndex`.
+
+## Items, equipment, party, collection (read without a hook)
+- `MainMenu.Instance.inputHandler` is the part that takes the keys: `ItemEventHandler` (use, examine, throw away), `ItemEventConsume` (on whom),
+  `ItemEventConsumeRangeAll` (not in Isle), `ItemEventDiscard`, `CardViewHandler` / `CardViewer` (the card held up), `FormationEquipMenu`,
+  `FormationPartyMenu`, `Collection` (`cardCollectedLabel`, `pageLabel`), `CollectionEventHandler` (`cardStoryStack.IsBaseCardFront`).
+- Monster skills (Maiden, Beasts): `FormationCollectSkillMenu`, and `FormationCollectSkillCheckView` for the question. The question was never met.
+- A character the item is no use to has the card's mask switched on; confirming there does nothing in the game.
+- Life after healing: `MenuCard3DStatus.CharacterInfo.GetStatusInfo().BaseNowHp`, compared while the screen is open.
+- Cards that are only a picture (collection): name through `CardMstList.Get(CardMstId)`, then the portrait's words.
+- Party screen: once somebody is picked up (`selectedMainCharaCardIndex` >= 0) a second cursor moves; it is the lit card of `buttonList` or
+  `changePartyList` that is not the picked one. `Highlight` is called for the picked one after every step, so the hook alone names the wrong person.

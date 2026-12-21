@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><GameFolder>VoiceofCardsTheIsleDragonRoars</GameFolder><DefineConstants>$(DefineConstants);ISLE</DefineConstants></PropertyGroup>
+  <Import Project="..\Game.props" />
+</Project>

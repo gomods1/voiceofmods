@@ -1,0 +1,54 @@
+# Voice of Cards accessibility mods
+
+Screen reader mods for The Isle Dragon Roars (isle), The Forsaken Maiden (maiden) and The Beasts of Burden (beasts).
+Playbook: the game-mod-* skills; genre: game-mod-rpg; tier: [managed] through MelonLoader (the games are Unity 2019.4 IL2CPP).
+Read STATUS.md first.
+
+## Layout
+- `src/Core`: no game, Unity or loader reference. Speech (Prism), review buffers, text cleanup, strings. Tested by `tests/Core.Tests`.
+- `src/Game`: shared game layer, compiled once PER GAME (`src/Games/Game.props`) against that game's own assemblies.
+- `src/Games/<Game>`: `GameProfile.cs` and whatever is true of that game only.
+- `tools/show.py`, `tools/compare_games.py`: read and compare the dumps in `re/` (never shipped or committed).
+- `tools/build.sh [Debug|Release] [game...]` builds in parallel and deploys. Debug carries the test harness (`src/Game/Dev`), Release must not.
+- `tools/playtest`: `cli.py` (start, stop, live session), `walk.py` (opening, arrows, map cursor), `journey.py` (automatic player;
+  `until=Armería` stops where that place is in reach),
+  `probe.py` (same steps in every running game), `options.py` (every option, looks only), `movies.py` (videos, each line against its
+  time), `menu.py` (skills, saving), `items.py` (items, equipment, party, collection), `crawl.py` (opens every menu card, looks only),
+  `shop.py game place [sell] [buy]` (a shop), `smoke.py`. All three games run at the same time.
+- Unit tests: `dotnet run --project tests/Core.Tests` (a plain program: `dotnet test` runs nothing and still exits 0).
+- `tools/steam.txt`: this machine's Steam library, read by the build and every tool. Never write the path anywhere else.
+
+## Machine
+A powerful desktop since 2026-12-20, not the laptop the project began on. No performance restrictions: run the three games at once,
+with no frame cap and no reduced drawing, and build while they run.
+
+## Facts about the games (read from the dumps or seen running)
+- Same codebase: 2808 types in all three, 2423 with identical members. Enum VALUES differ (BattleScene.SceneState.EndBattle is
+  35, 38, 41), so one DLL for all three would misread state. Hence one build per game. Isle lacks a few classes (monster skills): `#if !ISLE`.
+- Scene: `BaseSceneManager.Instance().GetActive()`, identified by class name. `GetName()` is empty; `GameInstance.activeScene` is null.
+- Keyboard enters in `ControlStatus.ImportKeyboard`, which turns keys into pad buttons. Exception: PlayMaker screens (fight result)
+  use `CAInputActions`, with bindings of their own, where any arrow or Enter moves on. Hide claimed keys in both.
+- Keys the games use: Enter, Space, Backspace, Escape (menu), WASD, arrows (camera), Z X Q E C V R F N M L K, comma, F1. Free: Tab, Home, F2.
+- Buttons on the map: A confirm, B back, X next objective, Plus main menu (only once the story has unlocked it).
+- State enums: compare by NAME (`.ToString()`), because their numbers differ per game.
+- Standing on a shop's card, the map cursor does not list that shop: step away first.
+- Map cards are 112 x 160 units; the map's `MapX`/`MapY` are in those units, not in cards.
+- Stairs, pits, levers and the like have no name in the game's data: `terrain.txt` marks them with "!" so that Tab offers them.
+- Some choices ("Squeeze") are confirmed by HOLDING Enter; a short hold only lifts the card.
+- Text: `TextManager.Get`. Languages: Japanese, English, French, German, Italian, Spanish.
+- Title entries by `buttonSelectIndex`: 0 continue, 1 new game, 2 options. The last one of Maiden opens the shop page: never confirm it.
+- Title order: the scene appears before the menu takes input; `TitleView.isInput` says when it does.
+- Started directly, the games relaunch through Steam. `steam_appid.txt` beside the exe stops that. Development only: remove before release.
+
+## Pitfalls
+- A slot, list or card that the game fills in later must not be read before: after saving, the mod said "empty". Find the game's own busy flag.
+- A story card holds the text of both its sides, the locked one too. Read only the side that shows.
+- Labels for numbers beside icons are proved against a value the game computes, not by the order of the fields.
+- Never call `AccessTools.TypeByName` with a name that may miss: it froze the game for seconds. Use `TypeLookup`.
+- A test must wait for the game's own ready flag, not for the scene name.
+- The map cursor takes the game's keys while it is open (only E, the objective, gets through). A test that leaves it open hears silence.
+- Compare every list with the picture: labels on a card ("equipped") and darkened cards ("cannot wear it") are easy to miss in the fields.
+- A key released while another window is in front stays "held" in Unity, and `Input.anyKey` stays true. Never wait for it alone.
+- A test that presses confirm blindly changes the player's settings: lists differ in length per game, and in Beasts they wrap round. Check
+  what was heard before every confirm, and put back what was changed.
+- `NextQuestCard.nextQuest` and similar component fields can be empty while the card shows text: read the card object.

@@ -1,0 +1,36 @@
+# Roadmap
+An item is ticked only after it was checked in the running game, for each game named.
+
+## M0 Foundation
+- [x] Compare the three games; one shared framework, one build per game
+- [x] Loader, speech through NVDA, clean exit (isle, maiden, beasts)
+- [x] Core unit tests
+## M1 Text and menus
+- [x] Title menu (isle, maiden, beasts)
+- [x] Unavailable entries (isle, beasts), review buffers (isle, maiden, beasts)
+- [ ] Repeat (F2) and Ctrl+arrows with the real keys in all three
+- [x] Story cards and choices (isle, maiden, beasts)
+- [x] Options and their questions (isle, maiden, beasts)
+- [x] Main menu, party numbers, skills, save, load (isle, maiden, beasts)
+- [x] Items, equipment, traits, party order (isle, maiden, beasts)
+- [x] Collection: empty cards and front stories (maiden, beasts)
+- [ ] Collection: front stories (isle), unlocked back stories: each game
+- [ ] Name entry: each game
+- [ ] Monster skills changing hands (maiden, beasts), a reserve in the party screen
+## M2 Playing
+- [x] Map: position, neighbours, map cursor with stairs and things, objective (isle, maiden, beasts)
+- [ ] Battle: units, commands, targets, gems, dice, results, escape (the first fights work, also beside an ally; escape and bosses not met)
+- [x] Shop (isle, maiden, beasts)
+- [ ] Card game
+## M3 Scene descriptions (asked for by the user on 2026-12-20: all of them, all three games)
+Coverage is counted against the game's own lists, not by memory; every line is written from the picture or video itself.
+- [ ] Inventory in NARRATION.md: every video, every story picture, every event animation, per game
+- [x] Videos (Movie/*.usm), every line within 0.1 s of its time: isle, maiden, beasts
+- [ ] Pictures on story cards: characters, places, objects, monsters: isle, maiden, beasts
+- [ ] Event animations: cards turning, moving, burning, shaking, map changes: isle, maiden, beasts
+- [x] Terrain and people without a name on the map: a label for every picture (isle, maiden, beasts)
+- [ ] Timed so they never cover the game master's voice, and checked in the running game
+## M4 Whole game
+- [ ] Help, settings inside the game, six languages, gamepad
+- [ ] Full playthrough of each game using only the mod's speech
+- [ ] Release build without test tools, README, licences

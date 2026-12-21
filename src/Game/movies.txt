@@ -1,0 +1,215 @@
+# written by tools/make_movies.py from NARRATION.md; edit there
+ca-01_mov_scenario_01|2.5|Cards lie in rows on a dark wooden table: a brick path, with townspeople among the bricks.|En una época remota, cuando la gente vivía en paz y armonía...
+ca-01_mov_scenario_01|10|A card shows the black silhouette of a dragon with raised wings.|Apareció de repente un dragón que sumió en el terror a los habitantes del mundo entero.
+ca-01_mov_scenario_01|15|Two cards of armored knights leaning on their swords face the dragon. The top of the dragon's card flares with light.|El reino puso todo su empeño en luchar contra el dragón y consiguió contener su ataque.
+ca-01_mov_scenario_01|20|The dragon's card pulls away from the knights.|Gravemente herido, el dragón huyó volando a alguna parte y, luego, desapareció.
+ca-01_mov_scenario_01|27.5|One text card lies alone on the table. Its surface wrinkles and cracks.|Pasaron muchos años desde entonces.
+ca-01_mov_scenario_01|32.5|A town laid out in cards: brick paths beside the sea, a young villager, shops.|Y el pueblo recuperó la paz y una vida alegre.
+ca-01_mov_scenario_01|37.5|A white castle with orange roofs. Knights' cards land beside it.|Pero, cierto día, noticias del dragón llegaron a palacio...
+ca-01_mov_scenario_01|42.5|A tiled hall with red carpet. Three cards framed in gold light up: a dark-skinned warrior with white hair, a woman in white with long violet hair, a bearded man in a white cloak.|Por ello, la reina convocó a valientes aventureros a fin de exterminarlo.
+ca-01_mov_scenario_01|52.5|A black card with gold ornaments.|Capítulo 1. La búsqueda
+ca-01_mov_scenario_02|2.5|An old man with a long beard and a tall hat sits on a high-backed throne.|Este extraño trío ha salido en una cruzada para exterminar al dragón...
+ca-01_mov_scenario_02|10|A young man with tousled hair, dressed in blue, holds a sword.|Un joven temerario con pretensiones de aventurero que solo busca la recompensa.
+ca-01_mov_scenario_02|15|Beside him, a round grey monster with a cap and a scaly tail.|Un monstruo tranquilón que acompaña a este joven en su viaje.
+ca-01_mov_scenario_02|20|A woman with long black hair, dressed in black, with a spot of turquoise at her raised hand.|Una bruja orgullosa de orígenes desconocidos, pero que alberga un profundo odio hacia el dragón.
+ca-01_mov_scenario_02|25|Meadow cards on one side, cave cards on the other.|Si bien motivados por razones diversas, viajan por el mundo juntos en busca de ese dragón.
+ca-01_mov_scenario_02|32.5|In a cave, a slash of light cuts across two monster cards lying above a red treasure chest.|
+ca-01_mov_scenario_02|35|The warrior, the woman with violet hair and the man in the white cloak appear together.|Aun con el constante incordio de esa tropa de impresentables de la Orden Blanca...
+ca-01_mov_scenario_02|40|Forest cards pile up until they cover the table.|Se dirigen al enorme mar de árboles llamado Bosque Extraviado, a fin de recabar alguna información del dragón.
+ca-01_mov_scenario_02|45|A face-down card turns over on the trees: a girl with pale hair.|En las profundidades de ese bosque, el héroe creído y sus colegas topan con una chica muy extravagante...
+ca-01_mov_scenario_02|52.5|A black card with gold ornaments.|Capítulo 2. Bosque extraviado
+ca-01_mov_scenario_03|5|Tall grass on every side.|El héroe creído y sus compañeros resuelven el misterio de Bosque extraviado y llegan a sus entrañas.
+ca-01_mov_scenario_03|10|The girl with pale hair appears in front of a standing stone.|Allí conocen a una jovencita que dice ser una lugareña de Bosque extraviado.
+ca-01_mov_scenario_03|15|Forest gives way to a brick path and a house.|Ella les guía a su hogar en lo más profundo del bosque.
+ca-01_mov_scenario_03|20|A cottage under a blue sky. Flames swallow its card.|Pero una adversidad inesperada convierte la casa de la chica en pasto de las llamas...
+ca-01_mov_scenario_03|25|The girl's card, alone on the table.|De modo que ahora debe hacerse cargo de una cuantiosa deuda.
+ca-01_mov_scenario_03|30|The young man, the monster and the witch gather around her.|Así, ella también emprende un viaje a la caza de ese dragón de la mano del héroe creído y sus colegas.
+ca-01_mov_scenario_03|35|Sandy ground and meadows slide past.|Tras acoger a la nueva compañera, la pandilla deja atrás el bosque y llega a...
+ca-01_mov_scenario_03|42.5|A smiling green slime. More cards land around it: villagers and small monsters side by side.|una extraña aldea donde monstruos y humanos conviven en armonía.
+ca-01_mov_scenario_03|52.5|A black card with gold ornaments.|Capítulo 3. Aldea de la simbiosis
+ca-01_mov_scenario_04|5|A village street of brick cards, with a woman and the green slime.|Los héroes se ven envueltos en cierto caso sucedido en la aldea donde viven monstruos y humanos.
+ca-01_mov_scenario_04|10|The witch, and opposite her a black silhouette. It lights up: a person in black with short dark hair and one eye covered.|La orgullosa bruja de negro encuentra a un tipo tuerto a quien conoció en el pasado.
+ca-01_mov_scenario_04|15|A blade of light flashes between that card and the three of the White Order.|Mientras el trío de la Orden Blanca y ese tipo tuerto cruzan sus espadas...
+ca-01_mov_scenario_04|22.5|The four companions surround the card of the green slime.|El héroe creído y sus colegas aprovechan para recuperar a un monstruo que había desaparecido.
+ca-01_mov_scenario_04|27.5|A platter of roast meat, and a broad man with curly grey hair and a fur collar, smiling.|Y descubren la verdad oculta tras la armoniosa Aldea simbiosis.
+ca-01_mov_scenario_04|32.5|The round monster's card. Dark violet blotches spread until they cover it.|El monstruo tranquilón cae herido por la daga del alcalde al intentar cubrir al héroe creído.
+ca-01_mov_scenario_04|37.5|The young man, the girl and the witch remain.|Este, con el propósito de salvar a su amigo del alma, pone rumbo a la siguiente urbe.
+ca-01_mov_scenario_04|45|Two black silhouettes of large men. They light up: one with a fox around his shoulders, one with long dark hair and a great sword.|Allí encuentran un puñado de hombres musculosos que se ganan la vida como nutricionistas.
+ca-01_mov_scenario_04|52.5|A black card with gold ornaments.|Capítulo 4. Urbe costera
+ca-01_mov_scenario_05|5|The same two silhouettes, one on each side.|En Urbe costera viven padre e hijo, ambos robustos nutricionistas.
+ca-01_mov_scenario_05|10|The first lights up: a muscular man with a beard, a fox around his shoulders and a red flask in his hand.|El padre no deja de insistirle al hijo que el conocimiento es poder.
+ca-01_mov_scenario_05|15|The second lights up: a muscular young man with long dark hair and a great sword.|Pero el hijo se resiste e insiste en que el verdadero poder es la fuerza bruta.
+ca-01_mov_scenario_05|20|A band of white light sweeps the violet blotches off the round monster's card.|Gracias a la ayuda de padre e hijo, el postrado compañero de viaje recupera el aliento.
+ca-01_mov_scenario_05|25|The father's card again.|El padre ofrece una información de crucial importancia a la pandilla.
+ca-01_mov_scenario_05|30|The view travels over beach, sea, a town and meadows to a white tower.|Para hallar la identidad del monstruo cuyos rugidos hacen temblar la tierra...
+ca-01_mov_scenario_05|42.5|Five companions gather, the young swordsman among them.|los héroes se aventuran a subir la alta torre que, según los rumores, hay en la costa.
+ca-01_mov_scenario_05|47.5|The black silhouette of the dragon.|Pero qué encontraran en...
+ca-01_mov_scenario_05|52.5|A black card with gold ornaments.|Capítulo 5. La torre del dragón
+ca-01_mov_scenario_06|5|A ring of white light bursts around the companions and a black dragon, now seen in full.|En lo alto de la torre, el héroe creído y sus amigos por fin se enfrentan al dragón.
+ca-01_mov_scenario_06|10|The person in black stands beside the dragon. Both cards leave the table.|Pero el hombre tuerto se inmiscuye en el combate y huye junto al dragón.
+ca-01_mov_scenario_06|20|The witch's card, changed: a broad, powerfully muscled figure in the same black clothes.|Se queda sola la bruja de negro con unos músculos espectaculares.
+ca-01_mov_scenario_06|22.5|A wooden sailing boat surrounded by sea cards.|Los héroes surcan el océano a bordo de un barco en busca del dragón.
+ca-01_mov_scenario_06|30|The sea cards lie crooked around the boat.|Un rugido reverbera en el cielo al alba y la brisa marina sacude el casco.
+ca-01_mov_scenario_06|35|The companions crowd together beside the text.|El héroe creído y sus compañeros salen a la cubierta y clavan su mirada en el barlovento.
+ca-01_mov_scenario_06|42.5|An island of meadow, forest and wood cards in a violet haze.|A lo lejos, divisan la silueta de una isla siniestra de la que emana una sensación maléfica.
+ca-01_mov_scenario_06|50|A village of brick paths. Its people are only black silhouettes.|En ella encuentran un poblado que exhala un aire extraño.
+ca-01_mov_scenario_06|57.5|A black card with gold ornaments.|Capítulo 6. La isla infausta
+ca-01_mov_scenario_07|5|Villagers with strained smiles, and a knight with short pale hair in white armor.|En esa aldea, donde todos son adictos a las medicinas, un caballero blanco se lamenta del estado de la isla.
+ca-01_mov_scenario_07|10|A text card, alone.|La tropa del héroe creído vuelve a verse las caras con el dragón en la cima de un humeante volcán.
+ca-01_mov_scenario_07|15|An arc of light sweeps from the dragon toward the companions.|Allí el dragón y el hombre tuerto revelan la verdad sobre el mundo, maquillado de una falsa paz.
+ca-01_mov_scenario_07|25|The dragon lies on a heap of item cards: flasks, feathers, jewels.|Las medicinas a las que todo el mundo está enganchado provienen sin excepción del dragón.
+ca-01_mov_scenario_07|30|The colors drain from the items. The dragon's card disappears.|Cuando la vida del dragón se agota, la tierra tiembla y el volcán escupe fuego despiadadamente.
+ca-01_mov_scenario_07|35|Everything turns red. Rock and lava cards fill the table and the companions rush across them.|El equipo del héroe creído logra escapar del volcán, del que manan ríos de lava.
+ca-01_mov_scenario_07|45|The red fades over the three of the White Order.|¿Cuál es el objetivo de la Orden Blanca? ¿Y qué secreto esconde esta isla?
+ca-01_mov_scenario_07|50|The knight in white beside an open case lined in red, with a small ornate flask inside.|¿Quién es ese caballero blanco que ha desaparecido? ¿Qué poder ocultan las lágrimas del dragón?
+ca-01_mov_scenario_07|57.5|A black card with gold ornaments.|Capítulo 7. Lágrima de dragón
+ca-02_mov_scenario_01|5|Cards of turquoise sea, with dark rocks among them.|Un archipiélago rodeado de un bello mar donde habitan los espíritus.
+ca-02_mov_scenario_01|12.5|Meadows and forest around a round temple with columns. At its sides, the black silhouettes of a woman with pinned-up hair and a man.|Unas sacerdotisas que, protegidas por sus sirvientes, realizan un ritual.
+ca-02_mov_scenario_01|17.5|Between them appears a third silhouette: a small figure with horns and a crown.|Durante muchísimo tiempo, las islas han estado a salvo gracias al poder de los espíritus.
+ca-02_mov_scenario_01|22.5|The small silhouette is gone, then the woman's; the man's crumbles away. A village remains among the meadows.|Pero cierta isla del archipiélago, en ausencia de una sacerdotisa, espera su destrucción.
+ca-02_mov_scenario_01|30|The color drains from the land until everything is grey.|
+ca-02_mov_scenario_01|32.5|A young man with short black hair and a dark jacket, a sword on his back.|Un joven navegante que zarpa en busca de una sacerdotisa para salvar su isla.
+ca-02_mov_scenario_01|35|Beside him, a girl with turquoise hair and a white coat with puffed sleeves.|Una chica rodeada de misterios que perdió su voz y su poder a pesar de su dignidad sacerdotal.
+ca-02_mov_scenario_01|40|A grey plush creature with red horns, a red mouth and a crown. Cards with weapons slide in around it.|Un supuesto espíritu de peluche que les encarga salir de viaje en busca de unas reliquias sacerdotales.
+ca-02_mov_scenario_01|45|Meadow gives way to a pale beach and a wooden jetty, then to the sea. A ship rides on the back of a blue sea creature.|Así comienza un viaje alrededor de las islas legendarias.
+ca-02_mov_scenario_01|52.5|A black card with gold ornaments.|Historia del viaje
+ca-02_mov_scenario_01|55|The card again, with another word.|Fin
+ca-02_mov_scenario_02|5|A girl with long black hair, in a short blue dress with loose white sleeves, lifts a great sword.|Una bella y juguetona sacerdotisa azul.
+ca-02_mov_scenario_02|10|Beside her, a young man with grey hair, a black vest and white sleeves, a sword at his side.|Su firme y serio sirviente azul.
+ca-02_mov_scenario_02|17.5|The two cards lie close together.|La pareja de enamorados atraviesa su momento más importante.
+ca-02_mov_scenario_02|22.5|The view travels along a cave.|Los días cruciales de su aventura
+ca-02_mov_scenario_02|27.5|The cave opens onto a pale beach and a dark sea with clusters of crystal.|cambiarán la determinación de la sacerdotisa, que desafiará su cruel destino.
+ca-02_mov_scenario_02|35|In front of the two, a glowing card: a pair of earrings with turquoise drops.|
+ca-02_mov_scenario_02|40|Dark sea. Then a stone altar, surrounded by blue paving and water.|La sonrisa de la sacerdotisa que desaparece entre la espuma en un altar en alta mar.
+ca-02_mov_scenario_02|47.5|White light tears across her card. It dissolves into bubbles, and her place is empty.|
+ca-02_mov_scenario_02|52.5|The young man alone. Black feathers fall from his card.|El odio oculto que revela el sirviente por su señora.
+ca-02_mov_scenario_02|57.5|The young sailor with black hair, over the sea.|Un grito desesperado nacido de lo hondo del alma de ambos y que aún resuena cargado de emoción hasta hoy.
+ca-02_mov_scenario_02|62.5|A black card with gold ornaments.|La leyenda de la sacerdotisa azul
+ca-02_mov_scenario_02|67.5|The card again, with another word.|Fin
+ca-02_mov_scenario_03|2.5|A ring of fire and a slash of light burst over the table.|
+ca-02_mov_scenario_03|5|A young man with short fair hair, in black and red, faces the card of a skeleton with a sword.|Un joven de rojo que busca el poder ardorosamente.
+ca-02_mov_scenario_03|10|A knight in full red armor, with sword and shield, strikes the skeleton's card away.|Un veterano y robusto caballero rojo.
+ca-02_mov_scenario_03|17.5|The young man and the knight, side by side.|El joven pule su técnica bajo las instrucciones del caballero.
+ca-02_mov_scenario_03|22.5|A town of brick paths, with a red shop and a blue smithy.|En un país dominado por la fuerza, donde se reúnen los más diversos luchadores,
+ca-02_mov_scenario_03|27.5|Among the bricks, the young man beside a man in a long black and red cloak.|el joven está a merced de un destino que le impide convertirse en la sacerdotisa roja.
+ca-02_mov_scenario_03|35|Above the town stands a round red arena.|Un torneo donde los participantes deben mostrar su poder.
+ca-02_mov_scenario_03|40|On sandy ground, the young man and the red knight close in on a dark monster from both sides; it vanishes. The sailor and the girl with turquoise hair watch.|
+ca-02_mov_scenario_03|45|The young man is left alone. His card is replaced by another: a figure in a black veil and a red and black dress.|Gracias a su habilidad en el combate, el joven es reconocido como la sacerdotisa roja.
+ca-02_mov_scenario_03|55|The girl with turquoise hair, alone on the table.|En su pecho tiene grabada la determinación de ser sacerdotisa.
+ca-02_mov_scenario_03|62.5|A black card with gold ornaments.|La leyenda de la sacerdotisa roja
+ca-02_mov_scenario_03|65|The card again, with another word.|Fin
+ca-02_mov_scenario_04|2.5|A black silhouette in a long cape lights up: a girl with long white hair and a black bow, dressed in white.|Una noble y altiva sacerdotisa blanca.
+ca-02_mov_scenario_04|10|Beside her, a dark-skinned figure with short black hair, in the same white uniform.|Una noble, pero chapucera, sirvienta blanca.
+ca-02_mov_scenario_04|15|White paving, trees and a water channel. The two stand on either side of it.|Entre continuas peleas, sirven con orgullo a su ciudad.
+ca-02_mov_scenario_04|22.5|Dark forest and meadows.|Cumplen a rajatabla el mandato recibido de su pueblo.
+ca-02_mov_scenario_04|30|Next to the white-haired girl, a black silhouette in a wide robe.|Sin embargo, bajo la blancura de esa ciudad se esconde una oscura trama.
+ca-02_mov_scenario_04|35|The silhouette lights up: a woman in white robes, with the same pale hair.|
+ca-02_mov_scenario_04|40|A dark hall lined with ornate pillars that bear a skull.|Con todo, su amistad logró sobreponerse a esa verdad maldita.
+ca-02_mov_scenario_04|45|The two in white, facing the girl with turquoise hair and the sailor.|
+ca-02_mov_scenario_04|47.5|The two white cards lie fallen across each other. Their clothes have turned red and the edges of the cards are burning. Cards of people in white surround them.|Pero sus atuendos blancos se tiñen del rojo de sus sangres.
+ca-02_mov_scenario_04|55|The sailor and the girl with turquoise hair.|¿Muestra este sacrificio el cruel destino que carga una sacerdotisa?
+ca-02_mov_scenario_04|62.5|A black card with gold ornaments.|La leyenda de la sacerdotisa blanca
+ca-02_mov_scenario_04|65|The card again, with another word.|Fin
+ca-02_mov_scenario_05|2.5|A silhouette with a raised hand lights up: a person with dark, swept-back hair, in a long black coat.|Un sirviente negro que, por más brusco que parezca, siempre piensa en la sacerdotisa.
+ca-02_mov_scenario_05|7.5|Beside them, a girl with grey hair, also in a black coat.|Una sacerdotisa negra desafortunada, pero llena de amor.
+ca-02_mov_scenario_05|12.5|Tall dry grass, and in the middle a blue and violet flower. The girl's card lies next to it.|La pareja oculta un secreto con el poder de una flor misteriosa.
+ca-02_mov_scenario_05|22.5|The grass cards scatter; the girl is left alone.|A su vez, acarrean angustiados la misión de proteger tanto la isla como la vida que crece en el interior de ella.
+ca-02_mov_scenario_05|27.5|In the grass, three monsters in a row face the servant, the sailor and the girl with turquoise hair.|
+ca-02_mov_scenario_05|30|The three monsters are gone. A slash of light cuts down a huge dark serpent.|La sacerdotisa, a punto de dar a luz, se juega la vida para proteger a su pueblo expectante.
+ca-02_mov_scenario_05|37.5|Villagers in black around the couple. A golden card falls among them: a baby wrapped in white cloth.|
+ca-02_mov_scenario_05|40|The girl's card turns into a black card with a coffin.|Pero justo al poner nombre a su bebé recién nacida, la sacerdotisa da su último aliento...
+ca-02_mov_scenario_05|45|The land falls away card by card and the sea takes its place. The ship on the back of the sea creature sails on.|Y reza por la felicidad del sirviente y todos los demás tras el hundimiento de la isla.
+ca-02_mov_scenario_05|55|The sailor and the girl with turquoise hair.|El amor y el deber. El corazón se ve sacudido por ese absurdo equilibrio.
+ca-02_mov_scenario_05|62.5|A black card with gold ornaments.|La leyenda de la sacerdotisa negra
+ca-02_mov_scenario_05|65|The card again, with another word.|Fin
+ca-02_mov_scenario_06|5|At sea, a monster with long tentacles rises before the sailor and the girl with turquoise hair.|Un monstruo aciago que ataca la aldea natal.
+ca-02_mov_scenario_06|12.5|A sailing ship arrives, and with it several villagers and a man in dark clothes carrying a large sack.|Unos refuerzos inesperados llevan a los dos guardianes hacia la victoria.
+ca-02_mov_scenario_06|20|A text card, alone. The table turns grey around it.|Se desvela por fin la verdad que los aldeanos escondieron todo este tiempo.
+ca-02_mov_scenario_06|27.5|The girl, in color, between four villagers without color who look at her.|Las afrentas de los aldeanos que tiranizaron a la joven.
+ca-02_mov_scenario_06|32.5|Beside her, also without color, the man with the sack.|Las miradas de desprecio de su padre.
+ca-02_mov_scenario_06|42.5|The same girl as a small child, in a white hood. Color returns to the table.|Todas estas actitudes iban dirigidas a proteger a la joven sacerdotisa...
+ca-02_mov_scenario_06|50|Among flowers, under falling petals, father and daughter together, both in color.|No fueron más que mentiras piadosas de unos torpes aldeanos.
+ca-02_mov_scenario_06|55|They stay side by side.|La joven llora en el pecho de su padre. Una voz cristalina que resuena por toda la aldea despeja el final...
+ca-02_mov_scenario_06|62.5|A black card with gold ornaments.|La historia de la Aldea del fin
+ca-02_mov_scenario_06|65|The card again, with another word.|Fin
+ca-02_mov_scenario_07|2.5|A world without color: black ground, a grey temple.|Un extenso mundo del alma teñido de negro.
+ca-02_mov_scenario_07|10|The ground breaks up into blocks. White handwriting flickers on it in many languages: Fear, Asco, Ho paura.|Un mundo que soporta graves heridas debido a las muchas preocupaciones que alberga el corazón de una joven.
+ca-02_mov_scenario_07|15|The girl as a child, in color, between her father and a woman in a cape, both grey.|La angustia de no poder cumplir su misión de sacerdotisa para la que nació.
+ca-02_mov_scenario_07|20|The girl with turquoise hair, alone.|La pérdida sufrida por la opresión de sus queridos.
+ca-02_mov_scenario_07|25|The sailor beside her, and their ship behind them in grey.|El deseo nacido en su corazón herido al culminar su viaje con un joven.
+ca-02_mov_scenario_07|32.5|Around the two the handwriting returns: Be with me.|Cuanto cumplió fue un amor continuamente reprimido.
+ca-02_mov_scenario_07|37.5|Light floods the dark tiles. A glowing blue butterfly flies past the two, and towns and forests turn bright.|El mundo del corazón, despejadas sus oscuras nubes, recupera su bella apariencia.
+ca-02_mov_scenario_07|47.5|The plush creature with red horns, its eyes now lit red, held by a figure with long white hair.|Pero su mundo del alma vuelve a caer de nuevo en la oscuridad debido a los propósitos de su espíritu amigo.
+ca-02_mov_scenario_07|57.5|The black silhouette of a tower of crooked buildings piled on each other, with windmills.|
+ca-03_mov_scenario_01|2.5|White light fades into a desert: dunes, a cactus, quicksand with bones in it.|Presented by SQUARE ENIX. Developed by Alim
+ca-03_mov_scenario_01|10|A stairway leads down into the dark. In a cave village stands a girl with wild pale hair and a great sword, villagers around her.|La guardiana habitaba en una aldea en los confines de las tierras.
+ca-03_mov_scenario_01|20|Cards of villagers and monsters fall on top of each other, a green slime among them. A slash of light crosses them.|Los monstruos acabaron con la tranquilidad de sus días.
+ca-03_mov_scenario_01|25|A young man with short white hair, dressed in black.|En medio del caos, aparece un misterioso joven.
+ca-03_mov_scenario_01|30|The girl, surrounded by her villagers. One after another their cards turn into black cards with a coffin.|La chica se hallaba sumida en la desesperación tras quedarse sin aquello que debía proteger.
+ca-03_mov_scenario_01|35|The young man's card comes to her side. Together they leave the cave.|El chico toma su mano y la conduce hacia la superficie.
+ca-03_mov_scenario_01|47.5|Desert again, card after card of dunes.|¿Qué encontrará al avanzar, la luz de la esperanza o la oscuridad de la desesperación?
+ca-03_mov_scenario_01|52.5|The girl and the young man, side by side.|Aquí comienza su aventura tras escapar de las tinieblas.
+ca-03_mov_scenario_01|60|A black card with gold ornaments.|Próximo episodio: "El mundo exterior"
+ca-03_mov_scenario_02|2.5|Rows of face-down cards. They turn over: a desert, and in it the mouth of a cave.|
+ca-03_mov_scenario_02|10|The girl comes out, the young man behind her.|La primera vez que vio la luz de la superficie
+ca-03_mov_scenario_02|15|The dunes turn into reddish scrubland.|llegó hasta una ciudad corroída por la venganza.
+ca-03_mov_scenario_02|22.5|A town of brick paths, with chimneys.|El acero y los ancianos dominaban la ciudad.
+ca-03_mov_scenario_02|27.5|A hall with red carpet, figures in black robes along its sides. The girl's card spins.|Los ancianos le proporcionaron un arma a la chica.
+ca-03_mov_scenario_02|30|By candlelight, the card of a wolflike beast. Other cards gather around it: the same beasts, now as pictures on battle cards.|Podía usar su poder a discreción contra esos despreciables monstruos.
+ca-03_mov_scenario_02|37.5|In a cave the girl, now in a white coat, cuts the card of a dark figure in two.|
+ca-03_mov_scenario_02|42.5|The red hall. An arc of light sweeps from the young man to a robed elder, whose card burns away.|y el chico cumplió su venganza contra los ancianos.
+ca-03_mov_scenario_02|47.5|At the edge of the town waits a small ship with a black sail. The two come to it.|Y así, los dos jóvenes sin rumbo...
+ca-03_mov_scenario_02|52.5|Desert and rocks rush past.|prometieron encontrar un cielo en donde brillaran las estrellas.
+ca-03_mov_scenario_02|60|A black card with gold ornaments.|Próximo episodio: "Comienza el viaje"
+ca-03_mov_scenario_03|2.5|Dunes. The young man, the girl in the white coat and their ship with the black sail.|Un chico y una chica desamparados en el desierto.
+ca-03_mov_scenario_03|12.5|A young man in a grey hooded cloak and a scholar's cap with leaves on it joins them. His card topples over.|Este joven resulta ser todo un estudioso de los monstruos.
+ca-03_mov_scenario_03|17.5|A camp on red scrubland, with tents. A man in a top hat carries a sack; beside him a girl with two horns, dressed in black.|En el desierto se encuentran a una compañía circense.
+ca-03_mov_scenario_03|25|The horned girl and the girl in the white coat, next to each other.|Al intentar ayudar a esta compañía,
+ca-03_mov_scenario_03|32.5|Between dark brick walls a giant serpent faces the young man and the girl. Two slashes of light cross over it.|nace una curiosa deuda de solidaridad entre ambos.
+ca-03_mov_scenario_03|40|The man in the top hat and the horned girl. Her card leaves his side.|La domadora pide unirse a ellos en su viaje,
+ca-03_mov_scenario_03|47.5|The scholar beside a black silhouette in a long robe. The silhouette goes up in flames.|y el joven le responde que buscará su pasado.
+ca-03_mov_scenario_03|55|Over the dunes the four gather, one after another.|Así, todos ellos terminan viajando juntos.
+ca-03_mov_scenario_03|65|A black card with gold ornaments.|Próximo episodio: "La ciudad en llamas"
+ca-03_mov_scenario_04|2.5|The four travelers where the dunes end and the ground glows red.|Al grupo de viajeros les esperaba...
+ca-03_mov_scenario_04|10|A town of brick paths behind wooden fences, fire on one side.|una ciudad construida en torno a un lago en llamas.
+ca-03_mov_scenario_04|15|A tall man with white hair in a dark buttoned coat, and a woman with a small child.|El niño hambriento y el noble enfermado a causa del veneno.
+ca-03_mov_scenario_04|20|The four among boulders.|Había que liberarlos de su opresor,
+ca-03_mov_scenario_04|27.5|A beast with blood-red scales. A white magic circle closes around its card and leaves a crowned crest on it.|una bestia que controlaba el fuego.
+ca-03_mov_scenario_04|32.5|Violet haze covers the town. The cards of the villagers tilt and fall.|Sin embargo, resulta imposible eliminar el veneno de la aldea.
+ca-03_mov_scenario_04|37.5|An old villager's card, and then nothing but the burning lake.|La verdadera causa yacía en el agua en llamas que se utilizaba en la ciudad.
+ca-03_mov_scenario_04|47.5|Brick paths, with patches of the red water between them.|Aún hoy en día se seguía utilizando...
+ca-03_mov_scenario_04|52.5|The man in the dark coat and the woman with the child. Violet blotches spread over their cards.|a sabiendas de que era venenosa.
+ca-03_mov_scenario_04|57.5|Forest under snow.|En su sombrío estado de ánimo, soñaban con Nuevatierra.
+ca-03_mov_scenario_04|65|A black card with gold ornaments.|Próximo episodio: "Doctrina de la luz"
+ca-03_mov_scenario_05|2.5|The four, the horned girl in front. Violet blotches eat through her card.|La domadora cayó enferma a causa del veneno.
+ca-03_mov_scenario_05|10|A village of brick and sand, with pale statues and someone in white under a hood with long ears.|Huyeron a Aldea de luz.
+ca-03_mov_scenario_05|15|More villagers in pious robes.|Sus habitantes detestaban a los monstruos con toda su alma.
+ca-03_mov_scenario_05|22.5|The horned girl alone in the middle, the villagers all around her.|Sus particulares creencias hacían que la chica mestiza de humana y bestia fuera discriminada.
+ca-03_mov_scenario_05|30|A marble hall with one face-down card.|Quien resultó salvar a la chica y sus camaradas fue...
+ca-03_mov_scenario_05|35|It turns over: a young woman in white robes, her hands at her chest.|la joven fundadora de una secta religiosa.
+ca-03_mov_scenario_05|40|In a white hall with statues the four face a ragged black figure. It is gone, and a card shows a stone slab with writing.|Guiados por las palabras de la gurú, consiguieron la litografía.
+ca-03_mov_scenario_05|47.5|The four between carved stone walls.|Al regresar los viajeros a la aldea, allí les esperaban...
+ca-03_mov_scenario_05|55|A card with a dark figure whirls through the village. The streets lie empty.|
+ca-03_mov_scenario_05|60|A white church, alone among dark walls.|
+ca-03_mov_scenario_05|62.5|A black card with gold ornaments.|Próximo episodio: "El lejano barranco"
+ca-03_mov_scenario_06|2.5|Snow on every side. The girl in the white coat, and then the other three.|
+ca-03_mov_scenario_06|7.5|A lone house below dark mountains. An old woman in a dark fur hood.|La anciana se sentía muy sola.
+ca-03_mov_scenario_06|15|A snow-covered path that leads away between walls.|Ansiaba el regreso de su hijo.
+ca-03_mov_scenario_06|20|The four in the snow, mountains ahead of them.|
+ca-03_mov_scenario_06|25|Cliffs of ice.|Su hijo se enfrentó al barranco con ese mismo objetivo.
+ca-03_mov_scenario_06|32.5|A wall of ice and a face-down card. It turns over: a creature made of ice shards.|No obstante, el muro era alto y frío.
+ca-03_mov_scenario_06|37.5|Rows of graves in the snow, each a mound with a wooden marker.|Los humanos no eran capaces de superarlo.
+ca-03_mov_scenario_06|45|The old woman's card. Blue flames climb up and consume it.|Así, este muro volvió a robarle la vida a la anciana.
+ca-03_mov_scenario_06|52.5|Frozen cliffs. The young man, the scholar and the girl in the white coat.|El pasado de sus esperanzas, el futuro de su desesperación.
+ca-03_mov_scenario_06|57.5|Their ship rises past the ice, hanging from a striped balloon.|
+ca-03_mov_scenario_06|60|A black card with gold ornaments.|Próximo episodio: "Nuevatierra"
+ca-03_mov_scenario_07|2.5|The places of the journey rush past: the cave, the burning lake, the ice.|
+ca-03_mov_scenario_07|10|The four arrive at a forest under snow.|Finalmente, los viajeros llegaron a Nuevatierra.
+ca-03_mov_scenario_07|15|Mountains and white plains.|Allí les esperaban unas extensas tierras...
+ca-03_mov_scenario_07|22.5|A village. A fat monster sits behind a counter; in front, people in servants' clothes.|y una aldea en donde los monstruos tenían a humanos como ganado.
+ca-03_mov_scenario_07|27.5|A green slime keeps a shop. A handwritten note lies before it.|Perplejos a causa de tan singular situación,
+ca-03_mov_scenario_07|35|The girl in the white coat among the monsters. A blade sweeps past, and the captives come to her side.|se lanzaron a ayudar a los cautivos.
+ca-03_mov_scenario_07|42.5|A huge scaled monster faces the four. A slash of light cuts it down.|
+ca-03_mov_scenario_07|47.5|In its place lie black cards with glowing words: Tú y yo somos iguales.|Sin embargo, las últimas palabras del monstruo...
+ca-03_mov_scenario_07|52.5|The glowing words pile up around the girl until all color is gone from her card.|crearon un efecto devastador en el corazón de la chica.
+ca-03_mov_scenario_07|57.5|A black card with gold ornaments.|Próximo episodio: "Hacia el final del viaje, y..."

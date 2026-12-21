@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><GameFolder>VoiceofCardsTheForsakenMaiden</GameFolder></PropertyGroup>
+  <Import Project="..\Game.props" />
+</Project>

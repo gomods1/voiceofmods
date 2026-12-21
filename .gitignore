@@ -1,0 +1,10 @@
+bin/
+obj/
+re/
+downloads/
+backup/
+shots/
+dist/
+__pycache__/
+*.pyc
+src/Games/*/build.log

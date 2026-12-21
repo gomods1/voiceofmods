@@ -1,0 +1,63 @@
+# Status
+
+Read this first. Last updated 2026-12-20 (end of the third session on the desktop).
+
+## Current state
+
+Debug build of this date is in the three game folders. "Seen" means heard in the running game, not only compiled.
+
+| Part | isle | maiden | beasts |
+|---|---|---|---|
+| Start, title menu, clean exit (`smoke.py`) | seen | seen | seen |
+| Story text, choices, the 7 videos described in time (`movies.py`) | seen | seen | seen |
+| Every option, its values and questions (`options.py`) | seen, except the second delete question | seen | seen |
+| Map: walking with arrows, map cursor, stairs and other things as places, objective (`journey.py`) | seen | seen | seen |
+| Battle: units, commands, targets, results, level-up | seen | seen | seen, also a fight beside an ally (the gate) |
+| Main menu, skills, saving (`menu.py`, `crawl.py`) | seen | seen | seen (heard by `journey.py` and `crawl.py`) |
+| Items, equipment, traits, party order (`items.py`) | seen, 3 characters | seen, 3 characters | seen, 1 character |
+| Collection: empty cards, story on the front, locked back | empty cards only | seen | seen |
+| Shops: buy, sell, who can wear it, too little gold (`shop.py`) | seen | seen | seen |
+| Card game ("Sala de juegos") | silent | silent | silent: its first explanation is read, then nothing |
+
+How far the automatic player got: Isle chapter 1, third town, on the way to "Cueva del oeste"; Maiden past the introduction, at sea ("Interludio");
+Beasts chapter 1, "Ciudad de acero". All of it by what the mod says, choosing places with the map cursor.
+
+General rules: no arrow is silent. Where it changes nothing, the selected thing is said again. Confirming on something that cannot be used says so again.
+
+Labels: 0 pictures without one in any game (`tools/check_terrain.py`).
+
+Known gaps:
+- The card game. In Beasts the first city offers it; whoever accepts "Consultar las reglas básicas" cannot get out by ear. Test keys do nothing there
+  either, so it reads its keys some other way (scene `MultiplayScene`; the mod takes it for a battle).
+- Written but never met: a full bag, "nothing to sell", the question when a monster skill changes hands, the back of a collection card once unlocked,
+  a reserve in the party screen (more people than places), using one item on everybody.
+- Leaving a shop or the equipment screen is quiet for about 2 s, until the shopkeeper speaks or the menu comes back.
+- Whirlpools and broken fences are not listed as places.
+- Not checked: Ctrl+arrows on the result screen and the level-up card, the short hold that only lifts a card.
+
+## The machine
+
+Since 2026-12-20 the work is on another machine (user): a desktop, Ryzen 9 9950X3D, RTX 5070, 61 GB. There are
+no performance restrictions here: run the three games at the same time, at the game's own frame rate, and build or extract
+while they run. Every load limit of the earlier laptop is void.
+
+The games are in `S:\steam\steamapps\common`. `tools/steam.txt` is the only place that path is written; the build and all tools
+read it. A new machine needs: that file, `tools/install_loader.ps1`, `tools/playtest/first_run.py`, `tools/build.sh`.
+
+Saves on this machine are test material. Slot 1 of each game is the newest: Isle near the third town, Maiden at sea, Beasts in the first city.
+"Continue" lists the automatic save first, which is older. The state from before the tests is in the `backup` folder that carries the date 2026-12-20 and the name of this machine.
+
+## Next steps
+
+1. The card game ("Sala de juegos"), all three games. Start from slot 1 of Beasts: the game room is in that city.
+2. Play on in all three (`journey.py`). The objectives as the games give them: Isle "Dirigíos a la Cueva del oeste y recuperad el tesoro del
+   monstruólogo", Maiden "Id al sur de la isla del fin para buscar la entrada de la isla", Beasts "¡Sigue la pista del chaval!".
+3. Descriptions of story pictures and event animations (`NARRATION.md`).
+4. Help and settings inside the game, the other five languages, gamepad, then full playthroughs.
+
+## Must be undone before release
+
+- `steam_appid.txt` beside each of the three game programs.
+- The Debug builds in the three game folders.
+- On the laptop only: the Isle mod that was there before is in `backup/2026-12-20/third-party-mod`; `tools/restore-third-party-mod.ps1`
+  puts it back. This desktop never had it.

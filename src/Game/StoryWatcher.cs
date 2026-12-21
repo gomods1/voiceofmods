@@ -1,0 +1,74 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Il2CppCardAnalogica;
+using Il2CppTMPro;
+using UnityEngine;
+using VoiceOfCards.Core;
+using VoiceOfCards.Core.Text;
+using VoiceOfCards.Game.Screens;
+namespace VoiceOfCards.Game;
+
+/// <summary>Speaks every story card when it comes into view. All of them, single or in a series, are layers of the event
+/// engine's graphic manager; ScenarioTextManager only knows series of two or more. A card that leaves the view is
+/// forgotten, so stepping back to it reads it again.</summary>
+internal static class StoryWatcher
+{
+    private sealed class Seen { public string Text = ""; public int Same; public bool Spoken; }
+    private static readonly Dictionary<IntPtr, Seen> Cards = new();
+    private static string _title = "", _lastError = "";
+
+    /// <summary>The game master's spoken lines, shown as subtitles.</summary>
+    public static void Install(HarmonyLib.Harmony h) => Hooks.Patcher.Try(h, typeof(TelopViewManager), nameof(TelopViewManager.TextViewDraw), postfix: AfterSubtitle);
+    private static void AfterSubtitle(string __0) => Hooks.Patcher.Guard("subtitle", () => Tell(TextCleaner.Clean(__0)));
+
+    public static void Update()
+    {
+        try
+        {
+            var layers = GameInstance.Singleton?.engine?.GraphicManager?.layers;
+            if (layers == null || layers.Count == 0) { if (Cards.Count > 0) Cards.Clear(); _title = ""; return; }
+            var visible = new HashSet<IntPtr>(); var ready = new List<(int Order, Seen Card, List<string> Lines)>();
+            for (var i = 0; i < layers.Count; i++)
+            {
+                var layer = layers[i];
+                if (layer == null || !IsOnScreen(layer) || ChoiceReader.IsOption(layer.name)) continue;
+                visible.Add(layer.Pointer);
+                var lines = CardText.Read(layer.gameObject); if (lines.Count == 0) continue;
+                var text = string.Join("\n", lines);
+                if (!Cards.TryGetValue(layer.Pointer, out var c)) Cards[layer.Pointer] = c = new Seen();
+                // a prefab's sample text shows for a moment before the real one: wait until it holds still
+                if (c.Text != text) { c.Text = text; c.Same = 0; c.Spoken = false; continue; }
+                if (c.Spoken || ++c.Same < 4) continue;
+                ready.Add((layer.transform.GetSiblingIndex(), c, lines));
+            }
+            // cards laid down together are read in the order they were created; the layer list is not in that order
+            foreach (var (_, card, lines) in ready.OrderBy(r => r.Order))
+            {
+                card.Spoken = true;
+                // in a fight the damage number is a card too; the battle watcher tells it with its meaning
+                if (BattleReader.Scene != null && !lines.Any(l => l.Any(char.IsLetter))) continue;
+                Tell(string.Join("\n", lines.Count > 1 && lines[0] == _title ? lines.Skip(1) : lines));
+                if (lines.Count > 1) _title = lines[0];
+            }
+            foreach (var gone in Cards.Keys.Where(k => !visible.Contains(k)).ToList()) Cards.Remove(gone);
+        }
+        catch (Exception e) { if (e.Message != _lastError) Log.Error("Story: " + e); _lastError = e.Message; }
+    }
+
+    // Answer cards wait below the picture until their choice opens; cards of earlier pages are moved out of it.
+    // Unity's own flag: true while some camera really draws the text.
+    private static bool IsOnScreen(CmdGraphicLayer layer)
+    {
+        foreach (var t in layer.GetComponentsInChildren<TMP_Text>(false))
+            if (t.GetComponent<Renderer>() is { } r && r != null && r.enabled && r.isVisible) return true;
+        return false;
+    }
+
+    private static void Tell(string text)
+    {
+        if (text.Length == 0) return;
+        ModEntry.Buffers.Story.Add(TextCleaner.Clean(text));
+        ModEntry.Speech.SayEvent(text);
+    }
+}
