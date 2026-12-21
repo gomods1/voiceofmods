@@ -3,6 +3,8 @@
 Screen reader mods for The Isle Dragon Roars (isle), The Forsaken Maiden (maiden) and The Beasts of Burden (beasts).
 Playbook: the game-mod-* skills; genre: game-mod-rpg; tier: [managed] through MelonLoader (the games are Unity 2019.4 IL2CPP).
 Read STATUS.md first.
+Repository: github.com/gomods1/voiceofmods, PUBLIC: nothing from `re/`, no saves, no personal data (names of people, machines, addresses).
+Commit after every verified step. The author address of this repository is the no-reply one (set in its own git config).
 
 ## Layout
 - `src/Core`: no game, Unity or loader reference. Speech (Prism), review buffers, text cleanup, strings. Tested by `tests/Core.Tests`.
@@ -15,6 +17,9 @@ Read STATUS.md first.
   `probe.py` (same steps in every running game), `options.py` (every option, looks only), `movies.py` (videos, each line against its
   time), `menu.py` (skills, saving), `items.py` (items, equipment, party, collection), `crawl.py` (opens every menu card, looks only),
   `shop.py game place [sell] [buy]` (a shop), `smoke.py`. All three games run at the same time.
+  `again.py [game...] [slot=1] [nobuild] [save]` is the loop after a change: close, build, start, load.
+  `cards.py game [seconds] [play|rules] [rule=...]` plays the card game by ear; call it again to go on.
+  `journey.py ... speed=4 cheat` only to get somewhere: faster clock, fights that cannot be lost.
 - Unit tests: `dotnet run --project tests/Core.Tests` (a plain program: `dotnet test` runs nothing and still exits 0).
 - `tools/steam.txt`: this machine's Steam library, read by the build and every tool. Never write the path anywhere else.
 
@@ -39,6 +44,14 @@ with no frame cap and no reduced drawing, and build while they run.
 - Title entries by `buttonSelectIndex`: 0 continue, 1 new game, 2 options. The last one of Maiden opens the shop page: never confirm it.
 - Title order: the scene appears before the menu takes input; `TitleView.isInput` says when it does.
 - Started directly, the games relaunch through Steam. `steam_appid.txt` beside the exe stops that. Development only: remove before release.
+
+- Card game (`src/Game/CardTable`): scene `MultiplayScene` derives from `BattleScene`; state in `CMG_GameInfo.Instance()`, phases in
+  `processManager`. The scene knows its manager only when opened from a town, so `TableReader.Manager` searches for it.
+- The table and nothing else reads its keys from InControl bindings (`KeyBindingSource`), not from `ControlStatus`.
+- `AlimNetwork.OfflineMode` is false in the online game room: there the mod stays silent and claims no keys.
+- The title's "Sala de juegos" entry is grey until a match was offered in a town; it then sits at index 3. The test command `opentable` opens it anyway.
+- Something newly unlocked shows one `NoticeScene` page at the next start, to be confirmed once.
+- A card's effect works only in the kind of set its `MultiSkillTerm` names (equal cards or a run).
 
 ## Pitfalls
 - A slot, list or card that the game fills in later must not be read before: after saving, the mod said "empty". Find the game's own busy flag.

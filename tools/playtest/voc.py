@@ -40,7 +40,11 @@ class Game:
     def title(self, index):
         """Waits for the title menu and moves to an entry by the game's own index: 0 continue, 1 new game, 2 options."""
         V = 'get BaseSceneManager.Instance.GetActive.view.'
-        self.until('the title', lambda: self.state()['scene'] == 'TitleScene' and self.cmd(V + 'isInput') == 'True', 60, .05)
+        def there():
+            s = self.state()['scene']
+            if s == 'NoticeScene' and any('NoticeScene' in x for x in self.spoken()): time.sleep(.5); self.press('A'); time.sleep(1)  # something new was unlocked: one page to confirm
+            return s == 'TitleScene' and self.cmd(V + 'isInput') == 'True'
+        self.until('the title', there, 60, .05)
         for _ in range(6):
             at = int(self.cmd(V + 'buttonSelectIndex'))
             if at == index: return

@@ -443,6 +443,7 @@
   "table.set_lost": "{name} loses a set",
   "table.points": "{name}: {points} points in total",
   "table.dice": "The dice shows {value}",
+  "table.dice_lost": "The dice shows {value}: the turn is lost",
   "table.deck": "{count} cards left in the deck",
   "level.up": "{name} levels up: {changes}",
   "level.change": "{label} {before} to {after}"

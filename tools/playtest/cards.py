@@ -22,7 +22,8 @@ def lap():
     """Every card that can be reached, in order, starting from the one that is lit."""
     r = []
     for _ in range(14):
-        h = [c for c in map(card, key('Right', .8)) if c]
+        said = key('Right', .8); h = [c for c in map(card, said) if c]
+        if said and not h: break  # a rival to choose, not a card
         if not h: bad.append('silent: an arrow among the cards'); break
         if any(c[1] == h[-1][1] for c in r): break
         r.append(h[-1])

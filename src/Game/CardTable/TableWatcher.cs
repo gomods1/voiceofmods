@@ -38,9 +38,23 @@ internal static class TableWatcher
     }
     private static void AfterSlide() => _slid = true;
     /// <summary>The number is known when the dice is thrown; it is told when it lies still.</summary>
-    private static void AfterRoll(int __2, bool __5) { if (__5) return; _dice = __2; _rolled = UnityEngine.Time.unscaledTime; }
-    private static int _dice; private static float _rolled = -1;
-    private static void Dice() { if (_rolled < 0 || UnityEngine.Time.unscaledTime - _rolled < 1.2f) return; _rolled = -1; Tell(ModEntry.Text.Get("table.dice", "value", _dice)); }
+    private static void AfterRoll(int __2)
+    {
+        _dice = __2; _rolled = UnityEngine.Time.unscaledTime; _missing = null; var running = TableReader.Manager?.processManager?.executeProcessList;
+        for (var i = 0; running != null && i < running.Count; i++)
+        {
+            if (running[i].TryCast<CMG_ProcessRollDiceDestCardSet>() != null) _rolled = -1; // here the game writes the number on a card
+            if (running[i].TryCast<CMG_ProcessRollDiceTurnEnd>() is { } p) _missing = p;
+        }
+    }
+    private static int _dice; private static float _rolled = -1; private static CMG_ProcessRollDiceTurnEnd? _missing;
+    private static void Dice()
+    {
+        if (_rolled < 0 || UnityEngine.Time.unscaledTime - _rolled < 0.5f || DiceManager.Instance() is { } d && d.IsDiceAnim()) return;
+        // the lost turn is only drawn as a mark on the player; a set that cancels it is shown by the game
+        var lost = _missing is { isTurnEndActin: true, invalidSkipSetInfo: null }; _rolled = -1; _missing = null;
+        Tell(ModEntry.Text.Get(lost ? "table.dice_lost" : "table.dice", "value", _dice));
+    }
 
     public static string CommonArea => TextCleaner.Clean(TextManager.Instance()?.Get("MultiSharedCardPlateName") ?? "");
 
@@ -62,7 +76,7 @@ internal static class TableWatcher
         catch (Exception e) { if (e.Message != _lastError) Log.Error("Card table: " + e); _lastError = e.Message; }
     }
 
-    private static void Forget() { _open = false; Seats.Clear(); Messages.Clear(); _common = new(); Table.Clear(); _all = _slid = false; }
+    private static void Forget() { _open = false; Seats.Clear(); Messages.Clear(); _common = new(); Table.Clear(); _all = _slid = false; _rolled = -1; _missing = null; }
 
     /// <summary>Messages are laid on stacks at fixed places; only the top card of each can be read.</summary>
     private static void Told(CMG_GameView v)
