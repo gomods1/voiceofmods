@@ -38,7 +38,9 @@ internal sealed class TableReader : IScreenReader
     /// <summary>For the tests: what kind of thing is being asked for.</summary>
     internal static string Zone { get { var z = Mine ? Open() : null; var v = View; return z == null || v == null ? "none" : z.Pointer == v.PlayerChoiceObj.Pointer ? "hand" : z.Pointer == v.SharedCardObj.Pointer ? "common" : z.Pointer == v.MenuChoicesObj.Pointer ? "menu" : "question"; } }
 #endif
-    private IntPtr _zone, _seen; private int _turn = -1; private float _since;
+    private IntPtr _zone, _seen; private int _turn = -1, _back; private float _since;
+    /// <summary>Counts how often the view of the whole table was closed: the selected card is then said again, with its place.</summary>
+    internal static int Returned;
 
     /// <summary>The rivals choose with the same controllers; only the player's own turn to choose is a focus.</summary>
     private static bool Mine => Manager?.processManager?.GetInputPlayerInfo() is not { } p || (p.IsPlayer && !p.IsAI);
@@ -59,7 +61,7 @@ internal sealed class TableReader : IScreenReader
         return UnityEngine.Time.unscaledTime - _since > 0.3f;
     }
 
-    public string? FocusKey() => Chosen() is { } c && Settled(c.Zone.Pointer) ? $"{c.Zone.GetInstanceID()}:{(c.Card == null ? 0 : c.Card.GetInstanceID())}:{c.Index}:{IsPlain(c.Card) && Picked(c.Card!)}" : null;
+    public string? FocusKey() => Chosen() is { } c && Settled(c.Zone.Pointer) ? $"{c.Zone.GetInstanceID()}:{(c.Card == null ? 0 : c.Card.GetInstanceID())}:{c.Index}:{IsPlain(c.Card) && Picked(c.Card!)}:{Returned}" : null;
 
     public FocusReadout? ReadFocus()
     {
@@ -69,8 +71,8 @@ internal sealed class TableReader : IScreenReader
         var shared = View!.SharedCardObj is { } s && s != null && s.Pointer == z.Pointer; var area = shared ? TableWatcher.CommonArea : t.Get("table.hand");
         var plain = IsPlain(card); var turn = CMG_GameInfo.Instance().TurnCnt;
         var text = plain && Picked(card) ? t.Get("table.picked", "card", r.Summary) : r.Summary;
-        if (plain && (_zone != z.Pointer || _turn != turn)) text = area + ": " + text;
-        _zone = z.Pointer; _turn = turn;
+        if (plain && (_zone != z.Pointer || _turn != turn || _back != Returned)) text = area + ": " + text;
+        _zone = z.Pointer; _turn = turn; _back = Returned;
         var o = new FocusReadout(text); r.Details.ForEach(d => o.Add(d)); if (plain) o.Add(area);
         return o.Add(t.Get("position", "n", i + 1, "total", n));
     }

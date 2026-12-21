@@ -1,6 +1,7 @@
-"""cards.py game [seconds, default 55] [play | rules] [rule=Sencillo | Con técnicas | Con eventos | Todo desbloqueado] : plays the card game of the game room by what the mod says: advances messages, finds equal
+"""cards.py game [seconds, default 55] [play | rules] [look] [rule=Sencillo | Con técnicas | Con eventos | Todo desbloqueado] : plays the card game of the game room by what the mod says: advances messages, finds equal
 numbers or runs among the cards it hears, picks them, answers yes, throws a card when told to. Goes to the game room first unless it already sits at the table.
-Stops at the time limit and can simply be called again to go on. Silence for 9 s is a finding. Appends everything to re/<game>/cards.log."""
+Stops at the time limit and can simply be called again to go on. Silence for 9 s is a finding. "look" also
+tries the views of the table (E, M, N) the first time the game allows them. Appends everything to re/<game>/cards.log."""
 import sys; sys.stdout.reconfigure(encoding='utf-8'); import pathlib, re, time
 sys.path.insert(0, str(pathlib.Path(__file__).parent)); import voc
 i = sys.argv[1]; budget = next((int(x) for x in sys.argv[2:] if x.isdigit()), 55); want = 'reglas' if 'rules' in sys.argv else 'Jugar'; rule = next((x[5:] for x in sys.argv if x.startswith('rule=')), 'Sencillo'); g = voc.attach(i); t0 = time.monotonic(); log = open(voc.SHOTS.parent / 're' / i / 'cards.log', 'a', encoding='utf-8')
@@ -72,11 +73,20 @@ def seat():
             if any(x.startswith(('Sí', 'Iniciar', 'Jugar', 'Avanzar', rule)) for x in key('Left' if n < 3 else 'Right')): break
         key('A', 8)
 if g.state()['scene'] != 'MultiplayScene' or g.state()['screen'] in ('choice', 'none'): seat()
-heard = time.monotonic()
+def look():
+    F = 'get VoiceOfCards.Game.CardTable.TableReader.Manager.processManager.'; able = lambda: g.cmd(F + 'otherInfoViewCtrl.isSlidePlayerPossive') == 'True'
+    here = able(); out(f'   (one player after the other: {here})')
+    for k in ('M', 'M', 'N') if here else (): g.cmd('vkey ' + k); out(f'[{k}]'); hear(2.5) or bad.append(f'silent: {k}'); g.shot(f'cards/{i}_{k}.png')
+    g.cmd('vkey E'); out('[E]'); hear(3) or bad.append('silent: E'); out(f"   ({g.cmd(F + 'GetGameState')}, one player after the other: {able()})")
+    if able() and not here:
+        for k in ('M', 'N'): g.cmd('vkey ' + k); out(f'[{k}]'); hear(2.5) or bad.append(f'silent: {k} in the full view'); g.shot(f'cards/{i}_{k}.png')
+    g.cmd('vkey E'); out('[E]'); hear(3) or bad.append('silent: back from the full view')
+heard = time.monotonic(); looked = 'look' not in sys.argv
 while time.monotonic() - t0 < budget and g.state()['scene'] == 'MultiplayScene':
     h = hear(1); z = zone()
     if h: last = h[-1]; heard = time.monotonic()
     if z in ('hand', 'common'):
+        if not looked: looked = True; look(); continue
         if 'Fase final' in phase or 'esech' in phase: key('A', 2)
         else: pick()
         heard = time.monotonic()

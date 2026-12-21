@@ -127,6 +127,7 @@ internal static class TableWatcher
     {
         var all = TableReader.Manager?.processManager?.GetGameState().ToString() == "AllInfoView"; var g = CMG_GameInfo.Instance();
         if (all && !_all) foreach (var line in Lines(g)) ModEntry.Speech.Say(line);
+        if (_all && !all) TableReader.Returned++;
         _all = all; if (!_slid) return; _slid = false; var i = v.PlayerBoardCtrl.NowPlayerIdx;
         if (i >= 0 && i < g.PlayerInfoList.Count) { var r = TableWords.Player(g.PlayerInfoList[i]); ModEntry.Speech.Say(CardText.Sentences(new[] { r.Summary }.Concat(r.Details))); }
     }

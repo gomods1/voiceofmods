@@ -1,6 +1,6 @@
 # Status
 
-Read this first. Last updated 2026-12-20 (end of the third session on the desktop).
+Read this first. Last updated 2026-12-21 (fourth session on the desktop). The code is on github.com/gomods1/voiceofmods (public).
 
 ## Current state
 
@@ -17,7 +17,7 @@ Debug build of this date is in the three game folders. "Seen" means heard in the
 | Items, equipment, traits, party order (`items.py`) | seen, 3 characters | seen, 3 characters | seen, 1 character |
 | Collection: empty cards, story on the front, locked back | empty cards only | seen | seen |
 | Shops: buy, sell, who can wear it, too little gold (`shop.py`) | seen | seen | seen |
-| Card game ("Sala de juegos") | silent | silent | silent: its first explanation is read, then nothing |
+| Card game ("Sala de juegos"), alone against the game (`cards.py`) | seen: a whole match "Con técnicas" | seen: a whole match "Con técnicas" | seen: whole matches "Sencillo" and "Con técnicas", most of the tutorial, giving up |
 
 How far the automatic player got: Isle chapter 1, third town, on the way to "Cueva del oeste"; Maiden past the introduction, at sea ("Interludio");
 Beasts chapter 1, "Ciudad de acero". All of it by what the mod says, choosing places with the map cursor.
@@ -27,8 +27,10 @@ General rules: no arrow is silent. Where it changes nothing, the selected thing 
 Labels: 0 pictures without one in any game (`tools/check_terrain.py`).
 
 Known gaps:
-- The card game. In Beasts the first city offers it; whoever accepts "Consultar las reglas básicas" cannot get out by ear. Test keys do nothing there
-  either, so it reads its keys some other way (scene `MultiplayScene`; the mod takes it for a battle).
+- Card game: the rules "Con eventos" and "Todo desbloqueado", the joker and event cards are written but not met (not unlocked here). The
+  tutorial of Beasts was heard up to the three aces, not to its end. N and M (one player after the other) are refused by the game on
+  the player's own turn; E says all of it. In Isle and Maiden the table was opened from the title with the test command `opentable`,
+  not yet from a town. Real Ctrl+arrows at the table were not tried.
 - Written but never met: a full bag, "nothing to sell", the question when a monster skill changes hands, the back of a collection card once unlocked,
   a reserve in the party screen (more people than places), using one item on everybody.
 - Leaving a shop or the equipment screen is quiet for about 2 s, until the shopkeeper speaks or the menu comes back.
@@ -49,7 +51,7 @@ Saves on this machine are test material. Slot 1 of each game is the newest: Isle
 
 ## Next steps
 
-1. The card game ("Sala de juegos"), all three games. Start from slot 1 of Beasts: the game room is in that city.
+1. Card game: what is left is in the known gaps; it comes along when a journey reaches a game room (`until=Sala de juegos`).
 2. Play on in all three (`journey.py`). The objectives as the games give them: Isle "Dirigíos a la Cueva del oeste y recuperad el tesoro del
    monstruólogo", Maiden "Id al sur de la isla del fin para buscar la entrada de la isla", Beasts "¡Sigue la pista del chaval!".
 3. Descriptions of story pictures and event animations (`NARRATION.md`).

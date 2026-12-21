@@ -19,6 +19,7 @@ Commit after every verified step. The author address of this repository is the n
   `shop.py game place [sell] [buy]` (a shop), `smoke.py`. All three games run at the same time.
   `again.py [game...] [slot=1] [nobuild] [save]` is the loop after a change: close, build, start, load.
   `cards.py game [seconds] [play|rules] [rule=...]` plays the card game by ear; call it again to go on.
+  `steps.py game press:A wait:2 get:Path shot:name ...` is a few steps by hand, with everything that was heard.
   `journey.py ... speed=4 cheat` only to get somewhere: faster clock, fights that cannot be lost.
 - Unit tests: `dotnet run --project tests/Core.Tests` (a plain program: `dotnet test` runs nothing and still exits 0).
 - `tools/steam.txt`: this machine's Steam library, read by the build and every tool. Never write the path anywhere else.

@@ -21,7 +21,8 @@ An item is ticked only after it was checked in the running game, for each game n
 - [x] Map: position, neighbours, map cursor with stairs and things, objective (isle, maiden, beasts)
 - [ ] Battle: units, commands, targets, gems, dice, results, escape (the first fights work, also beside an ally; escape and bosses not met)
 - [x] Shop (isle, maiden, beasts)
-- [ ] Card game
+- [x] Card game, rules "Con técnicas": a whole match by ear (isle, maiden, beasts)
+- [ ] Card game: events, joker, the tutorial to its end
 ## M3 Scene descriptions (asked for by the user on 2026-12-20: all of them, all three games)
 Coverage is counted against the game's own lists, not by memory; every line is written from the picture or video itself.
 - [ ] Inventory in NARRATION.md: every video, every story picture, every event animation, per game

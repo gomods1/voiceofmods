@@ -11,7 +11,7 @@
 | `FieldScene3D.NotMoveProcessing` postfix | "Blocked: ..." | isle, beasts |
 | `MenuCardButton.Highlight`, `TopMenuCard.Highlight` postfix | focus in the main menu and the options sections | isle, maiden, beasts |
 | `KeyBindingSource.GetState`, `GetValue` postfix | card table: hide claimed keys, arrows act as WASD, test input | isle, maiden, beasts |
-| `CMG_GameView.RollDiceAnime` postfix | card table: the number of the dice, and a turn lost to it | maiden, beasts |
+| `CMG_GameView.RollDiceAnime` postfix | card table: the number of the dice, and a turn lost to it | isle, maiden, beasts |
 | `CMG_ProcessOtherInfoViewCtrl.SlidePlayerBoard` postfix | card table: N and M, one player after the other | not yet |
 | `BattleUnit.DecCurrentHp` prefix | how a hit landed | beasts |
 | `StatusMenuCard.SetCharacterInformation` postfix | whose level-up card it is | not yet |
