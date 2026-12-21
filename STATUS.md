@@ -19,6 +19,7 @@ Debug build of this date is in the three game folders. "Seen" means heard in the
 | Shops: buy, sell, who can wear it, too little gold (`shop.py`) | seen | seen | seen |
 | Scenes: portraits, answers that are pictures, movements, effects | portraits, tower question | all of it, also the queen's questions | all of it, also the two puzzles (slabs, map pieces) |
 | Monsters described in battle, new places "in sight" | seen | monsters | not met since |
+| Options section "Accessibility", F1 help, first-time hints | seen | seen | seen |
 | Card game ("Sala de juegos"), alone against the game (`cards.py`) | seen: a whole match "Con técnicas" | seen: a whole match "Con técnicas" | seen: whole matches "Sencillo" and "Con técnicas", most of the tutorial, giving up |
 
 How far the automatic player got: Isle chapter 1, third town, on the way to "Cueva del oeste"; Maiden past the introduction, at sea ("Interludio");
@@ -37,7 +38,7 @@ Known gaps:
   a reserve in the party screen (more people than places), using one item on everybody.
 - Leaving a shop or the equipment screen is quiet for about 2 s, until the shopkeeper speaks or the menu comes back.
 - Whirlpools and broken fences are not listed as places.
-- Each portrait and monster is described once per start of the game; that memory should outlast a restart, with a setting for it.
+- Each portrait and monster is described once; kept in `UserData/VoiceOfCardsAccessibility/seen.txt`, like the hints; `settings.txt` beside it holds the settings.
 - Not checked: Ctrl+arrows on the result screen and the level-up card, the short hold that only lifts a card.
 
 ## The machine
@@ -57,7 +58,7 @@ Saves on this machine are test material. Slot 1 of each game is the newest: Isle
 1. Card game: what is left is in the known gaps; it comes along when a journey reaches a game room (`until=Sala de juegos`).
 2. Play on in all three (`journey.py`). The objectives as the games give them: Isle "Dirigíos a la Cueva del oeste y recuperad el tesoro del
    monstruólogo", Maiden "Id al sur de la isla del fin para buscar la entrada de la isla", Beasts "¡Sigue la pista del chaval!".
-3. Help and settings inside the game, the other five languages, gamepad, then full playthroughs.
+3. (done: help and settings) Then inside the game, the other five languages, gamepad, then full playthroughs.
 
 ## Must be undone before release
 

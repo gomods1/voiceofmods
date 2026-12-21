@@ -16,8 +16,8 @@ internal static class StoryWatcher
 {
     private sealed class Seen { public string Text = ""; public int Same; public bool Spoken; public CardMst? Picture; }
     private static readonly Dictionary<IntPtr, Seen> Cards = new();
-    private static readonly HashSet<string> Described = new(); // since the game was started
-    public static bool FirstTime(CardMst picture) => Described.Add(Terrain.Plain(picture));
+    /// <summary>Whether a picture is described aloud now; it is in the buffer in any case.</summary>
+    public static bool FirstTime(CardMst picture) => ModEntry.Settings.Pictures.Value switch { "always" => true, "never" => false, _ => ModEntry.Seen.FirstTime(Terrain.Plain(picture)) };
     private static readonly System.Text.StringBuilder Past = new(); // what the story has told
     /// <summary>True when the story has said this name: a portrait may then be called by it without giving anything away.</summary>
     public static bool Heard(string name) => Past.ToString().Contains(name);
@@ -88,11 +88,12 @@ internal static class StoryWatcher
         var here = Cards.Values.Where(c => c.Picture != null).ToList();
         if (here.Any(c => c.Spoken && Terrain.IsPerson(c.Picture)))
             foreach (var p in Left.Where(p => here.All(c => Terrain.Plain(c.Picture) != Terrain.Plain(p))))
-                if (Motions.Who(p) is { } name) Tell(ModEntry.Text.Get("motion.leave", "name", name));
+                if (Motions.Who(p) is { } name) TellMove(ModEntry.Text.Get("motion.leave", "name", name));
         Left.Clear();
     }
 
-    private static void TellMotions() { foreach (var line in Motions.Take()) Tell(line); }
+    private static void TellMotions() { foreach (var line in Motions.Take()) TellMove(line); }
+    private static void TellMove(string line) { if (ModEntry.Settings.Motions.On) Tell(line); else ModEntry.Buffers.Story.Add(line); }
 
     // Answer cards wait below the picture until their choice opens; cards of earlier pages are moved out of it.
     // Unity's own flag: true while some camera really draws the text.

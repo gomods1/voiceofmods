@@ -155,7 +155,7 @@ class Game:
         h = k.OpenProcess(0x1000, False, pid.value); name = ctypes.create_unicode_buffer(1024); n = ctypes.c_ulong(1024)
         k.QueryFullProcessImageNameW(ctypes.c_void_p(h), 0, name, ctypes.byref(n)); k.CloseHandle(ctypes.c_void_p(h))
         if FOLDER[self.id].lower() not in name.value.lower(): return 'SKIPPED: the game is not the front window, no key was sent'
-        vk, ext = {'up': (0x26, 1), 'down': (0x28, 1), 'left': (0x25, 1), 'right': (0x27, 1), 'enter': (0x0D, 0), 'space': (0x20, 0), 'esc': (0x1B, 0), 'backspace': (8, 0), 'f2': (0x71, 0)}.get(key.lower(), (ord(key.upper()[0]), 0))
+        vk, ext = {'up': (0x26, 1), 'down': (0x28, 1), 'left': (0x25, 1), 'right': (0x27, 1), 'enter': (0x0D, 0), 'space': (0x20, 0), 'esc': (0x1B, 0), 'backspace': (8, 0), 'f1': (0x70, 0), 'f2': (0x71, 0)}.get(key.lower(), (ord(key.upper()[0]), 0))
         sc = u.MapVirtualKeyW(vk, 0); u.keybd_event(vk, sc, ext, 0)
         try: time.sleep(int(ms) / 1000)
         finally: u.keybd_event(vk, sc, ext | 2, 0)

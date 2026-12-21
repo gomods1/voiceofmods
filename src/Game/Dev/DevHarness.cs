@@ -69,7 +69,14 @@ internal static class DevHarness
             case "spoken": var s = new List<string>(); while (Spoken.TryDequeue(out var t)) s.Add(t); return string.Join("\n", s);
             case "state": return State();
             case "texts": return Texts(arg);
+            case "guide": // the cards at the edge of the screen that show keys: every picture on them
+                var gs = new System.Text.StringBuilder(); var canvas = GameObject.Find("UICanvas"); if (canvas == null) return "no canvas";
+                foreach (var part in canvas.GetComponentsInChildren<UnityEngine.UI.Image>(false)) if (Where(part.transform) is var w && w.Contains("/Ope")) gs.AppendLine($"{w} image {part.enabled} {part.sprite?.name} {part.material?.mainTexture?.name}");
+                foreach (var part in canvas.GetComponentsInChildren<UnityEngine.UI.RawImage>(false)) if (Where(part.transform) is var w && w.Contains("/Ope")) gs.AppendLine($"{w} raw {part.enabled} {part.texture?.name}");
+                foreach (var part in canvas.GetComponentsInChildren<Renderer>(false)) if (Where(part.transform) is var w && w.Contains("/Ope")) gs.AppendLine($"{w} renderer {part.enabled} {part.material?.mainTexture?.name}");
+                return gs.ToString();
             case "review": ReviewKeys.Do(arg); return ModEntry.Speech.LastSpoken;
+            case "help": Help.Do(arg); return ModEntry.Speech.LastSpoken;
             case "layers": return Layers();
             case "cursor": MapCursor.Do(arg); return ModEntry.Speech.LastSpoken;
             case "arrow":
@@ -191,6 +198,7 @@ internal static class DevHarness
         for (var i = 0; subs != null && i < subs.Count; i++) { b.Append(' ', depth * 3); Machine(b, subs[i], depth + 1); }
     }
 
+    private static string Where(Transform t) { var path = t.name; for (var x = t.parent; x != null; x = x.parent) path = x.name + "/" + path; return path; }
     private static string Texts(string filter)
     {
         var b = new StringBuilder();

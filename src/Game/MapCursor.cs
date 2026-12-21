@@ -134,12 +134,13 @@ internal static class MapCursor
 
     /// <summary>Set when the piece has come to rest and its card was read.</summary>
     internal static bool Stopped;
-    private static readonly Dictionary<int, string> InSight = new(); private static int _sightMap = -1, _rested = -1;
+    private static readonly Dictionary<int, string> InSight = new(); private static int _sightMap = -1, _rested = -1; private static float _arrived;
     /// <summary>Cards turn over beside the piece, and events change the map: names the places that are new since the last stop.</summary>
     private static void LookAround(FieldScene3D s)
     {
         var me = s.mapInfo.GetCardInfoByMapCardID(s.playerInfo.CurrentMapCardID); if (me == null) return;
-        var fresh = new List<MapCardInfo>(); var first = s.mapID != _sightMap; if (first) { InSight.Clear(); _sightMap = s.mapID; }
+        var fresh = new List<MapCardInfo>(); if (s.mapID != _sightMap) { InSight.Clear(); _sightMap = s.mapID; _arrived = Time.unscaledTime; }
+        var first = Time.unscaledTime - _arrived < 2; // the cards of a new map are still being laid out
         foreach (var c in List(s.mapInfo.GetCardInfoList()))
         {
             if (!Seen(c) || (c.NotPass && !FieldReader.Glows(c)) || (!FieldReader.Glows(c) && (c.IsBack() || !FieldReader.IsPlace(c)))) { if (c != null) InSight.Remove(c.MapCardID); continue; }
@@ -147,7 +148,7 @@ internal static class MapCursor
             InSight[c.MapCardID] = name; if (!first && c.MapCardID != me.MapCardID && c.MapCardID != _rested) fresh.Add(c);
         }
         _rested = me.MapCardID;
-        if (fresh.Count == 0) return;
+        if (fresh.Count == 0 || !ModEntry.Settings.Sight.On) return;
         var t = ModEntry.Text; var near = fresh.OrderBy(c => Mathf.Abs(c.MapX - me.MapX) + Mathf.Abs(c.MapY - me.MapY)).ToList();
         var places = near.Take(3).Select(c => t.Get("map.place", "card", InSight[c.MapCardID], "offset", Offset(me, c))).ToList();
         if (near.Count > 3) places.Add(t.Get("map.more", "count", near.Count - 3));

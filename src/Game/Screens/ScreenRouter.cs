@@ -42,7 +42,7 @@ internal sealed class ScreenRouter
             if (readout == null || readout.Summary.Length == 0) return; // text not filled in yet: try again next frame
             _key = key;
             ModEntry.Buffers.SetFocus(readout);
-            ModEntry.Speech.Say(_heard = readout.Summary);
+            _heard = readout.Summary; var hint = Help.Hint(r.Id); ModEntry.Speech.Say(hint.Length == 0 ? _heard : CardText.Sentences(new[] { _heard, hint }));
         }
         catch (System.Exception e) { if (e.Message != _lastError) Log.Error($"Screen {Current}: {e}"); _lastError = e.Message; }
     }

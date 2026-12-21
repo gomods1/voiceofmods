@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using VoiceOfCards.Core;
 using VoiceOfCards.Core.Buffers;
+using VoiceOfCards.Core.Config;
 using VoiceOfCards.Core.Speech;
 using VoiceOfCards.Core.Text;
 
@@ -80,6 +81,16 @@ Eq("2 of 5", s.Get("pos", "n", 2, "total", 5), "English"); s.Use("es");
 Eq("2 de 5", s.Get("pos", "n", 2, "total", 5), "Spanish");
 Eq("English only", s.Get("only"), "falls back to English"); Eq(1, warned.Count, "and logs it"); s.Get("only"); Eq(1, warned.Count, "once");
 Eq("nope", s.Get("nope"), "unknown key"); Eq(false, s.Use("xx"), "unknown language"); Eq("en", s.Language, "unknown language uses English");
+
+// Settings
+var dir = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "voc-tests-" + Guid.NewGuid()); var file = System.IO.Path.Combine(dir, "settings.txt"); warned.Clear();
+var set = new ModSettings(file); Eq("first", set.Pictures.Value, "default"); Eq(false, System.IO.File.Exists(file), "nothing written by looking");
+set.Set(set.Pictures, 2); set.Set(set.Movies, 1); set.Set(set.Movies, 7);
+var again = new ModSettings(file); Eq("never", again.Pictures.Value, "kept"); Eq(false, again.Movies.On, "kept too, impossible value ignored"); Eq(true, again.Sight.On, "untouched");
+System.IO.File.WriteAllLines(file, new[] { "pictures=always", "movies=maybe", "nonsense", "" }); again = new ModSettings(file);
+Eq("always", again.Pictures.Value, "good line read"); Eq(true, again.Movies.On, "bad value: default"); Eq(2, warned.Count, "bad lines reported"); again.Reset(); Eq("first", new ModSettings(file).Pictures.Value, "reset is kept");
+var seen = new SeenList(System.IO.Path.Combine(dir, "seen.txt")); Eq(true, seen.FirstTime("a"), "first"); Eq(false, seen.FirstTime("a"), "second");
+seen = new SeenList(System.IO.Path.Combine(dir, "seen.txt")); Eq(false, seen.FirstTime("a"), "after a restart"); Eq(true, seen.FirstTime("b"), "something else"); System.IO.Directory.Delete(dir, true);
 
 Console.WriteLine($"{count - failures}/{count} checks passed"); return failures;
 

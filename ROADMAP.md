@@ -34,6 +34,9 @@ Coverage is counted against the game's own lists, not by memory; every line is w
 - [x] Terrain and people without a name on the map: a label for every picture (isle, maiden, beasts)
 - [ ] Timed so they never cover the game master's voice, and checked in the running game
 ## M4 Whole game
-- [ ] Help, settings inside the game, six languages, gamepad
+- [x] Settings inside the game's own options, at the title and during play; F1 help with the keys the game shows (isle, maiden, beasts)
+- [ ] F1, F2 and the arrows of the help with the real keys (so far through the test harness)
+- [ ] Six languages
+- [ ] Gamepad
 - [ ] Full playthrough of each game using only the mod's speech
 - [ ] Release build without test tools, README, licences

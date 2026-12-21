@@ -14,6 +14,7 @@ internal static class MovieWatcher
     private static readonly Dictionary<string, List<(double At, string Picture, string Printed)>> Lines = new();
     private static string _playing = "", _lastError = "";
     private static int _next;
+    public static bool IsPlaying => _playing.Length > 0;
 
     static MovieWatcher()
     {
@@ -42,7 +43,8 @@ internal static class MovieWatcher
             }
             var lines = Find(name); if (lines == null || _next >= lines.Count || Time(view) is not { } now || now < lines[_next].At) return;
             var (_, picture, printed) = lines[_next++];
-            Tell(picture); if (InSpanish) Tell(printed);
+            if (ModEntry.Settings.Movies.On) Tell(picture); else ModEntry.Buffers.Story.Add(picture);
+            if (InSpanish) Tell(printed); // words of the video itself, not a description
         }
         catch (Exception e) { if (e.Message != _lastError) Log.Error("Video: " + e); _lastError = e.Message; }
     }

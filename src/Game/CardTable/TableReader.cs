@@ -22,7 +22,7 @@ internal sealed class TableReader : IScreenReader
     private static CMG_GameManager? _manager; private static int _looked = -100;
     internal static CMG_GameView? View => Manager is { } m && m.MultiView is { } v && v != null ? v : null;
     /// <summary>Set once a frame, for the key hook, which runs for every binding.</summary>
-    internal static bool AtTable;
+    internal static bool AtTable, Online;
     public bool IsActive(string scene) => AtTable;
 
     /// <summary>What lies on top comes first: a question covers the cards.</summary>

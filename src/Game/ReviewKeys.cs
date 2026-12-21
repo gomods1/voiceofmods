@@ -1,17 +1,17 @@
 using UnityEngine;
 namespace VoiceOfCards.Game;
 
-/// <summary>Ctrl+arrows read the review buffers, F2 repeats. Reading never changes the game.</summary>
+/// <summary>Ctrl+arrows read the review buffers, F2 repeats, F1 is the help. Reading never changes the game.</summary>
 internal static class ReviewKeys
 {
     private static bool Ctrl => Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl);
     /// <summary>While Ctrl is held the game must not see the arrows too.</summary>
-    public static void Install() { Hooks.InputHooks.Claimed = () => Ctrl || MapCursor.ClaimsKeys; Hooks.InputHooks.Allowed = () => Ctrl ? 0 : MapCursor.Passes; }
+    public static void Install() { Hooks.InputHooks.Claimed = () => Ctrl || Help.ClaimsKeys || MapCursor.ClaimsKeys; Hooks.InputHooks.Allowed = () => Ctrl || Help.ClaimsKeys ? 0 : MapCursor.Passes; }
 
     public static void Update()
     {
         if (Input.GetKeyDown(KeyCode.F2)) { Do("repeat"); return; }
-        MapCursor.Update(Ctrl);
+        var reading = Help.IsOpen; Help.Update(); if (!reading && !Help.IsOpen) MapCursor.Update(Ctrl); // the keys of the list mean nothing else
         if (!Ctrl) return;
         if (Input.GetKeyDown(KeyCode.UpArrow)) Do("deeper"); else if (Input.GetKeyDown(KeyCode.DownArrow)) Do("top");
         else if (Input.GetKeyDown(KeyCode.RightArrow)) Do("next"); else if (Input.GetKeyDown(KeyCode.LeftArrow)) Do("previous");

@@ -32,5 +32,5 @@ while time.monotonic()-t0<T:
         if quiet>2: print('back on the map'); break
         continue
     quiet=0
-    if s=='choice': print('choice'); break
+    if s=='choice': g.press('Left'); say(.9); g.press('A'); continue  # the first or the only answer
     if not n: g.press('A')

@@ -71,4 +71,5 @@ with no frame cap and no reduced drawing, and build while they run.
 - A key released while another window is in front stays "held" in Unity, and `Input.anyKey` stays true. Never wait for it alone.
 - A test that presses confirm blindly changes the player's settings: lists differ in length per game, and in Beasts they wrap round. Check
   what was heard before every confirm, and put back what was changed.
+- An object the mod adds to a game screen may be moved by the game's own animation, or not at all: arrange it after the animation ended.
 - `NextQuestCard.nextQuest` and similar component fields can be empty while the card shows text: read the card object.

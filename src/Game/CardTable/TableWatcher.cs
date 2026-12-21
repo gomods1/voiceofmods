@@ -62,7 +62,7 @@ internal static class TableWatcher
     {
         try
         {
-            TableReader.AtTable = GameScenes.ActiveName == nameof(MultiplayScene) && Il2CppAlim.AlimNetwork.OfflineMode; // against other people the mod stays out
+            TableReader.Online = GameScenes.ActiveName == nameof(MultiplayScene) && !Il2CppAlim.AlimNetwork.OfflineMode; TableReader.AtTable = GameScenes.ActiveName == nameof(MultiplayScene) && !TableReader.Online; // against other people the mod stays out
             var v = TableReader.View; if (v == null) { if (_open) Forget(); return; }
             _open = true; Told(v); Dice(); if (UnityEngine.Time.frameCount % 6 != 0) return;
             var g = CMG_GameInfo.Instance(); var players = g?.PlayerInfoList; if (g == null || players == null || players.Count == 0) return;

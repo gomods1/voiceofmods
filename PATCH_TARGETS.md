@@ -57,3 +57,12 @@ CheckComponentOpenSwitch` (unlocked) and `ComponentItemContainer.GetMst(i).DLCSe
 - `EventCmdEffectPlay.DoCommand` (prefix, `CmdState` Init): `CardType` 1 = card of the scene, 0 = card of the map; the file name is in `EffectMstList`.
 - `EventCmdCameraShake.DoCommand` (prefix, `State` Init).
 - `BattleUnit.GetCardMst()`: the fighter's card, for the picture.
+
+## The mod's section in the options (`OptionsTab`)
+- `OptionMenuView.OnEnable` (prefix): the top cards are in `InTitleTopButtonList` (5) and `InGameTopButtonList` (3). A section is copied from the
+  card's `menuPrefab` when it is chosen, and the copy is named after `menuName`: that name tells the mod's own copies from the game's.
+- `OptionMenuView.OnOpenComplete` (postfix): the opening animation puts the game's own five cards back where they were built, so the row is arranged after it.
+- `ShadowMenu` (`CreateCard`, `PreprocessMenuLoad`, `OnMenuLoad`, `OptionApplicationProcess`) is the pattern for every value list of the mod.
+- `OptionSubMenuSoundSetting.ResetDefaults` and `ConfirmationDlg.Initialize`: "reset to default" inside the mod's section.
+- Checked for all three games: each of these methods has code of its own (an address shared with other methods would hook those too).
+- On-screen key hints (no hook): children of `UICanvas` with `Base/AffiliatedImage`; the sprite's name ends in `symbol-<device>-<nn>`.
