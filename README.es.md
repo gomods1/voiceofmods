@@ -17,6 +17,8 @@ Lo que se sabe que falta está al final de esta página.
   español, inglés, francés, alemán, italiano o japonés.
 - Describe las imágenes: personas, monstruos, objetos de las cartas, lo que hacen las cartas en una escena y los vídeos entre capítulos.
 - Permite andar por el mapa con las flechas, carta a carta, y tiene un cursor del mapa que recorre los lugares conocidos y te lleva a ellos.
+- Cuenta lo que el mapa muestra sin palabras: el tiempo, cartas que se mueven, bordes rojos donde miran los guardias, burbujas o un brillo
+  sobre una carta. Donde la historia solo permite ir paso a paso, te dice el camino en vez de recorrerlo.
 - Dice todo lo que ocurre en los combates y guarda listas de los dos bandos que puedes leer cuando quieras.
 - Lee el juego de cartas de las ciudades. En su sala en línea el mod se calla y no usa ninguna tecla.
 

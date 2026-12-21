@@ -16,6 +16,9 @@ Debug build of this date is in the three game folders. "Seen" means heard in the
 | Main menu, skills, saving (`menu.py`, `crawl.py`) | seen | seen | seen (heard by `journey.py` and `crawl.py`) |
 | Items, equipment, traits, party order (`items.py`) | seen, 3 characters | seen, 3 characters | seen, 1 character |
 | Map events: steps left, gold in the corner, name of the place, the view that goes to a card, cards that walk, red borders (`visit.py`) | gold, names | guard rooms (maps 30, 32), monster nest (34) | snowballs (37), names |
+| Where every step counts the story takes the long walks away: the way told card by card | - | seen | seen: slates room (26) solved by ear alone (`slates.py`) |
+| Effects that stay on a card (bubbles on the sea floor, map 60), cards in the dark, flickering words of the dream world (map 119) | - | seen | - |
+| Weather and light over a map, title of the story, credits, game over screen | seen | seen | seen |
 | Collection: empty cards, story on the front, locked back | empty cards only | seen | seen |
 | Shops: buy, sell, who can wear it, too little gold (`shop.py`) | seen | seen | seen |
 | Scenes: portraits, answers that are pictures, movements, effects | portraits, tower question | all of it, also the queen's questions | all of it, also the two puzzles (slabs, map pieces) |
@@ -50,12 +53,11 @@ Known gaps:
 
 ## The machine
 
-Since 2026-12-20 the work is on another machine (user): a desktop, Ryzen 9 9950X3D, RTX 5070, 61 GB. There are
+Since 2026-12-20 the work is on another machine (user), a powerful desktop. There are
 no performance restrictions here: run the three games at the same time, at the game's own frame rate, and build or extract
 while they run. Every load limit of the earlier laptop is void.
 
-The games are in `S:\steam\steamapps\common`. `tools/steam.txt` is the only place that path is written; the build and all tools
-read it. A new machine needs: that file, `tools/install_loader.ps1`, `tools/playtest/first_run.py`, `tools/build.sh`.
+`tools/steam.txt` is the only place where the path of the games is written; the build and all tools read it. A new machine needs: that file, `tools/install_loader.ps1`, `tools/playtest/first_run.py`, `tools/build.sh`.
 
 Saves on this machine are test material. Slot 1 of each game is the newest: Isle near the third town, Maiden at sea, Beasts in the first city.
 "Continue" lists the automatic save first, which is older. The state from before the tests is in the `backup` folder that carries the date 2026-12-20 and the name of this machine.

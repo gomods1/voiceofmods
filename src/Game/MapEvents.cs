@@ -4,6 +4,7 @@ using Il2CppUIFramework;
 using UnityEngine;
 using VoiceOfCards.Core;
 using VoiceOfCards.Core.Text;
+using VoiceOfCards.Game.Screens;
 namespace VoiceOfCards.Game;
 
 /// <summary>What the events of a map show outside the story cards: the card that counts the steps left, the gold in the corner, the name of
@@ -35,7 +36,7 @@ internal static class MapEvents
         try
         {
             if (GameScenes.Active?.TryCast<FieldScene3D>() is not { } s) { _count = _told = ""; Views.Clear(); _purseDue = -1; return; }
-            TellPurse(); TellViews(s);
+            CardEffects.Update(); FieldReader.TellUnderfoot(s); TellPurse(); TellViews(s);
             var now = Counter(); if (now != _count) { _count = now; _since = 0; }
             // a step first says where the piece stands; when an event takes over at once there is no such line
             if (_count != _told && ++_since > 90) Tell();
@@ -82,6 +83,27 @@ internal static class MapEvents
         var n = __instance.EffectType; if (n < 0 || n >= Weathers.Length || Weathers[n] is not { } w) return;
         if (w == _weather) return; _weather = w; StoryWatcher.Describe(ModEntry.Text.Get("weather." + w));
     });
+
+    /// <summary>In the dream world of Maiden pictures break up into blocks, and handwritten words in many languages flicker over the ground. Told when
+    /// such cards come into view: the blocks once, the words once on each map.</summary>
+    public static void TellLooks(FieldScene3D s)
+    {
+#if !ISLE
+        if (GameProfile.Id != "maiden") return;
+        var me = s.mapInfo.GetCardInfoByMapCardID(s.playerInfo.CurrentMapCardID); var list = s.mapInfo.GetCardInfoList(); if (me == null || list == null) return;
+        float w = 5.5f * me.GetCardWidth(), h = 3.5f * me.GetCardHeight(); var seen = new System.Collections.Generic.SortedSet<string>();
+        for (var i = 0; i < list.Count; i++)
+        {
+            if (list[i] is not { } c || Mathf.Abs(c.MapX - me.MapX) > w || Mathf.Abs(c.MapY - me.MapY) > h || !c.IsActive() || c.Invisible || c.IsBack()) continue;
+            var look = CardMstList.Instance()?.Get(c.FrontImageMstID != 0 ? c.FrontImageMstID : c.CardMstID)?.TryCast<CardMst>()?.TextureTable ?? ""; var at = look.IndexOf('@'); if (at < 0) continue;
+            if (look.IndexOf("card_effect_word0", at) is >= 0 and var word) seen.Add("look.words_" + look[word + "card_effect_word0".Length]); else if (look.IndexOf("card_mozaic", at) >= 0) seen.Add("look.blocks");
+        }
+        foreach (var look in seen) if (Looks.Add(look == "look.blocks" ? look : $"{look}:{s.mapID}")) StoryWatcher.Describe(ModEntry.Text.Get(look));
+#endif
+    }
+#if !ISLE
+    private static readonly System.Collections.Generic.HashSet<string> Looks = new();
+#endif
 
     /// <summary>The title of the story appears as a picture of its own in each language.</summary>
     private static void AfterPicture(EventCmdPrefabCreate __instance) => Hooks.Patcher.Guard("title picture", () =>

@@ -57,11 +57,13 @@ internal static class Motions
         Hooks.Patcher.Guard("effect", () =>
         {
             var file = EffectMstList.Instance()?.Get(__instance.EffectID)?.TryCast<EffectMst>()?.FileName ?? "";
-            var key = Effects.FirstOrDefault(e => file.Contains(e.Start)).Key; if (key == null) { Log.Warn($"No words for the effect {__instance.EffectID} {file}"); return; }
+            var key = EffectKey(file); if (key == null) { Log.Warn($"No words for the effect {__instance.EffectID} {file}"); return; }
             if (key == "none") return;
             Waiting.Add(("effect." + key, __instance.CardType == 1 ? Who(__instance.CardID) : Place(__instance.CardID), Time.unscaledTime));
         });
     }
+
+    internal static string? EffectKey(string? file) => file == null ? null : Effects.FirstOrDefault(e => file.Contains(e.Start)).Key;
 
     private static string? Place(int card) => GameScenes.Active?.TryCast<FieldScene3D>()?.mapInfo?.GetCardInfoByMapCardID(card) is { } c && !c.IsBack() ? FieldReader.Name(c) : null;
 

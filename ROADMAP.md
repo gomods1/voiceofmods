@@ -30,7 +30,8 @@ Coverage is counted against the game's own lists, not by memory; every line is w
 - [x] Pictures on story cards and picture-only answers (isle, maiden, beasts)
 - [x] Movements of cards (maiden, beasts), new places on the map (isle), monsters in battle (isle, maiden)
 - [ ] The same three in the remaining games; magic and fire effects in a real scene; monsters in the collection
-- [ ] Map weather, the piece changing its shape
+- [x] Map weather (heard in beasts and maiden), story titles, credits, game over (each heard in at least one game)
+- [ ] The piece changing its shape (the ship of Maiden: the story tells it)
 - [x] Terrain and people without a name on the map: a label for every picture (isle, maiden, beasts)
 - [ ] Timed so they never cover the game master's voice, and checked in the running game
 ## M4 Whole game

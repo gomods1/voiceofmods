@@ -17,6 +17,8 @@ What is known to be missing is at the end of this page.
   English, Spanish, French, German, Italian or Japanese.
 - Describes the pictures: people, monsters, things on cards, what the cards do during a scene, and the videos between chapters.
 - Walks the map with the arrow keys, card by card, and offers a map cursor that lists the places you know and walks there.
+- Tells what the map shows without words: weather, cards that move, red borders where guards look, bubbles or a glow on a card. Where the
+  story only allows single steps, it tells you the way instead of walking it.
 - Says everything that happens in battle, and keeps lists of both sides that you can read at any time.
 - Reads the card game that is played in the towns. In its online room the mod stays silent and takes no keys.
 

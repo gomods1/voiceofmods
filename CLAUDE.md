@@ -26,7 +26,7 @@ Commit after every verified step. The author address of this repository is the n
   `cards.py game [seconds] [play|rules] [rule=...]` plays the card game by ear; call it again to go on.
   `steps.py game press:A wait:2 get:Path shot:name ...` is a few steps by hand, with everything that was heard.
   `scene.py game map card event page` goes to any event of the story and hears it out (commands `goto`, `force`). Never save after it.
-  `visit.py game map card "Right Up"` walks on any map laid out as at first; `layout.py game map` draws it from the game's data. Harness: `cards [all]`, `layouts <folder>`.
+  `visit.py game map card "Right Up"` walks on any map laid out as at first; `layout.py game map` draws it from the game's data. `slates.py` solves the slates of Beasts by ear. Harness: `cards [all]`, `layouts <folder>`, `weather <type>`, `ending credits|gameover`.
   `effects.py game` photographs the effects on a portrait of the open scene.
   Harness commands: `help open|next|close`, `pad <Key>` (stand-in gamepad), `guide` (key pictures), `review`, `cursor`, `get <Path>[index]`. Lines the
   game's voice says are heard as "(voice) ...". The tools make the mod speak English (`words en`), whatever the game's language; set the variable
@@ -67,6 +67,11 @@ with no frame cap and no reduced drawing, and build while they run.
 
 - Maps where sight decides: Maiden 30 and 32 (guards; `card_glow_evil` is the red border of the cards they see), 34 (nest: counter, monsters that walk),
   Beasts 37 (snowballs, hidden cards until they fall) and 26 (slates with patterns). `MapEvents` and `MapCursor.LookAround` tell them.
+  Maiden 60 (sea floor: bubbles over the four places to find, `CardEffects`; black cards have the material `card_deepsea`).
+- `PlayerLog.isAllowJumpMoving` is switched off by the story on such maps: only neighbours are in `MovePossibleCardInfoList` then, and Enter on a
+  place tells the way instead. `GetAdjacentCardInfoList` is empty for a wall, also for one that lies face down: never let that show.
+- An event can start the moment a card turns over under the piece: `FieldReader.TellUnderfoot` names it before the event's first line.
+- `EffectManager.effectComponent.effectList` holds what is playing; a map effect hangs on the card's transform.
 - A map change files the cards of the map that is left under `FieldScene3D.mapID`, and that number changes before `mapInfo` does: recognise a map by the
   pointer of its `mapInfo`.
 

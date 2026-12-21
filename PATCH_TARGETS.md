@@ -11,6 +11,8 @@
 | `TelopViewManager.TextViewDraw` postfix | subtitles of the game master | isle, maiden, beasts |
 | `EventCmdMapCameraMove.DoCommand` prefix (called every frame until done) | the view goes to a card | isle, maiden, beasts |
 | `EventCmdDisplayCarryingGold.DoCommand`, `EventCmdChangePossessionGold.DoCommand` postfix | gold in the corner (`UIMoneyAnim.moneyCardObject`) | isle (seen) |
+| `EventCmdMapEffect.DoCommand` prefix | weather and light over the map (types 0 to 19, table in `MapEvents`) | maiden, beasts |
+| `EventCmdPrefabCreate.Initialize` postfix | title of the story, a picture per language | isle |
 | `UIMapNameDisplayAnim.Initialize` postfix | name of the place on arrival (`CardMstID`) | isle, maiden, beasts |
 | `FieldScene3D.NotMoveProcessing` postfix | "Blocked: ..." | isle, beasts |
 | `MenuCardButton.Highlight`, `TopMenuCard.Highlight` postfix | focus in the main menu and the options sections | isle, maiden, beasts |

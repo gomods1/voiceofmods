@@ -49,6 +49,11 @@ def one(i, out):
                 if g.cmd(AT) == goal: break
                 g.cmd('cursor next')
             at = g.cmd(S + 'playerInfo.CurrentMapCardID'); told = len(g.story); g.spoken(); g.cmd('cursor walk'); steps += 1
+            # where the story allows no long walks the mod tells the way instead: walk it card by card
+            for way in [l for l in g.hear(.4, .1) if 'one card at a time' in l]:
+                for key in [k.capitalize() for n, k in re.findall(r'(\d+) (right|left|down|up)', way) for _ in range(int(n))]:
+                    if g.state()['screen'] != 'field': break
+                    g.press(key); g.hear(1.5, .2)
             try: g.until('the walk', lambda: g.state()['screen'] != 'field' or g.cmd(S + 'playerInfo.CurrentMapCardID') != at or g.cmd(S + 'mapID') != m, 8, .05)
             except TimeoutError: visit(m, goal); visit(m, goal); bad.append(f'no walk to {places[goal]!r}: {g.spoken()}'); continue
             try: g.play_on(limit=max(end - time.monotonic(), 1), settle=.6)

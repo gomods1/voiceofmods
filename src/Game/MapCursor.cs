@@ -30,7 +30,7 @@ internal static class MapCursor
 
     public static void Update(bool ctrl)
     {
-        if (Stopped && Scene is { } here && here.playerInfo != null && here.mapInfo != null) { Stopped = false; MapEvents.Tell(); LookAround(here); }
+        if (Stopped && Scene is { } here && here.playerInfo != null && here.mapInfo != null) { Stopped = false; MapEvents.Tell(); MapEvents.TellLooks(here); LookAround(here); }
         if (IsOpen && (!CanOpen(Scene) || Scene!.mapID != _map)) _at = -1; // something happened on the map: the cursor is gone
         if (ctrl) return;
         var back = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
@@ -71,7 +71,7 @@ internal static class MapCursor
         _at = c.MapCardID; _map = s.mapID; var t = ModEntry.Text; var name = FieldReader.Name(c); var same = c.MapCardID == me.MapCardID;
         if (c.NotPass && !c.IsBack()) name = t.Get("field.blocked", "card", name);
         var where = same ? t.Get("map.you") : Offset(me, c); steps ??= Steps(s, me);
-        var way = same ? null : steps.TryGetValue(c.MapCardID, out var n) ? t.Get(n == 1 ? "map.step" : "map.steps", "count", n) : t.Get("map.no_way");
+        var way = same ? null : steps.TryGetValue(c.MapCardID, out var n) ? t.Get(n == 1 ? "map.step" : "map.steps", "count", n) + (n > 1 ? ": " + Route(s, me, c) : "") : t.Get("map.no_way");
         // a place is chosen to go to: say at once where it is; a card stepped onto only needs its name
         var r = new FocusReadout(place != null || same ? $"{name}, {where}" : name, place == null && !same ? where : null, way, place);
         ModEntry.Buffers.SetFocus(r); ModEntry.Speech.Say(r.Summary);
@@ -81,10 +81,13 @@ internal static class MapCursor
     {
         var t = ModEntry.Text; if (c.MapCardID == me.MapCardID) { ModEntry.Speech.Say(t.Get("map.already")); return; }
         var target = c;
+        // the story takes the long walks away on some maps, where every step counts: then the way is told instead
+        if (!CanWalk(s, c) && !PlayerLog.Instance().isAllowJumpMoving && Steps(s, me) is { } far && far.ContainsKey(c.MapCardID))
+        { _at = -1; _untilReleased = true; ModEntry.Speech.Say(t.Get("map.single", "way", Route(s, me, c))); return; }
         if (!CanWalk(s, c))
         {   // the game lets the piece go to any face-up card, and to a face-down one only from beside it
             var steps = Steps(s, me);
-            target = List(s.mapInfo.GetAdjacentCardInfoList(c, false)).Where(x => x.MapCardID != me.MapCardID && CanWalk(s, x) && steps.ContainsKey(x.MapCardID)).OrderBy(x => steps[x.MapCardID]).FirstOrDefault();
+            target = Beside(s, c).Where(x => x.MapCardID != me.MapCardID && CanWalk(s, x) && steps.ContainsKey(x.MapCardID)).OrderBy(x => steps[x.MapCardID]).FirstOrDefault();
             if (c.NotPass && !c.IsBack() || target == null) { ModEntry.Speech.Say(t.Get("map.cannot", "card", FieldReader.Name(c))); return; }
         }
         ModEntry.Speech.Say(t.Get(target.MapCardID == c.MapCardID ? "map.walk" : "map.walk_beside", "card", FieldReader.Name(c)));
@@ -92,31 +95,58 @@ internal static class MapCursor
     }
 
     private static bool CanWalk(FieldScene3D s, MapCardInfo c) => !c.NotPass && List(s.MovePossibleCardInfoList).Any(x => x.MapCardID == c.MapCardID);
+    /// <summary>The cards next to this one. The game names no neighbours for a wall, but a wall that lies face down must look like any other card.</summary>
+    private static List<MapCardInfo> Beside(FieldScene3D s, MapCardInfo c)
+    {
+        float w = 1.6f * Math.Max(1, c.GetCardWidth()), h = 1.6f * Math.Max(1, c.GetCardHeight());
+        return List(s.mapInfo.GetCardInfoList()).Where(n => Seen(n) && n.MapCardID != c.MapCardID && Mathf.Abs(n.MapX - c.MapX) < w && Mathf.Abs(n.MapY - c.MapY) < h
+            && (n.NotPass ? Mathf.Abs(n.MapX - c.MapX) < 0.5f * w || Mathf.Abs(n.MapY - c.MapY) < 0.5f * h : List(s.mapInfo.GetAdjacentCardInfoList(n, false)).Any(x => x.MapCardID == c.MapCardID))).ToList();
+    }
     private static bool Seen(MapCardInfo c) => c != null && c.IsActive() && !c.Invisible;
 
     /// <summary>Steps from the piece to every card it can get to over cards already face up; the unknown ends a path.</summary>
     private static Dictionary<int, int> Steps(FieldScene3D s, MapCardInfo me)
+    {   // around the cards a guard sees, as long as there is such a way
+        var safe = Steps(s, me, false); foreach (var (card, n) in Steps(s, me, true)) safe.TryAdd(card, n + 1000);
+        return safe.ToDictionary(p => p.Key, p => p.Value % 1000);
+    }
+    private static Dictionary<int, int> Steps(FieldScene3D s, MapCardInfo me, bool watched, Dictionary<int, MapCardInfo>? from = null)
     {
         var d = new Dictionary<int, int> { [me.MapCardID] = 0 }; var q = new Queue<MapCardInfo>(); q.Enqueue(me);
         while (q.Count > 0)
         {
             var c = q.Dequeue(); if (c.IsBack() && c.MapCardID != me.MapCardID) continue;
             foreach (var n in List(s.mapInfo.GetAdjacentCardInfoList(c, false)))
-                if (Seen(n) && !d.ContainsKey(n.MapCardID) && (n.IsBack() || !n.NotPass)) { d[n.MapCardID] = d[c.MapCardID] + 1; q.Enqueue(n); }
+                if (Seen(n) && !d.ContainsKey(n.MapCardID) && (n.IsBack() || !n.NotPass) && (watched || !FieldReader.Watched(n))) { d[n.MapCardID] = d[c.MapCardID] + 1; if (from != null) from[n.MapCardID] = c; q.Enqueue(n); }
         }
         return d;
     }
 
-    /// <summary>Exits and cards with a name of their own, as far as they are face up, and the nearest face-down card.</summary>
+    /// <summary>The way to a card, as one would tell it: 2 right, 1 up, 3 right.</summary>
+    private static string Route(FieldScene3D s, MapCardInfo me, MapCardInfo to)
+    {
+        var from = new Dictionary<int, MapCardInfo>(); if (!Steps(s, me, false, from).ContainsKey(to.MapCardID)) { from.Clear(); Steps(s, me, true, from); }
+        var way = new List<MapCardInfo> { to }; while (from.TryGetValue(way[^1].MapCardID, out var c)) way.Add(c);
+        way.Reverse(); var t = ModEntry.Text; var parts = new List<string>(); var last = ""; var count = 0;
+        void Close() { if (count > 0) parts.Add(t.Get("map." + last, "count", count)); }
+        for (var i = 1; i < way.Count; i++) { var d = FieldReader.Way(way[i - 1], way[i]); if (d != last) { Close(); last = d; count = 0; } count++; }
+        Close(); if (way.Skip(1).Any(FieldReader.Watched)) parts.Add(t.Get("map.way_red"));
+        return string.Join(", ", parts);
+    }
+
+    /// <summary>Exits and cards with a name of their own, as far as they are face up, the nearest face-down card, and every face-down card left over in
+    /// the open: a slate of a puzzle, a corner nobody went to.</summary>
     private static List<MapCardInfo> Places(FieldScene3D s, MapCardInfo me, Dictionary<int, int> steps)
     {
         var all = List(s.mapInfo.GetCardInfoList()).Where(c => Seen(c) && c.MapCardID != me.MapCardID).ToList();
         var known = all.Where(c => FieldReader.Glows(c) || Moves(c) || (!c.IsBack() && FieldReader.IsPlace(c)));
-        var dark = all.Where(c => c.IsBack() && !FieldReader.Glows(c) && !Moves(c) && steps.ContainsKey(c.MapCardID)).OrderBy(c => steps[c.MapCardID]).Take(1);
+        var dark = all.Where(c => c.IsBack() && !FieldReader.Glows(c) && !Moves(c) && steps.ContainsKey(c.MapCardID)).OrderBy(c => steps[c.MapCardID]).ToList();
+        float w = Math.Max(1, me.GetCardWidth()), h = Math.Max(1, me.GetCardHeight()); var backs = all.Where(c => c.IsBack()).Select(c => (Id: c.MapCardID, X: c.MapX / w, Y: c.MapY / h)).ToList();
+        bool Alone(MapCardInfo c) { var (id, x, y) = backs.Find(b => b.Id == c.MapCardID); return !backs.Any(b => b.Id != id && Math.Abs(b.X - x) + Math.Abs(b.Y - y) < 1.6f); }
         // a wall of the same blocked building is one place: the nearest of them
         float Far(MapCardInfo c) => Mathf.Abs(c.MapX - me.MapX) + Mathf.Abs(c.MapY - me.MapY);
         var blocked = known.Where(c => c.NotPass && !FieldReader.Glows(c)).GroupBy(FieldReader.Name).SelectMany(g => g.OrderBy(Far).Skip(1)).Select(c => c.MapCardID).ToHashSet();
-        return known.Where(c => !blocked.Contains(c.MapCardID)).Concat(dark).OrderBy(c => steps.TryGetValue(c.MapCardID, out var n) ? n : int.MaxValue).ThenBy(Far).ToList();
+        return known.Where(c => !blocked.Contains(c.MapCardID)).Concat(dark.Take(1)).Concat(dark.Skip(1).Where(Alone).Take(12)).OrderBy(c => steps.TryGetValue(c.MapCardID, out var n) ? n : int.MaxValue).ThenBy(Far).ToList();
     }
 
     private static MapCardInfo? Next(FieldScene3D s, MapCardInfo from, string way)
