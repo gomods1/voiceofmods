@@ -110,7 +110,7 @@ internal static class DevHarness
             case "get": return Inspector.Read(arg);
             case "submit": // what Enter does in the game's text box, without needing the front window
                 var field = InputTextManager.Instance()?.inputPlatform?.inputTMPView?.GetComponent<TMP_InputField>();
-                if (field == null) return "no text box"; field.DeactivateInputField(); return "ok";
+                if (field == null) return "no text box"; if (arg.Length > 0) field.text = arg; else field.DeactivateInputField(); return "ok"; // with words: types them
             case "fsm": return Machines(arg);
             case "movie": // movie ID: the three calls of EventCmdMoviePlay; movie end: its clean-up
                 var mm = Il2CppCardAnalogica.MovieManager.Instance();
