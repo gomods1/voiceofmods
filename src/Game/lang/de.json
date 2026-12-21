@@ -768,6 +768,8 @@
   "table.dice_lost": "Der Würfel zeigt {value}: Runde ausgesetzt",
   "dice.many": "Die Würfel zeigen {values}, zusammen {sum}",
   "dice.rolling": "Die Würfel drehen sich. Bestätigen, um sie fallen zu lassen",
+  "sign.up": "erhöht",
+  "sign.down": "gesenkt",
   "table.deck": "Noch {count} Karten im Stapel",
   "level.up": "{name} erreicht eine neue Stufe: {changes}",
   "level.change": "{label} {before} auf {after}",

@@ -80,7 +80,11 @@ public sealed class ModEntry : MelonMod
         if (Time.frameCount % 10 != 0 || Il2CppCardAnalogica.GameSystemInfo.Instance()?.Language is not { Length: > 0 } now) return;
         if (now != _heard) { _heard = now; _heardAt = Time.unscaledTime; return; } // before its settings are read, the game says Japanese for a moment
         if (now == _language || Time.unscaledTime - _heardAt < 1) return;
-        _language = now; Text.Use(Words(now)); Log.Info($"Language: {now}, mod speaks {Text.Language}");
+        _language = now; Speak(Words(now)); Log.Info($"Language: {now}, mod speaks {Text.Language}");
+    }
+    internal static void Speak(string language)
+    {
+        Text.Use(language); Core.Text.TextCleaner.Up = Text.Get("sign.up"); Core.Text.TextCleaner.Down = Text.Get("sign.down");
     }
 #if DEV
     internal static string? TestWords; // the test tools look for the mod's English words, whatever the game speaks

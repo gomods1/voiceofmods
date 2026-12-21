@@ -37,16 +37,17 @@ internal static class BattleWatcher
         {
             var s = BattleReader.Scene; var m = s == null ? null : BattlePartyManager.Instance();
             if (s == null || m?.MonsterParty == null || m.PlayerParty == null) { if (_opened || All.Count > 0) { All.Clear(); Field.Clear(); _opened = false; _turn = _action = ""; _turnOf = -1; } return; }
-            EventCard(s); var units = m.GetAllUnitList(false); var loop = s.sceneState.ToString() == "LoopBattle"; var t = ModEntry.Text;
+            var units = m.GetAllUnitList(false); var loop = s.sceneState.ToString() == "LoopBattle"; var t = ModEntry.Text;
             if (!_opened)
             {
-                if (!loop) return;
+                if (!loop && !s.sceneState.ToString().StartsWith("StartGMEvent")) return; // a card of the game master may lie on the table before the first turn
                 _opened = true; var enemies = m.MonsterParty.GetAliveUnitList(false);
                 for (var i = 0; i < units.Count; i++) All[units[i].Pointer] = new Known { Hp = units[i].GetCurrentHp(), Shown = units[i].GetCurrentHp(), Dead = units[i].IsDead, State = Units.Conditions(units[i]) };
                 Tell(t.Get("battle.start", "enemies", Names(enemies, Units.PlainName)));
                 for (var i = 0; i < enemies.Count; i++) // what a new monster looks like; later it is among the details of the enemy
                     if (enemies[i].GetCardMst() is { } mst && Pictures.Describe(mst) is { } seen && StoryWatcher.FirstTime(mst)) Tell(t.Get("story.picture_of", "name", Units.PlainName(enemies[i]), "text", seen));
             }
+            EventCard(s);
             for (var i = 0; i < units.Count; i++) Compare(units[i]);
             if (Time.frameCount % 10 == 0) Field.Set(Lines(m));
             var u = s.activeUnit; if (!loop || u == null) return;
@@ -68,9 +69,11 @@ internal static class BattleWatcher
     /// <summary>The game master can lay a card on the table that changes the rules of this fight: fire hurts less, say. The details keep showing it.</summary>
     private static void EventCard(BattleScene s)
     {
-        var card = s.gmCardObject; if (card == null || card.ParentGameObject == null) { _event = default; return; }
-        if (card.Pointer == _event || card.IsBack() || CardText.Read(card.ParentGameObject) is not { Count: > 0 } lines) return;
-        _event = card.Pointer; Tell(CardText.Sentences(lines));
+        var state = s.gmEventState.ToString(); if (state is "Null" or "Exit" || s.gmEventMst is not { } mst) { _event = default; return; }
+        if (mst.Pointer == _event || state is "Init" or "VoiceInit" or "PMComponent" or "PMSet") return;
+        _event = mst.Pointer; if (CardMstList.Instance()?.Get(mst.CardMstID)?.TryCast<CardMst>() is not { } card) return;
+        var text = TextCleaner.Clean(TextManager.Instance().CategoryGet(TextManager.Category.CardDesc, card.CardDescTextID, null) ?? "");
+        if (text.Length > 0) Tell(CardText.Sentences(new[] { CardName(mst.CardMstID), text }.Where(l => l.Length > 0)));
     }
     private static IntPtr _event;
 

@@ -768,6 +768,8 @@
   "table.dice_lost": "Il dado dice {value}: salti il turno",
   "dice.many": "I dadi mostrano {values}, in tutto {sum}",
   "dice.rolling": "I dadi girano. Conferma per farli cadere",
+  "sign.up": "in aumento",
+  "sign.down": "in calo",
   "table.deck": "Nel mazzo restano {count} carte",
   "level.up": "{name} sale di livello: {changes}",
   "level.change": "{label} da {before} a {after}",

@@ -6,13 +6,13 @@ namespace VoiceOfCards.Game;
 /// <summary>Words for a fighter, from the game's own numbers.</summary>
 internal static class Units
 {
-    /// <summary>The game's name; enemies that share one are numbered from left to right.</summary>
+    /// <summary>The game's name; enemies that share one are numbered from left to right (not the cards that are only parts of a giant).</summary>
     public static string Name(BattleUnit u)
     {
         var name = TextCleaner.Clean(u.GetUnitName() ?? ""); if (u.IsPlayer()) return name;
         var all = BattlePartyManager.Instance()?.MonsterParty?.GetUnitList(false); int same = 0, place = 0;
         for (var i = 0; all != null && i < all.Count; i++)
-            if (TextCleaner.Clean(all[i].GetUnitName() ?? "") == name) { same++; if (all[i].Pointer == u.Pointer) place = same; }
+            if (TextCleaner.Clean(all[i].GetUnitName() ?? "") == name && !all[i].IsOrnament) { same++; if (all[i].Pointer == u.Pointer) place = same; }
         return same > 1 && place > 0 ? $"{name} {place}" : name;
     }
     public static string PlainName(BattleUnit u) => TextCleaner.Clean(u.GetUnitName() ?? "");

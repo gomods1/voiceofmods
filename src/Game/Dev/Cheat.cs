@@ -11,6 +11,7 @@ internal static class Cheat
     /// <summary>Short fights that cannot be lost.</summary>
     public static bool On;
     private static HarmonyLib.Harmony? _harmony; private static bool _patched;
+    public static HarmonyLib.Harmony? Patches => _harmony;
     private static EventCmdMapMove? _move; private static int _tries;
     private static readonly Dictionary<IntPtr, bool> Pages = new();
 

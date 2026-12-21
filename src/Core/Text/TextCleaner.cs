@@ -14,6 +14,9 @@ public static class TextCleaner
     private static readonly Regex Cjk = new(@"[\u3040-\u30FF\u3400-\u9FFF\uAC00-\uD7AF\uFF00-\uFFEF]", RegexOptions.Compiled);
     private static readonly Regex Place = new(@"(?<=\p{L}{3}\.?)/(?=[\p{L}\d])", RegexOptions.Compiled); // "Royal castle/Hall", not "21/21", "20/12/2026" or "km/h"
     private static readonly Regex Label = new(@"【\s*([^】]*?)\s*】@?", RegexOptions.Compiled); // a condition's name: "【Veneno】@Cada vez que..."
+    private static readonly Regex Arrow = new(@"(?<=[\p{L}\d]) ?[↑↓]", RegexOptions.Compiled); // "ATK ↓": most voices say nothing for an arrow
+    /// <summary>What an arrow behind a value is called, in the language of the mod.</summary>
+    public static string Up = "up", Down = "down";
     private const string Enders = ".!?…:;,。！？、」』)\"”»";
 
     public static string Clean(string? raw) => Clean(raw, false);
@@ -26,7 +29,8 @@ public static class TextCleaner
         t = Ruby.Replace(t, "$1");
         t = Break.Replace(t, "\n");
         t = Sprite.Replace(t, " ");
-        t = Label.Replace(t, "$1\n");
+        t = Label.Replace(t, m => m.Groups[1].Value + (t[(m.Index + m.Length)..].Trim().Length == 0 ? "" : Cjk.IsMatch(m.Groups[1].Value) ? "。\n" : ".\n")); // a name, then what it does
+        t = Arrow.Replace(t, m => " " + (m.Value[^1] == '↑' ? Up : Down));
         t = string.Concat(Tag.Replace(t, "").Select(Narrow));
         t = Place.Replace(t, ", ");
         var lines = t.Split('\n').Select(l => Space.Replace(l, " ").Trim()).Where(l => l.Length > 0).ToList();

@@ -768,6 +768,8 @@
   "table.dice_lost": "ダイスの目は{value}です。ターンを失います",
   "dice.many": "サイコロの目は{values}、合計{sum}",
   "dice.rolling": "サイコロが回っている。決定で落とす",
+  "sign.up": "上昇",
+  "sign.down": "低下",
   "table.deck": "山札の残りは{count}枚です",
   "level.up": "{name}のレベルが上がりました：{changes}",
   "level.change": "{label}{before}から{after}",

@@ -768,6 +768,8 @@
   "table.dice_lost": "El dado muestra {value}: se pierde el turno",
   "dice.many": "Los dados muestran {values}, en total {sum}",
   "dice.rolling": "Los dados giran. Confirma para que caigan",
+  "sign.up": "sube",
+  "sign.down": "baja",
   "table.deck": "Quedan {count} cartas en el mazo",
   "level.up": "{name} sube de nivel: {changes}",
   "level.change": "{label} {before} a {after}",

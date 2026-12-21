@@ -768,6 +768,8 @@
   "table.dice_lost": "Le dé affiche {value} : tour perdu",
   "dice.many": "Les dés indiquent {values}, au total {sum}",
   "dice.rolling": "Les dés tournent. Validez pour les laisser tomber",
+  "sign.up": "en hausse",
+  "sign.down": "en baisse",
   "table.deck": "Cartes restantes dans la pile : {count}",
   "level.up": "{name} gagne un niveau : {changes}",
   "level.change": "{label} de {before} à {after}",

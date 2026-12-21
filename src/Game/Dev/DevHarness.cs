@@ -93,7 +93,7 @@ internal static class DevHarness
             case "goto": return Cheat.Go(arg);
             case "effect": return Cheat.Effect(arg);
             case "force": return Cheat.Force(arg);
-            case "words": ModEntry.TestWords = arg == "game" ? null : arg; ModEntry.Text.Use(ModEntry.TestWords ?? Il2CppCardAnalogica.GameSystemInfo.Instance().Language); return "words " + ModEntry.Text.Language;
+            case "words": ModEntry.TestWords = arg == "game" ? null : arg; ModEntry.Speak(ModEntry.TestWords ?? Il2CppCardAnalogica.GameSystemInfo.Instance().Language); return "words " + ModEntry.Text.Language;
             case "cheat": Cheat.On = arg == "on"; return "cheat " + arg;
             case "skills": return Skills();
             case "arrows": Hooks.InputHooks.ArrowsOff = arg == "off"; return "arrow fix " + arg;
@@ -103,6 +103,8 @@ internal static class DevHarness
             case "show": return Cheat.Show(arg);
             case "ending": return Cheat.Ending(arg);
             case "encounter": return Cheat.Encounter();
+            case "fight": return Fights.Next(arg, Cheat.Patches!);
+            case "fights": return Fights.List(arg);
             case "events": return Events.Write(arg);
             case "layouts": return Events.Layouts(arg);
             case "get": return Inspector.Read(arg);
