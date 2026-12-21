@@ -8,15 +8,24 @@ having looked at the picture.
 
 ## What there is to describe
 
-| Kind | Isle | Maiden | Beasts | Trigger |
-|---|---|---|---|---|
-| Scenario videos (about 60 to 74 s each) | 7, spoken | 7, spoken | 7, spoken | `MovieManager` name, plus playback time |
-| Field cards without a name | 34 | 266 | 117 | picture name, `src/Game/terrain.txt`: written; heard in game on the first maps of each |
-| Character pictures in the card table | 262 | 388 | 363 | card number of the event layer |
-| Monster pictures | 148 | 457 | 438 | same, and battle |
-| Event animations (turning, burning, shaking, map changes) | not counted | not counted | not counted | `EventCmd*` |
+| Kind | State | Where the words are | Trigger |
+|---|---|---|---|
+| Scenario videos, 7 per game | written, heard in all three | tables below, `src/Game/movies.txt` | `MovieManager` name, plus playback time |
+| Ground, places and things on the map | every shipped picture has words | `terrain.txt`, `terrain.*` | picture name of the card |
+| People and other pictures on story cards | every one has words; heard in all three | same | `EventCmd3DImage`, the command that lays a card |
+| Answers that are only a picture (isle 17, maiden 52, beasts 156) | words or the person's name; heard in all three | same | `ChoiceReader` |
+| Monsters, about 85 different ones | every shipped picture has words; heard in battle in isle and maiden | same, `mon_*` | first time in battle, enemy details, collection |
+| Movements of cards: shake, bounce, jump, lunge, fall, spin; the table shakes; somebody leaves | written; heard in maiden and beasts | `motion.*` | `EventCmd3DImageAnim`, `EventCmdCameraShake` |
+| Effects, 105 different ones | written from photographs; "a blow" heard in maiden and beasts | `effects.txt`, `effect.*` | `EventCmdEffectPlay` |
+| Changes of the map | new places are named after each stop | `map.sight` | `MapCursor.LookAround` |
 
-The tables also list pictures that the installs do not contain; count those out before calling a kind complete.
+What scenes contain is counted from the games' own event data: test command `events` (at the title), then `tools/scenes.py`
+(`missing` lists pictures without words, `show game map event` one scene). `tools/check_terrain.py` checks map and people,
+`tools/extract_monsters.py` shows monsters without words, `tools/playtest/effects.py` photographs effects.
+
+Left out on purpose: cards sliding in and out, small tilts, growing and shrinking, the screen fading. Three effects could not be seen
+on a card and stay silent (`none` in `effects.txt`).
+Not described yet: weather and light over the whole map (`MapEffect`), the piece changing its shape (`ChangePawn`, `CharacterIconChange`).
 
 ## Facts about the videos
 

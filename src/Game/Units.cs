@@ -21,7 +21,8 @@ internal static class Units
     {
         var t = ModEntry.Text;
         var r = new FocusReadout(t.Get(u.IsDead ? "battle.unit_down" : "battle.unit", "name", Name(u), "hp", u.GetCurrentHp(), "max", u.GetTotalHp()));
-        return r.Add(Conditions(u)).Add(t.Get("battle.attack", "value", u.GetTotalAtk())).Add(t.Get("battle.defense", "value", u.GetTotalDef()));
+        return r.Add(Conditions(u)).Add(t.Get("battle.attack", "value", u.GetTotalAtk())).Add(t.Get("battle.defense", "value", u.GetTotalDef()))
+            .Add(Pictures.Describe(u.GetCardMst()) is { } seen ? t.Get("story.picture", "text", seen) : "");
     }
 
     /// <summary>The game's own words for conditions and boosts; empty when there are none.</summary>

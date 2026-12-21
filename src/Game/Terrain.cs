@@ -60,6 +60,8 @@ internal static class Terrain
     /// <summary>A portrait: somebody stands there.</summary>
     public static bool IsPerson(CardMst? card) => card?.TextureTable?.Contains("_card_chara-") == true;
 
+    public static bool IsMonster(CardMst? card) => card?.TextureTable?.Contains("_card_mons-") == true;
+
     /// <summary>The game draws two footprints on a card that leads out of the map.</summary>
     public static bool IsExit(CardMst? card) => card?.TextureEffect?.Contains("land-01-exit") == true;
 }

@@ -58,7 +58,7 @@ internal sealed class ItemReader : IScreenReader
     /// <summary>A card that is only a picture: the name the game has for it, then the description of the picture where there is one.</summary>
     internal static List<string> Picture(int cardId)
     {
-        var name = BattleWatcher.CardName(cardId); var seen = CardMstList.Instance()?.Get(cardId)?.TryCast<CardMst>() is { } mst && Terrain.IsPerson(mst) ? Terrain.Name(mst) : null;
+        var name = BattleWatcher.CardName(cardId); var seen = CardMstList.Instance()?.Get(cardId)?.TryCast<CardMst>() is { } mst && (Terrain.IsPerson(mst) || Terrain.IsMonster(mst)) ? Pictures.Describe(mst) : null;
         return new[] { name, seen ?? "" }.Where(x => x.Length > 0).DefaultIfEmpty("").ToList();
     }
 

@@ -17,6 +17,7 @@ internal static class StoryWatcher
     private sealed class Seen { public string Text = ""; public int Same; public bool Spoken; public CardMst? Picture; }
     private static readonly Dictionary<IntPtr, Seen> Cards = new();
     private static readonly HashSet<string> Described = new(); // since the game was started
+    public static bool FirstTime(CardMst picture) => Described.Add(Terrain.Plain(picture));
     private static readonly System.Text.StringBuilder Past = new(); // what the story has told
     /// <summary>True when the story has said this name: a portrait may then be called by it without giving anything away.</summary>
     public static bool Heard(string name) => Past.ToString().Contains(name);
@@ -78,7 +79,7 @@ internal static class StoryWatcher
     {
         var words = Pictures.Describe(picture)!; var name = Pictures.Known(picture);
         var text = ModEntry.Text.Get(name == null ? "story.picture" : "story.picture_of", "name", name ?? "", "text", words);
-        if (Described.Add(Terrain.Plain(picture))) Tell(text); else ModEntry.Buffers.Story.Add(text);
+        if (FirstTime(picture)) Tell(text); else ModEntry.Buffers.Story.Add(text);
     }
 
     /// <summary>At the end of a scene all cards go, a few at a time. Somebody has left only when the scene goes on with another who was there.</summary>

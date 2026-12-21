@@ -47,3 +47,13 @@ CheckComponentOpenSwitch` (unlocked) and `ComponentItemContainer.GetMst(i).DLCSe
 - Cards that are only a picture (collection): name through `CardMstList.Get(CardMstId)`, then the portrait's words.
 - Party screen: once somebody is picked up (`selectedMainCharaCardIndex` >= 0) a second cursor moves; it is the lit card of `buttonList` or
   `changePartyList` that is not the picked one. `Highlight` is called for the picked one after every step, so the hook alone names the wrong person.
+
+## Story scenes
+- `EventCmd3DImage.DoCommand` (postfix): lays a card; `CardId` is the picture, `graphicLayer` the layer it lies on. The card object itself does not
+  know: `CardObject3D.cardID` stays 0 in Maiden and Beasts and does not exist in Isle. Runs every frame until the card lies there.
+- Face down: where the card points (`forward` against the camera's). `CardObject3D.IsBack()` is true for story cards that were never turned.
+- `EventCmd3DImageAnim.DoCommand` (prefix, `Status` Start): `id` is the number in the layer's name `EventCmdImageKey<n>`; `animName` the movement.
+  The group command creates single ones; whether those pass through the same method was not seen yet.
+- `EventCmdEffectPlay.DoCommand` (prefix, `CmdState` Init): `CardType` 1 = card of the scene, 0 = card of the map; the file name is in `EffectMstList`.
+- `EventCmdCameraShake.DoCommand` (prefix, `State` Init).
+- `BattleUnit.GetCardMst()`: the fighter's card, for the picture.

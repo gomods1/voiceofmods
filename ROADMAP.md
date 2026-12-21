@@ -25,10 +25,12 @@ An item is ticked only after it was checked in the running game, for each game n
 - [ ] Card game: events, joker, the tutorial to its end
 ## M3 Scene descriptions (asked for by the user on 2026-12-20: all of them, all three games)
 Coverage is counted against the game's own lists, not by memory; every line is written from the picture or video itself.
-- [ ] Inventory in NARRATION.md: every video, every story picture, every event animation, per game
+- [x] Inventory in NARRATION.md: every video, every story picture, every event animation, per game
 - [x] Videos (Movie/*.usm), every line within 0.1 s of its time: isle, maiden, beasts
-- [ ] Pictures on story cards: characters, places, objects, monsters: isle, maiden, beasts
-- [ ] Event animations: cards turning, moving, burning, shaking, map changes: isle, maiden, beasts
+- [x] Pictures on story cards and picture-only answers (isle, maiden, beasts)
+- [x] Movements of cards (maiden, beasts), new places on the map (isle), monsters in battle (isle, maiden)
+- [ ] The same three in the remaining games; magic and fire effects in a real scene; monsters in the collection
+- [ ] Map weather, the piece changing its shape
 - [x] Terrain and people without a name on the map: a label for every picture (isle, maiden, beasts)
 - [ ] Timed so they never cover the game master's voice, and checked in the running game
 ## M4 Whole game

@@ -10,6 +10,8 @@ Commit after every verified step. The author address of this repository is the n
 - `src/Core`: no game, Unity or loader reference. Speech (Prism), review buffers, text cleanup, strings. Tested by `tests/Core.Tests`.
 - `src/Game`: shared game layer, compiled once PER GAME (`src/Games/Game.props`) against that game's own assemblies.
 - `src/Games/<Game>`: `GameProfile.cs` and whatever is true of that game only.
+- `tools/scenes.py`: what the scenes show, counted from every event (needs `re/<game>/events.tsv`: test command `events <folder>` at the title);
+  `tools/extract_maps.py`, `extract_land.py`, `extract_monsters.py`: game data and pictures to look at, into `re/`.
 - `tools/show.py`, `tools/compare_games.py`: read and compare the dumps in `re/` (never shipped or committed).
 - `tools/build.sh [Debug|Release] [game...]` builds in parallel and deploys. Debug carries the test harness (`src/Game/Dev`), Release must not.
 - `tools/playtest`: `cli.py` (start, stop, live session), `walk.py` (opening, arrows, map cursor), `journey.py` (automatic player;
@@ -20,6 +22,8 @@ Commit after every verified step. The author address of this repository is the n
   `again.py [game...] [slot=1] [nobuild] [save]` is the loop after a change: close, build, start, load.
   `cards.py game [seconds] [play|rules] [rule=...]` plays the card game by ear; call it again to go on.
   `steps.py game press:A wait:2 get:Path shot:name ...` is a few steps by hand, with everything that was heard.
+  `scene.py game map card event page` goes to any event of the story and hears it out (commands `goto`, `force`). Never save after it.
+  `effects.py game` photographs the effects on a portrait of the open scene.
   `journey.py ... speed=4 cheat` only to get somewhere: faster clock, fights that cannot be lost.
 - Unit tests: `dotnet run --project tests/Core.Tests` (a plain program: `dotnet test` runs nothing and still exits 0).
 - `tools/steam.txt`: this machine's Steam library, read by the build and every tool. Never write the path anywhere else.
@@ -55,6 +59,8 @@ with no frame cap and no reduced drawing, and build while they run.
 - A card's effect works only in the kind of set its `MultiSkillTerm` names (equal cards or a run).
 
 ## Pitfalls
+- `CardObject3D.IsBack()` lies for story cards; go by where the card points (`Pictures.FaceDown`).
+- An answer can be a picture without any text: every list needs a fallback that says something.
 - A slot, list or card that the game fills in later must not be read before: after saving, the mod said "empty". Find the game's own busy flag.
 - A story card holds the text of both its sides, the locked one too. Read only the side that shows.
 - Labels for numbers beside icons are proved against a value the game computes, not by the order of the fields.

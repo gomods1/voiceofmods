@@ -44,6 +44,8 @@ internal static class BattleWatcher
                 _opened = true; var enemies = m.MonsterParty.GetAliveUnitList(false);
                 for (var i = 0; i < units.Count; i++) All[units[i].Pointer] = new Known { Hp = units[i].GetCurrentHp(), Shown = units[i].GetCurrentHp(), Dead = units[i].IsDead, State = Units.Conditions(units[i]) };
                 Tell(t.Get("battle.start", "enemies", Names(enemies, Units.PlainName)));
+                for (var i = 0; i < enemies.Count; i++) // what a new monster looks like; later it is among the details of the enemy
+                    if (enemies[i].GetCardMst() is { } mst && Pictures.Describe(mst) is { } seen && StoryWatcher.FirstTime(mst)) Tell(t.Get("story.picture_of", "name", Units.PlainName(enemies[i]), "text", seen));
             }
             for (var i = 0; i < units.Count; i++) Compare(units[i]);
             if (Time.frameCount % 10 == 0) Field.Set(Lines(m));
