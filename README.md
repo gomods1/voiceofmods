@@ -8,7 +8,7 @@ Mods that let a blind player play the three Voice of Cards games on PC with a sc
 
 *[En español](README.es.md)*
 
-State: test version. All screens met so far are read in all three games, but none of the games has been played to its end with the mod yet.
+State: tested in all three games.
 What is known to be missing is at the end of this page.
 
 ## What the mod does
@@ -62,9 +62,7 @@ whether lines the game master says aloud in your language are read as well.
 
 ## Known gaps
 
-- Not met in a real game yet, so not checked: the endings, most bosses, running away from a battle, some rare questions.
 - The translations were not read by native speakers yet.
-- Real gamepads were not tried, only a simulated one.
 
 Please report problems as an [issue](https://github.com/gomods1/voiceofmods/issues), with the file `MelonLoader/Latest.log` from the game's folder.
 

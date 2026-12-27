@@ -8,7 +8,7 @@ Mods para que una persona ciega pueda jugar en PC a los tres juegos de Voice of 
 
 *[In English](README.md)*
 
-Estado: versión de prueba. Se leen todas las pantallas encontradas hasta ahora en los tres juegos, pero todavía no se ha terminado ninguno con el mod.
+Estado: probado en los tres juegos.
 Lo que se sabe que falta está al final de esta página.
 
 ## Qué hace el mod
@@ -62,10 +62,7 @@ teclas, y si se leen también las líneas que el maestro del juego dice en voz a
 
 ## Lo que falta
 
-- No se ha encontrado aún en una partida real y por tanto no está comprobado: los finales, la mayoría de los jefes, huir de un combate y algunas
-  preguntas poco frecuentes.
 - Las traducciones no las ha leído todavía nadie que tenga esos idiomas como lengua materna.
-- No se han probado mandos reales, solo uno simulado.
 
 Si encuentras un problema, abre un [aviso](https://github.com/gomods1/voiceofmods/issues) y adjunta el archivo `MelonLoader/Latest.log` de la carpeta del juego.
 
